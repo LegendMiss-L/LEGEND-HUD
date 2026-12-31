@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://cdn.jsdelivr.net/gh/LegendMiss-L/LEGEND-HUD@main/.github/assets/hero-banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -85,11 +85,12 @@
         <div class="hero-copy">
           <div class="eyebrow-row">
             <span class="eyebrow-text">LEGEND</span>
-            <span class="version-pill" id="hero-version-pill">V1.3.5</span>
+            <span class="eyebrow-sep" aria-hidden="true">·</span>
+            <span class="version-inline" id="hero-version-pill">V1.3.5</span>
           </div>
 
           <h1 class="hero-title" data-i18n-html="hero.title">
-            更純粹的<br />賽道遙測。
+            更純粹的<br />賽道遙測
           </h1>
 
           <p class="hero-desc" data-i18n-html="hero.desc">
@@ -370,16 +371,25 @@
           <!-- Left Tall Card: Embedded Settings Preview -->
           <article class="nl-card nl-card-tall reveal">
             <div class="nl-preview nl-preview-menu">
-              <div class="mini-panel">
-                <div class="mini-panel-row"><span data-i18n="bento.r1">踏板遙測</span><i class="mini-sw on"></i></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r2">獨立轉速燈</span><i class="mini-sw on"></i></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r3">輪胎液態負荷</span><i class="mini-sw on"></i></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r4">排行榜與相對間距</span><i class="mini-sw on"></i></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r5">盲區雷達</span><i class="mini-sw on"></i></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r6">獨立進站 MFD</span><i class="mini-sw"></i></div>
-                <div class="mini-panel-row mini-panel-sep"><span data-i18n="bento.r7">全域縮放</span><span class="mini-bar"><i style="width: 56%"></i></span><em class="mini-num">1.00</em></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r8">介面語言</span><span class="mini-sel"><span>繁體中文</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-                <div class="mini-panel-row"><span data-i18n="bento.r9">配置存檔</span><span class="mini-sel"><span>方案 1</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+              <div class="mini-hud-2col">
+                <div class="mini-col">
+                  <div class="mini-col-hd" data-i18n="bento.colMain">主要</div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r1">踏板遙測</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r2">獨立轉速燈</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r3">輪胎液態負荷</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r7">全域縮放</span><span class="mini-bar"><i style="width: 56%"></i></span><em class="mini-num">1.00</em></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r8">介面語言</span><span class="mini-sel"><span>繁體中文</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r9">配置存檔</span><span class="mini-sel"><span>方案 1</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+                </div>
+                <div class="mini-col mini-col-fade">
+                  <div class="mini-col-hd" data-i18n="bento.colRace">賽況</div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r4">排行榜</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r4b">相對間距</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r5">盲區雷達</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r6">進站 MFD</span><i class="mini-sw"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r10">賽道地圖</span><i class="mini-sw on"></i></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r11">回放控制條</span><i class="mini-sw"></i></div>
+                </div>
               </div>
               <div class="nl-preview-fade"></div>
             </div>
@@ -470,18 +480,18 @@
         <div class="info-grid">
           <div class="nl-card info-panel reveal">
             <h2 class="info-title" data-i18n="mod.heading">22 個獨立模組</h2>
-            <div class="mod-groups">
-              <div class="mod-group">
+            <div class="mod-cols">
+              <div class="mod-col">
                 <div class="mod-group-label" data-i18n="mod.g1">駕駛與遙測 (8)</div>
-                <div class="chip-list" id="chips-driving"></div>
+                <ul class="mod-list" id="chips-driving"></ul>
               </div>
-              <div class="mod-group">
+              <div class="mod-col">
                 <div class="mod-group-label" data-i18n="mod.g2">賽況與戰術 (8)</div>
-                <div class="chip-list" id="chips-race"></div>
+                <ul class="mod-list" id="chips-race"></ul>
               </div>
-              <div class="mod-group">
+              <div class="mod-col">
                 <div class="mod-group-label" data-i18n="mod.g3">地圖與輔助 (6)</div>
-                <div class="chip-list" id="chips-assist"></div>
+                <ul class="mod-list" id="chips-assist"></ul>
               </div>
             </div>
 
@@ -521,45 +531,47 @@
   <!-- Neverlose Multi-Column Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <div class="footer-wordmark">LEGEND</div>
-          <div class="footer-pills">
-            <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases" target="_blank" rel="noopener">Releases</a>
-            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/issues" target="_blank" rel="noopener" data-i18n="footer.issues">問題回報</a>
+      <div class="footer-top-rule">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-wordmark">LEGEND</div>
+            <div class="footer-pills">
+              <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases" target="_blank" rel="noopener">Releases</a>
+              <a href="https://github.com/LegendMiss-L/LEGEND-HUD/issues" target="_blank" rel="noopener" data-i18n="footer.issues">問題回報</a>
+            </div>
+            <p class="footer-legal" data-i18n="footer.credits">參考致謝：CHN HUD (CH &amp; CN) · CMRT Essential / Complete HUD (CMRT Group)。</p>
           </div>
-          <p class="footer-legal" data-i18n="footer.credits">參考致謝：CHN HUD (CH &amp; CN) · CMRT Essential / Complete HUD (CMRT Group)。</p>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.colNav">導覽</h4>
+            <a href="#hero" data-i18n="nav.home">首頁</a>
+            <a href="#bento" data-i18n="nav.features">功能</a>
+            <a href="#wheels" data-i18n="nav.wheels">方向盤</a>
+            <a href="#changelog" data-i18n="nav.changelog">更新</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.colProject">專案</h4>
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" data-i18n="nav.download">下載</a>
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
+            <a href="https://raw.githubusercontent.com/LegendMiss-L/LEGEND-HUD/main/version.json" target="_blank" rel="noopener">version.json</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.colCredits">致謝</h4>
+            <a href="https://www.overtake.gg/downloads/chn-hud.78851/" target="_blank" rel="noopener">CHN HUD</a>
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">CMRT Group</a>
+          </div>
         </div>
 
-        <div class="footer-col">
-          <h4 data-i18n="footer.colNav">導覽</h4>
-          <a href="#hero" data-i18n="nav.home">首頁</a>
-          <a href="#bento" data-i18n="nav.features">功能</a>
-          <a href="#wheels" data-i18n="nav.wheels">方向盤</a>
-          <a href="#changelog" data-i18n="nav.changelog">更新</a>
+        <div class="footer-bottom">
+          <span>LEGEND HUD · Assetto Corsa (CSP)</span>
         </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="footer.colProject">專案</h4>
-          <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" data-i18n="nav.download">下載</a>
-          <a href="https://github.com/LegendMiss-L/LEGEND-HUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
-          <a href="https://raw.githubusercontent.com/LegendMiss-L/LEGEND-HUD/main/version.json" target="_blank" rel="noopener">version.json</a>
-        </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="footer.colCredits">致謝</h4>
-          <a href="https://www.overtake.gg/downloads/chn-hud.78851/" target="_blank" rel="noopener">CHN HUD</a>
-          <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">CMRT Group</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>LEGEND HUD · Assetto Corsa (CSP)</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -89,7 +89,7 @@
       "nav.wheels": "方向盤",
       "nav.changelog": "更新",
       "nav.download": "下載",
-      "hero.title": "更純粹的<br />賽道遙測。",
+      "hero.title": "更純粹的<br />賽道遙測",
       "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>33 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
       "hero.ctaPrimary": "下載 {ver}",
       "hero.ctaSecondary": "GitHub",
@@ -148,15 +148,20 @@
       "mock.rpmPreset": "轉速燈配色方案",
       "mock.rpmPresetVal": "極簡白銀",
       "bento.heading": "核心體驗",
+      "bento.colMain": "主要",
+      "bento.colRace": "賽況",
       "bento.r1": "踏板遙測",
       "bento.r2": "獨立轉速燈",
       "bento.r3": "輪胎液態負荷",
-      "bento.r4": "排行榜與相對間距",
+      "bento.r4": "排行榜",
+      "bento.r4b": "相對間距",
       "bento.r5": "盲區雷達",
-      "bento.r6": "獨立進站 MFD",
+      "bento.r6": "進站 MFD",
       "bento.r7": "全域縮放",
       "bento.r8": "介面語言",
       "bento.r9": "配置存檔",
+      "bento.r10": "賽道地圖",
+      "bento.r11": "回放控制條",
       "bento.c1Title": "一個選單，掌控 22 個模組",
       "bento.c1Desc": "涵蓋駕駛遙測、賽況戰術與賽道地圖，全部支援獨立開關、縮放與拖曳排版。",
       "bento.c1Link": "查看模組清單 →",
@@ -196,7 +201,7 @@
       "nav.wheels": "方向盘",
       "nav.changelog": "更新",
       "nav.download": "下载",
-      "hero.title": "更纯粹的<br />赛道遥测。",
+      "hero.title": "更纯粹的<br />赛道遥测",
       "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>33 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
       "hero.ctaPrimary": "下载 {ver}",
       "hero.ctaSecondary": "GitHub",
@@ -255,15 +260,20 @@
       "mock.rpmPreset": "转速灯配色方案",
       "mock.rpmPresetVal": "极简白银",
       "bento.heading": "核心体验",
+      "bento.colMain": "主要",
+      "bento.colRace": "赛况",
       "bento.r1": "踏板遥测",
       "bento.r2": "独立转速灯",
       "bento.r3": "轮胎液态负荷",
-      "bento.r4": "排行榜与相对间距",
+      "bento.r4": "排行榜",
+      "bento.r4b": "相对间距",
       "bento.r5": "盲区雷达",
-      "bento.r6": "独立进站 MFD",
+      "bento.r6": "进站 MFD",
       "bento.r7": "全局缩放",
       "bento.r8": "界面语言",
       "bento.r9": "配置存档",
+      "bento.r10": "赛道地图",
+      "bento.r11": "回放控制条",
       "bento.c1Title": "一个菜单，掌控 22 个模块",
       "bento.c1Desc": "涵盖驾驶遥测、赛况战术与赛道地图，全部支持独立开关、缩放与拖拽排版。",
       "bento.c1Link": "查看模块清单 →",
@@ -303,7 +313,7 @@
       "nav.wheels": "Wheels",
       "nav.changelog": "Updates",
       "nav.download": "Download",
-      "hero.title": "Clean telemetry,<br />every lap.",
+      "hero.title": "Clean telemetry,<br />every lap",
       "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>33 brand wheels</strong>, and <strong>in-game updates</strong>.",
       "hero.ctaPrimary": "Download {ver}",
       "hero.ctaSecondary": "GitHub",
@@ -362,15 +372,20 @@
       "mock.rpmPreset": "Color Preset",
       "mock.rpmPresetVal": "Minimal Silver",
       "bento.heading": "Overview",
+      "bento.colMain": "MAIN",
+      "bento.colRace": "RACE",
       "bento.r1": "Pedals Telemetry",
       "bento.r2": "Standalone RPM",
       "bento.r3": "Fluid Tyre Load",
-      "bento.r4": "Leaderboard & Relatives",
+      "bento.r4": "Leaderboard",
+      "bento.r4b": "Relatives",
       "bento.r5": "Blind-Spot Radar",
       "bento.r6": "Pit MFD",
       "bento.r7": "Global Scale",
       "bento.r8": "Language",
       "bento.r9": "Layout Profile",
+      "bento.r10": "Track Map",
+      "bento.r11": "Replay Bar",
       "bento.c1Title": "22 modules in one menu",
       "bento.c1Desc": "Toggle, scale, and drag every telemetry, race, and map widget independently.",
       "bento.c1Link": "View module list →",
@@ -446,12 +461,12 @@
       return (seed - 1) / 2147483646;
     };
 
-    const starCount = captureMode ? 150 : Math.min(165, Math.floor((w * h) / 8400));
+    const starCount = captureMode ? 165 : Math.min(180, Math.floor((w * h) / 7600));
     const stars = Array.from({ length: starCount }, () => ({
       x: rand() * w,
       y: rand() * h,
-      r: rand() * 1.2 + 0.35,
-      a: rand() * 0.55 + 0.16,
+      r: rand() * 1.25 + 0.4,
+      a: rand() * 0.56 + 0.22,
       vy: -(rand() * 0.14 + 0.03),
       vx: (rand() - 0.5) * 0.04,
       tw: rand() * Math.PI * 2,
@@ -493,8 +508,8 @@
 
     function drawFrame(t) {
       const isLight = currentTheme === "light";
-      const rgb = isLight ? "35, 52, 92" : "225, 232, 248";
-      const alphaMul = isLight ? 0.42 : 1.0;
+      const rgb = isLight ? "35, 52, 92" : "255, 255, 255";
+      const alphaMul = isLight ? 0.38 : 1.0;
 
       ctx.clearRect(0, 0, w, h);
       for (const s of stars) {
@@ -627,7 +642,7 @@
       const pad = window.innerWidth <= 560 ? 32 : 48;
       const vw = document.documentElement.clientWidth || window.innerWidth;
       const avail = Math.min(showcase.clientWidth || (vw - pad), vw - pad);
-      const nativeW = 860;
+      const nativeW = 790;
       const nativeH = win.offsetHeight || 540;
       const scale = Math.min(1, Math.max(0.3, avail / nativeW));
       stage.style.width = `${nativeW}px`;
@@ -790,27 +805,27 @@
     // Smooth Inertial 3D Parallax (desktop only)
     const showcase = document.getElementById("hero-showcase");
     if (!captureMode && showcase && tiltEl) {
-      let curX = 6.5;
-      let curY = -17;
-      let tgtX = 6.5;
-      let tgtY = -17;
+      let curX = 7.5;
+      let curY = -18;
+      let tgtX = 7.5;
+      let tgtY = -18;
       showcase.addEventListener("mousemove", (e) => {
         if (window.innerWidth <= 1080) return;
         const rect = showcase.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width - 0.5;
         const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tgtY = -17 + rx * 7.5;
-        tgtX = 6.5 - ry * 5.5;
+        tgtY = -18 + rx * 7.5;
+        tgtX = 7.5 - ry * 5.5;
       });
       showcase.addEventListener("mouseleave", () => {
-        tgtX = 6.5;
-        tgtY = -17;
+        tgtX = 7.5;
+        tgtY = -18;
       });
       const stepTilt = () => {
         if (window.innerWidth > 1080) {
           curX += (tgtX - curX) * 0.085;
           curY += (tgtY - curY) * 0.085;
-          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3deg)`;
+          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3.5deg)`;
         }
         requestAnimationFrame(stepTilt);
       };
@@ -939,7 +954,7 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.innerHTML = (dict[currentLang] || dict["zh-TW"])
-        .map((label) => `<span class="mod-chip">${label}</span>`)
+        .map((label) => `<li>${label}</li>`)
         .join("");
     });
   }
