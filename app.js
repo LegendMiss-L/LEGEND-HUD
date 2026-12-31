@@ -802,35 +802,7 @@
       });
     }
 
-    // Smooth Inertial 3D Parallax (desktop only)
-    const showcase = document.getElementById("hero-showcase");
-    if (!captureMode && showcase && tiltEl) {
-      let curX = 2;
-      let curY = 15;
-      let tgtX = 2;
-      let tgtY = 15;
-      showcase.addEventListener("mousemove", (e) => {
-        if (window.innerWidth <= 1080) return;
-        const rect = showcase.getBoundingClientRect();
-        const rx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tgtY = 15 + rx * 5.0;
-        tgtX = 2 - ry * 3.5;
-      });
-      showcase.addEventListener("mouseleave", () => {
-        tgtX = 2;
-        tgtY = 15;
-      });
-      const stepTilt = () => {
-        if (window.innerWidth > 1080) {
-          curX += (tgtX - curX) * 0.085;
-          curY += (tgtY - curY) * 0.085;
-          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3deg)`;
-        }
-        requestAnimationFrame(stepTilt);
-      };
-      requestAnimationFrame(stepTilt);
-    }
+    // Straight upright HUD display (no 3D hover tilt)
   }
 
   // ===== Bento Market-Style Wheel Rows =====
