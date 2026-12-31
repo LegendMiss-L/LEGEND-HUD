@@ -4,13 +4,15 @@
   const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
 
   const params = new URLSearchParams(window.location.search);
-  const captureMode = params.get("capture"); // "hero" | "wheels" | null
+  const captureMode = params.get("capture"); // "hero" | "wheels" | "bento" | null
   const customWheelBase = params.get("wheelBase");
   const WHEEL_CDN = customWheelBase || `${CDN_BASE}apps/lua/LEGEND-HUD/assets/pedals/wheels/`;
   const WHEEL_RAW = customWheelBase || `${RAW_BASE}apps/lua/LEGEND-HUD/assets/pedals/wheels/`;
 
-  if (captureMode === "hero") document.body.classList.add("capture-hero");
-  if (captureMode === "wheels") document.body.classList.add("capture-wheels");
+  if (captureMode) {
+    document.body.classList.add("capture-mode");
+    document.body.classList.add(`capture-${captureMode}`);
+  }
 
   // ===== Exact 33 Built-in Wheels from wheelCatalog.lua =====
   const BRANDS = [
@@ -25,10 +27,8 @@
   ];
 
   const WHEELS = [
-    // Classic (2)
     { file: "", name: { "zh-TW": "簡約向量", "zh-CN": "简约矢量", en: "Simple Vector" }, brand: "classic", isSimple: true },
     { file: "Iracing.png", name: "iRacing", brand: "classic" },
-    // Moza (10)
     { file: "Moza/MOZA_FSR2.png", name: "FSR2", brand: "moza", featured: true },
     { file: "Moza/MOZA_KS_Pro.png", name: "KS Pro", brand: "moza" },
     { file: "Moza/MOZA_Vision_GS.png", name: "Vision GS", brand: "moza", featured: true },
@@ -39,7 +39,6 @@
     { file: "Moza/MOZA_TSW_Truck.png", name: "TSW Truck", brand: "moza" },
     { file: "Moza/MOZA_Revuelto.png", name: "Revuelto", brand: "moza" },
     { file: "Moza/MOZA_Essenza_SCV12.png", name: "Essenza SCV12", brand: "moza", featured: true },
-    // Simagic (10)
     { file: "Simagic/Simagic_GT_NEO.png", name: "GT NEO", brand: "simagic", featured: true },
     { file: "Simagic/Simagic_FX_Formula.png", name: "FX Formula", brand: "simagic" },
     { file: "Simagic/Simagic_FX_Pro.png", name: "FX Pro", brand: "simagic", featured: true },
@@ -50,50 +49,46 @@
     { file: "Simagic/Simagic_GTC.png", name: "GTC", brand: "simagic" },
     { file: "Simagic/Simagic_Aston_Martin_Valkyrie.png", name: "Valkyrie", brand: "simagic", featured: true },
     { file: "Simagic/Simagic_KTM_XBOW_GT2.png", name: "KTM X-BOW GT2", brand: "simagic" },
-    // PXN (4)
     { file: "PXN/PXN_GT_ONE.png", name: "GT ONE", brand: "pxn", featured: true },
     { file: "PXN/PXN_W_FC.png", name: "W FC", brand: "pxn" },
     { file: "PXN/PXN_W_FS.png", name: "W FS", brand: "pxn" },
     { file: "PXN/PXN_W_DS_R2.png", name: "W DS R2", brand: "pxn", featured: true },
-    // Fanatec (3)
     { file: "Fanatec/Fanatec_Formula_V25.png", name: "Formula V2.5", brand: "fanatec" },
     { file: "Fanatec/Fanatec_McLaren_GT3_V2.png", name: "McLaren GT3 V2", brand: "fanatec", featured: true },
     { file: "Fanatec/Fanatec_BMW_M4_GT3.png", name: "BMW M4 GT3", brand: "fanatec", featured: true },
-    // Thrustmaster (3)
     { file: "Thrustmaster/Thrustmaster_SF1000.png", name: "Ferrari SF1000", brand: "thrustmaster", featured: true },
     { file: "Thrustmaster/Thrustmaster_488_GT3.png", name: "Ferrari 488 GT3", brand: "thrustmaster" },
     { file: "Thrustmaster/Thrustmaster_T300_RS.png", name: "T300 RS GT", brand: "thrustmaster" },
-    // Logitech (1)
     { file: "Logitech/Logitech_G_PRO.png", name: "G PRO Racing", brand: "logitech", featured: true },
   ];
 
-  // ===== 22 HUD Modules =====
   const MODULES = {
     driving: {
-      "zh-TW": ["踏板遙測", "獨立轉速燈", "圈速計時", "即時時間差", "輪胎與液態負荷", "車損示意圖", "燃油計算", "彎道提示"],
-      "zh-CN": ["踏板遥测", "独立转速灯", "圈速计时", "实时时间差", "轮胎与液态负荷", "车损示意图", "燃油计算", "弯道提示"],
-      en: ["Pedals Telemetry", "Standalone RPM", "Lap Timing", "Live Delta", "Tyres & Load", "Car Damage", "Fuel Calculator", "Corner Hints"],
+      "zh-TW": ["踏板遙測", "獨立轉速燈", "圈速計時", "即時時間差", "輪胎狀態", "車損示意圖", "燃油計算", "彎道提示"],
+      "zh-CN": ["踏板遥测", "独立转速灯", "圈速计时", "实时时间差", "轮胎状态", "车损示意图", "燃油计算", "弯道提示"],
+      en: ["Pedals", "RPM Lights", "Lap Timing", "Delta Bar", "Tyres", "Damage", "Fuel Calc", "Corner Hints"],
     },
     race: {
-      "zh-TW": ["排行榜", "相對間距 / MFD", "賽旗提示", "起跑紅燈", "F1 風格賽事提示", "快車接近提醒", "進站策略", "獨立進站 MFD"],
-      "zh-CN": ["排行榜", "相对间距 / MFD", "赛旗提示", "起跑红灯", "F1 风格赛事提示", "快车接近提醒", "进站策略", "独立进站 MFD"],
-      en: ["Leaderboard", "Relatives / MFD", "Race Flags", "Start Lights", "F1 Race Banner", "Fast Car Alert", "Pit Strategy", "Pit MFD"],
+      "zh-TW": ["排行榜", "相對間距", "賽旗提示", "發車燈", "賽事提示", "快車提醒", "進站策略", "進站 MFD"],
+      "zh-CN": ["排行榜", "相对间距", "赛旗提示", "发车灯", "赛事提示", "快车提醒", "进站策略", "进站 MFD"],
+      en: ["Leaderboard", "Relatives", "Race Flags", "Start Lights", "Race Toast", "Fast Car Alert", "Pit Strategy", "Pit MFD"],
     },
     assist: {
-      "zh-TW": ["高清抗鋸齒地圖", "盲區雷達", "維修區限速", "天氣與賽溫", "回放遙測控制列", "毛玻璃狀態膠囊條"],
-      "zh-CN": ["高清抗锯齿地图", "盲区雷达", "维修区限速", "天气与赛温", "回放遥测控制列", "毛玻璃状态胶囊条"],
-      en: ["SDF Track Map", "Blind-Spot Radar", "Pit Limiter", "Weather & Track", "Replay Controls", "Status Capsule"],
+      "zh-TW": ["賽道地圖", "盲區雷達", "維修區限速", "天氣與賽溫", "回放控制條", "狀態膠囊條"],
+      "zh-CN": ["赛道地图", "盲区雷达", "维修区限速", "天气与赛温", "回放控制条", "状态胶囊条"],
+      en: ["Track Map", "Radar", "Pit Limiter", "Weather", "Replay Bar", "Status Capsule"],
     },
   };
 
-  // ===== i18n Dictionary (Default: zh-TW) =====
+  const LANG_SHORT = { "zh-TW": "繁中", "zh-CN": "简中", en: "EN" };
+
   const I18N = {
     "zh-TW": {
       "nav.home": "首頁",
-      "nav.wheels": "方向盤圖庫",
-      "nav.modules": "核心模組",
-      "nav.changelog": "更新日誌",
-      "nav.download": "立即下載",
+      "nav.features": "功能",
+      "nav.wheels": "方向盤",
+      "nav.changelog": "更新",
+      "nav.download": "下載",
       "hero.title": "更純粹的<br />賽道遙測。",
       "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>33 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
       "hero.ctaPrimary": "下載 {ver}",
@@ -152,40 +147,55 @@
       "mock.rpmTypeVal": "斜切競速塊",
       "mock.rpmPreset": "轉速燈配色方案",
       "mock.rpmPresetVal": "極簡白銀",
+      "bento.heading": "核心體驗",
+      "bento.r1": "踏板遙測",
+      "bento.r2": "獨立轉速燈",
+      "bento.r3": "輪胎液態負荷",
+      "bento.r4": "排行榜與相對間距",
+      "bento.r5": "盲區雷達",
+      "bento.r6": "獨立進站 MFD",
+      "bento.r7": "全域縮放",
+      "bento.r8": "介面語言",
+      "bento.r9": "配置存檔",
+      "bento.c1Title": "一個選單，掌控 22 個模組",
+      "bento.c1Desc": "涵蓋駕駛遙測、賽況戰術與賽道地圖，全部支援獨立開關、縮放與拖曳排版。",
+      "bento.c1Link": "查看模組清單 →",
+      "bento.c2Title": "遊戲內熱更新",
+      "bento.c2Desc": "開啟設定自動比對版本，可選擇直接更新或略過，保留自訂方向盤與路段資料。",
+      "bento.c2Link": "檢視 version.json ↗",
+      "bento.c3Title": "方向盤圖庫",
+      "bento.c3Desc": "內建 33 款去背方向盤，支援自訂擴充。",
+      "bento.c3Link": "瀏覽全部 →",
+      "bento.c4Title": "開箱即用",
+      "bento.c4Desc": "拖入 Content Manager 安裝，支援配置匯入匯出。",
+      "bento.c4Link": "下載最新版 →",
+      "bento.langChip": "5 種語言",
+      "bento.builtin": "內建",
       "wheels.title": "方向盤圖庫",
       "wheels.subtitle": "內建 33 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
-      "modules.title": "模組與功能",
-      "modules.subtitle": "所有視窗皆可獨立開關、縮放與拖曳排版，支援 5 種語言。",
-      "feat.f1Title": "多人場流暢運行",
-      "feat.f1Desc": "針對大型耐力賽伺服器優化渲染與記憶體複用，減少長時間比賽掉幀。",
-      "feat.f2Title": "遊戲內熱更新",
-      "feat.f2Desc": "開啟設定自動檢查新版，可選擇直接更新或略過，保留自訂方向盤與路段資料。",
-      "feat.f3Title": "多語言介面",
-      "feat.f3Desc": "支援繁體中文、簡體中文、English、Español、Português (BR)。",
-      "feat.f4Title": "佈局編輯與存檔",
-      "feat.f4Desc": "拖曳調整位置與大小、多組配置快速切換，支援剪貼簿匯入匯出與自訂快捷鍵。",
+      "mod.heading": "22 個獨立模組",
       "mod.g1": "駕駛與遙測 (8)",
       "mod.g2": "賽況與戰術 (8)",
       "mod.g3": "地圖與輔助 (6)",
       "install.title": "安裝方式",
-      "install.s1Title": "下載壓縮包",
-      "install.s1Desc": "取得最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 Custom Shaders Patch）。",
-      "install.s2Title": "安裝至遊戲",
-      "install.s2Desc": "拖入 Content Manager 安裝，或解壓覆蓋至 Assetto Corsa 根目錄。",
-      "install.s3Title": "開啟設定",
-      "install.s3Desc": "進賽道後於右側應用欄打開 LEGEND Settings；V1.3.4+ 可直接在遊戲內更新。",
+      "install.s1": "下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。",
+      "install.s2": "拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。",
+      "install.s3": "進賽道後於右側應用欄開啟 LEGEND Settings。",
       "cl.title": "更新紀錄",
       "cl.viewRelease": "Release ↗",
       "cl.v134": "新增 33 款品牌方向盤分類圖庫（支援自訂上傳）與遊戲內增量熱更新。",
-      "footer.credits": "致謝參考：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)",
       "footer.issues": "問題回報",
+      "footer.credits": "參考致謝：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
+      "footer.colNav": "導覽",
+      "footer.colProject": "專案",
+      "footer.colCredits": "致謝",
     },
     "zh-CN": {
       "nav.home": "首页",
-      "nav.wheels": "方向盘图库",
-      "nav.modules": "核心模块",
-      "nav.changelog": "更新日志",
-      "nav.download": "立即下载",
+      "nav.features": "功能",
+      "nav.wheels": "方向盘",
+      "nav.changelog": "更新",
+      "nav.download": "下载",
       "hero.title": "更纯粹的<br />赛道遥测。",
       "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>33 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
       "hero.ctaPrimary": "下载 {ver}",
@@ -244,39 +254,54 @@
       "mock.rpmTypeVal": "斜切竞速块",
       "mock.rpmPreset": "转速灯配色方案",
       "mock.rpmPresetVal": "极简白银",
+      "bento.heading": "核心体验",
+      "bento.r1": "踏板遥测",
+      "bento.r2": "独立转速灯",
+      "bento.r3": "轮胎液态负荷",
+      "bento.r4": "排行榜与相对间距",
+      "bento.r5": "盲区雷达",
+      "bento.r6": "独立进站 MFD",
+      "bento.r7": "全局缩放",
+      "bento.r8": "界面语言",
+      "bento.r9": "配置存档",
+      "bento.c1Title": "一个菜单，掌控 22 个模块",
+      "bento.c1Desc": "涵盖驾驶遥测、赛况战术与赛道地图，全部支持独立开关、缩放与拖拽排版。",
+      "bento.c1Link": "查看模块清单 →",
+      "bento.c2Title": "游戏内热更新",
+      "bento.c2Desc": "打开设置自动比对版本，可选择直接更新或略过，保留自定义方向盘与路段数据。",
+      "bento.c2Link": "查看 version.json ↗",
+      "bento.c3Title": "方向盘图库",
+      "bento.c3Desc": "内置 33 款去背方向盘，支持自定义扩充。",
+      "bento.c3Link": "浏览全部 →",
+      "bento.c4Title": "开箱即用",
+      "bento.c4Desc": "拖入 Content Manager 安装，支持配置导入导出。",
+      "bento.c4Link": "下载最新版 →",
+      "bento.langChip": "5 种语言",
+      "bento.builtin": "内置",
       "wheels.title": "方向盘图库",
       "wheels.subtitle": "内置 33 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
-      "modules.title": "模块与功能",
-      "modules.subtitle": "所有窗口均可独立开关、缩放与拖拽排版，支持 5 种语言。",
-      "feat.f1Title": "多人场流畅运行",
-      "feat.f1Desc": "针对大型耐力赛服务器优化渲染与内存复用，减少长时间比赛掉帧。",
-      "feat.f2Title": "游戏内热更新",
-      "feat.f2Desc": "打开设置自动检查新版，可选择直接更新或略过，保留自定义方向盘与路段数据。",
-      "feat.f3Title": "多语言界面",
-      "feat.f3Desc": "支持简体中文、繁体中文、English、Español、Português (BR)。",
-      "feat.f4Title": "布局编辑与存档",
-      "feat.f4Desc": "拖拽调整位置与大小、多组配置快速切换，支持剪贴板导入导出与自定义快捷键。",
+      "mod.heading": "22 个独立模块",
       "mod.g1": "驾驶与遥测 (8)",
       "mod.g2": "赛况与战术 (8)",
       "mod.g3": "地图与辅助 (6)",
       "install.title": "安装方式",
-      "install.s1Title": "下载压缩包",
-      "install.s1Desc": "获取最新版 <code>LEGEND-HUD-CN.zip</code>（需安装 Custom Shaders Patch）。",
-      "install.s2Title": "安装至游戏",
-      "install.s2Desc": "拖入 Content Manager 安装，或解压覆盖至 Assetto Corsa 根目录。",
-      "install.s3Title": "打开设置",
-      "install.s3Desc": "进赛道后在右侧应用栏打开 LEGEND Settings；V1.3.4+ 可直接在游戏内更新。",
+      "install.s1": "下载最新版 <code>LEGEND-HUD-CN.zip</code>（需安装 CSP）。",
+      "install.s2": "拖入 Content Manager 安装，或解压覆盖至 AC 根目录。",
+      "install.s3": "进赛道后在右侧应用栏打开 LEGEND Settings。",
       "cl.title": "更新记录",
       "cl.viewRelease": "Release ↗",
       "cl.v134": "新增 33 款品牌方向盘分类图库（支持自定义上传）与游戏内增量热更新。",
-      "footer.credits": "致谢参考：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)",
       "footer.issues": "问题反馈",
+      "footer.credits": "参考致谢：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
+      "footer.colNav": "导航",
+      "footer.colProject": "项目",
+      "footer.colCredits": "致谢",
     },
     en: {
       "nav.home": "Home",
+      "nav.features": "Features",
       "nav.wheels": "Wheels",
-      "nav.modules": "Modules",
-      "nav.changelog": "Changelog",
+      "nav.changelog": "Updates",
       "nav.download": "Download",
       "hero.title": "Clean telemetry,<br />every lap.",
       "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>33 brand wheels</strong>, and <strong>in-game updates</strong>.",
@@ -336,45 +361,59 @@
       "mock.rpmTypeVal": "Slant Blocks",
       "mock.rpmPreset": "Color Preset",
       "mock.rpmPresetVal": "Minimal Silver",
+      "bento.heading": "Overview",
+      "bento.r1": "Pedals Telemetry",
+      "bento.r2": "Standalone RPM",
+      "bento.r3": "Fluid Tyre Load",
+      "bento.r4": "Leaderboard & Relatives",
+      "bento.r5": "Blind-Spot Radar",
+      "bento.r6": "Pit MFD",
+      "bento.r7": "Global Scale",
+      "bento.r8": "Language",
+      "bento.r9": "Layout Profile",
+      "bento.c1Title": "22 modules in one menu",
+      "bento.c1Desc": "Toggle, scale, and drag every telemetry, race, and map widget independently.",
+      "bento.c1Link": "View module list →",
+      "bento.c2Title": "In-game updates",
+      "bento.c2Desc": "Checks versions automatically with install or skip choices, keeping custom files intact.",
+      "bento.c2Link": "Inspect version.json ↗",
+      "bento.c3Title": "Wheel gallery",
+      "bento.c3Desc": "33 transparent PNG wheels included, with Custom folder support.",
+      "bento.c3Link": "Browse all →",
+      "bento.c4Title": "Ready to install",
+      "bento.c4Desc": "Drop into Content Manager with clipboard profile sharing.",
+      "bento.c4Link": "Download latest →",
+      "bento.langChip": "5 languages",
+      "bento.builtin": "Built-in",
       "wheels.title": "Steering Wheels",
       "wheels.subtitle": "33 transparent PNG wheels included, plus Custom folder support.",
-      "modules.title": "Modules & Features",
-      "modules.subtitle": "Toggle, scale, and arrange every window independently across 5 languages.",
-      "feat.f1Title": "Smooth in Large Grids",
-      "feat.f1Desc": "Optimized rendering and buffer reuse keep frame times steady in long endurance races.",
-      "feat.f2Title": "In-Game Updates",
-      "feat.f2Desc": "Checks for updates on launch with install or skip choices, keeping custom files intact.",
-      "feat.f3Title": "5 Languages",
-      "feat.f3Desc": "Traditional Chinese, Simplified Chinese, English, Español, and Português (BR).",
-      "feat.f4Title": "Layout & Profiles",
-      "feat.f4Desc": "Drag-and-drop editing, quick profile switching, clipboard import/export, and custom keybinds.",
+      "mod.heading": "22 Independent Modules",
       "mod.g1": "Driving & Telemetry (8)",
       "mod.g2": "Race & Strategy (8)",
       "mod.g3": "Maps & Assist (6)",
       "install.title": "Installation",
-      "install.s1Title": "Download",
-      "install.s1Desc": "Grab the latest <code>LEGEND-HUD-CN.zip</code> (requires Custom Shaders Patch).",
-      "install.s2Title": "Install",
-      "install.s2Desc": "Drop into Content Manager or extract into your Assetto Corsa folder.",
-      "install.s3Title": "Enable",
-      "install.s3Desc": "Open LEGEND Settings from the right app bar. V1.3.4+ supports in-game updates.",
+      "install.s1": "Download the latest <code>LEGEND-HUD-CN.zip</code> (requires CSP).",
+      "install.s2": "Drop into Content Manager or extract into your AC directory.",
+      "install.s3": "Open LEGEND Settings from the right app bar in-game.",
       "cl.title": "Changelog",
       "cl.viewRelease": "Release ↗",
       "cl.v134": "Added 33-wheel brand gallery (with custom upload) and in-game incremental updates.",
-      "footer.credits": "Credits: CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)",
       "footer.issues": "Issues",
+      "footer.credits": "Credits: CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group).",
+      "footer.colNav": "Navigation",
+      "footer.colProject": "Project",
+      "footer.colCredits": "Credits",
     },
   };
 
-  // Fallback release notes (auto-overridden by live version.json)
   let remoteVersion = {
     version: "1.3.5",
     date: "2026-12-31",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 升級「版本與線上更新」雙行排版與「暫不更新」選項，窄視窗與大字體下絕不重疊。\n2. 修復滑桿雙擊重設、自訂方向盤刪除按鈕、頂欄/浮卡點擊穿透、Esc 逐層關閉與退出清理。\n3. 修復小地圖邊框回彈、分段編輯旗標遺失、捲動刪除按鈕錯位及賽道名特殊字元問題。\n4. 熱更新補齊含空格路徑 URL 編碼、CRC 失敗切換鏡像與寫入異常保護，選單細節全面打磨。",
-      "zh-cn": "1. 升级「版本与在线更新」双行排版与「暂不更新」选项，窄窗口与大字号下绝不重叠。\n2. 修复滑块双击重置、自定义方向盘删除按钮、顶栏/浮卡点击穿透、Esc 逐层关闭与退出清理。\n3. 修复小地图边框回弹、分段编辑标志丢失、滚动删除按钮错位及赛道名特殊字符问题。\n4. 热更新补齐含空格路径 URL 编码、CRC 失败切换镜像与写入异常保护，菜单细节全面打磨。",
-      en: "1. Redesigned Version & Updates card (2-tier layout + Skip option) with zero overlap at narrow widths or large UI scales.\n2. Fixed slider double-click reset, custom wheel delete button, overlay click-through, Esc layering, and stale popovers.\n3. Fixed map border slider snap-back, section edit flags, scrolled delete hitbox, and unsafe track names.\n4. Hardened hot-updater with URL encoding, CRC mirror retry, and pcall(io.save) plus UTF-8 truncation & RPM preset fixes.",
+      "zh-tw": "1. 升級「版本與線上更新」雙行排版與「暫不更新」選項，窄視窗與大字體下絕不重疊。\n2. 修復滑桿雙擊重設、自訂方向盤刪除按鈕、頂欄/浮卡點擊穿透、Esc 逐層關閉與退出清理。\n3. 修復小地圖邊框回彈、分段編輯旗標遺失、捲動刪除按鈕錯位及賽道名特殊字元問題。\n4. 熱更新補齊含空格路徑 URL 編碼、CRC 失敗切換鏡像與寫入異常保護。",
+      "zh-cn": "1. 升级「版本与在线更新」双行排版与「暂不更新」选项，窄窗口与大字号下绝不重叠。\n2. 修复滑块双击重置、自定义方向盘删除按钮、顶栏/浮卡点击穿透、Esc 逐层关闭与退出清理。\n3. 修复小地图边框回弹、分段编辑标志丢失、滚动删除按钮错位及赛道名特殊字符问题。\n4. 热更新补齐含空格路径 URL 编码、CRC 失败切换镜像与写入异常保护。",
+      en: "1. Redesigned Version & Updates card (2-tier layout + Skip option) with zero overlap at narrow widths.\n2. Fixed slider double-click reset, custom wheel delete button, overlay click-through, and Esc layering.\n3. Fixed map border snap-back, section edit flags, scrolled delete hitbox, and unsafe track names.\n4. Hardened hot-updater with URL encoding, CRC mirror retry, and pcall(io.save).",
     },
   };
 
@@ -382,7 +421,7 @@
   let currentLang = savedLang && I18N[savedLang] ? savedLang : "zh-TW";
   let currentBrand = "all";
 
-  // ===== Starfield Canvas (deterministic seed in capture mode) =====
+  // ===== Two-Layer Neverlose Starfield + Foreground Soft Bokeh =====
   function initStarfield() {
     const canvas = document.getElementById("starfield");
     if (!canvas) return;
@@ -397,25 +436,32 @@
       return (seed - 1) / 2147483646;
     };
 
-    const starCount = captureMode ? 175 : Math.min(180, Math.floor((w * h) / 7600));
+    const starCount = captureMode ? 150 : Math.min(165, Math.floor((w * h) / 8400));
     const stars = Array.from({ length: starCount }, () => ({
       x: rand() * w,
       y: rand() * h,
-      r: rand() * 1.45 + 0.35,
-      a: rand() * 0.65 + 0.18,
-      vx: (rand() - 0.5) * 0.08,
-      vy: -(rand() * 0.18 + 0.04),
+      r: rand() * 1.2 + 0.35,
+      a: rand() * 0.55 + 0.16,
+      vy: -(rand() * 0.14 + 0.03),
+      vx: (rand() - 0.5) * 0.04,
       tw: rand() * Math.PI * 2,
-      blue: rand() > 0.72,
+      layer: 0.25 + rand() * 0.75,
     }));
 
-    let mx = 0;
-    let my = 0;
+    // Subtle out-of-focus foreground dust motes matching neverlose.cc
+    const bokehCount = captureMode ? 10 : Math.min(12, Math.max(6, Math.floor(w / 140)));
+    const bokeh = Array.from({ length: bokehCount }, () => ({
+      x: rand() * w,
+      y: rand() * h,
+      r: rand() * 4.2 + 2.2,
+      a: rand() * 0.16 + 0.06,
+      vy: -(rand() * 0.22 + 0.08),
+      layer: 1.4,
+    }));
+
+    let scrollY = window.scrollY;
     if (!captureMode) {
-      window.addEventListener("mousemove", (e) => {
-        mx = (e.clientX / w - 0.5) * 20;
-        my = (e.clientY / h - 0.5) * 20;
-      }, { passive: true });
+      window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
       window.addEventListener("resize", () => {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
@@ -424,32 +470,81 @@
 
     function drawFrame(t) {
       ctx.clearRect(0, 0, w, h);
+
       for (const s of stars) {
         if (!captureMode) {
           s.x += s.vx;
           s.y += s.vy;
-          if (s.y < -4) { s.y = h + 4; s.x = rand() * w; }
-          if (s.x < -4) s.x = w + 4;
-          if (s.x > w + 4) s.x = -4;
+          if (s.y < -6) { s.y = h + 6; s.x = rand() * w; }
+          if (s.x < -6) s.x = w + 6;
+          if (s.x > w + 6) s.x = -6;
         }
-        const twinkle = captureMode ? 1 : 0.78 + 0.22 * Math.sin(t * 0.0012 + s.tw);
-        const alpha = s.a * twinkle;
-        const px = s.x - mx * (s.r * 0.35);
-        const py = s.y - my * (s.r * 0.35);
+        const tw = captureMode ? 1 : 0.8 + 0.2 * Math.sin(t * 0.001 + s.tw);
+        const py = ((s.y - scrollY * 0.06 * s.layer) % (h + 12) + (h + 12)) % (h + 12) - 6;
         ctx.beginPath();
-        ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.blue
-          ? `rgba(170, 204, 255, ${alpha})`
-          : `rgba(255, 255, 255, ${alpha})`;
+        ctx.arc(s.x, py, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(225, 232, 248, ${s.a * tw})`;
         ctx.fill();
       }
+
+      for (const b of bokeh) {
+        if (!captureMode) {
+          b.y += b.vy;
+          if (b.y < -16) { b.y = h + 16; b.x = rand() * w; }
+        }
+        const py = ((b.y - scrollY * 0.12) % (h + 32) + (h + 32)) % (h + 32) - 16;
+        const g = ctx.createRadialGradient(b.x, py, 0, b.x, py, b.r * 2.2);
+        g.addColorStop(0, `rgba(220, 228, 245, ${b.a})`);
+        g.addColorStop(1, "rgba(220, 228, 245, 0)");
+        ctx.beginPath();
+        ctx.arc(b.x, py, b.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+
       if (!captureMode) requestAnimationFrame(drawFrame);
     }
 
     drawFrame(0);
   }
 
-  // ===== 1:1 Real HUD Mockup Interactions =====
+  // ===== Mobile Auto-Scale for the 1:1 Real HUD Window =====
+  function initHudScale() {
+    const stage = document.getElementById("hud-scale-stage");
+    const win = document.getElementById("hud-window");
+    const showcase = document.getElementById("hero-showcase");
+    if (!stage || !win || !showcase) return;
+
+    function applyScale() {
+      if (captureMode === "hero" || window.innerWidth > 1080) {
+        stage.style.width = "";
+        stage.style.height = "";
+        stage.style.transform = "";
+        showcase.style.height = "";
+        return;
+      }
+      const pad = window.innerWidth <= 560 ? 32 : 48;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const avail = Math.min(showcase.clientWidth || (vw - pad), vw - pad);
+      const nativeW = 810;
+      const nativeH = win.offsetHeight || 540;
+      const scale = Math.min(1, Math.max(0.3, avail / nativeW));
+      stage.style.width = `${nativeW}px`;
+      stage.style.height = `${nativeH}px`;
+      stage.style.transform = `scale(${scale.toFixed(4)})`;
+      showcase.style.height = `${Math.ceil(nativeH * scale)}px`;
+    }
+
+    window.addEventListener("resize", applyScale);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(applyScale);
+    }
+    setTimeout(applyScale, 120);
+    applyScale();
+    window.__applyHudScale = applyScale;
+  }
+
+  // ===== 1:1 Real HUD Mockup + Inertial 3D Mouse Parallax =====
   function initMockup() {
     let mockBrand = "all";
     let mockWheelFile = "Moza/MOZA_FSR2.png";
@@ -528,16 +623,14 @@
       }
     }
 
-    const defaultW = WHEELS.find((w) => w.file === mockWheelFile) || WHEELS[2];
-    updateMockPreview(defaultW);
+    updateMockPreview(WHEELS.find((w) => w.file === mockWheelFile) || WHEELS[2]);
     renderMiniGallery();
     window.__renderMiniGallery = renderMiniGallery;
 
-    // Flat Real Minimal Silver RPM Blocks (18 oblique segments: 11 lit white, 3 off grey, 4 dark red zone)
+    // Flat Minimal Silver RPM Blocks
     const rpmBars = document.getElementById("mock-rpm-bars");
     if (rpmBars) {
-      const segs = 18;
-      for (let i = 0; i < segs; i++) {
+      for (let i = 0; i < 18; i++) {
         const el = document.createElement("span");
         el.className = "rpm-seg";
         if (i < 11) el.classList.add("lit");
@@ -546,7 +639,7 @@
       }
     }
 
-    // All 6 Real Theme Presets from menuTheme.lua
+    // 6 Real Theme Presets from menuTheme.lua
     const THEMES = [
       { ac: "#5282ff", rgb: "82, 130, 255", bg: "#0d1017", sb: "#101621", cd: "#131721", ct: "#191e2a", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian" } },
       { ac: "#e5484d", rgb: "229, 72, 77", bg: "#0c0d10", sb: "#090a0d", cd: "#131419", ct: "#191a21", label: { "zh-TW": "碳黑緋紅", "zh-CN": "碳黑绯红", en: "Crimson" } },
@@ -576,14 +669,12 @@
       });
     }
 
-    // Interactive Toggles
     document.querySelectorAll(".hud-toggle-row, .hud-switch-btn").forEach((el) => {
       el.addEventListener("click", () => {
         el.dataset.checked = el.dataset.checked === "true" ? "false" : "true";
       });
     });
 
-    // Scale Slider with live track fill
     const slider = document.getElementById("mock-scale-slider");
     const valEl = document.getElementById("mock-scale-val");
     if (slider && valEl) {
@@ -595,29 +686,77 @@
       });
     }
 
-    // Subtle 3D Mouse Parallax
+    // Smooth Inertial 3D Parallax (desktop only)
     const showcase = document.getElementById("hero-showcase");
-    if (!captureMode && showcase && tiltEl && window.matchMedia("(min-width: 1081px)").matches) {
+    if (!captureMode && showcase && tiltEl) {
+      let curX = 3.5;
+      let curY = -11;
+      let tgtX = 3.5;
+      let tgtY = -11;
       showcase.addEventListener("mousemove", (e) => {
+        if (window.innerWidth <= 1080) return;
         const rect = showcase.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width - 0.5;
         const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltEl.style.transform = `rotateY(${(-11 + rx * 7).toFixed(2)}deg) rotateX(${(3.5 - ry * 5.5).toFixed(2)}deg) rotateZ(-1.6deg)`;
+        tgtY = -11 + rx * 7.5;
+        tgtX = 3.5 - ry * 5.5;
       });
       showcase.addEventListener("mouseleave", () => {
-        tiltEl.style.transform = "rotateY(-11deg) rotateX(3.5deg) rotateZ(-1.6deg)";
+        tgtX = 3.5;
+        tgtY = -11;
       });
+      const stepTilt = () => {
+        if (window.innerWidth > 1080) {
+          curX += (tgtX - curX) * 0.085;
+          curY += (tgtY - curY) * 0.085;
+          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-1.6deg)`;
+        }
+        requestAnimationFrame(stepTilt);
+      };
+      requestAnimationFrame(stepTilt);
     }
   }
 
-  // ===== Render Brand Filters & 33 Wheels =====
+  // ===== Bento Market-Style Wheel Rows =====
+  function renderBentoWheelRows() {
+    const host = document.getElementById("bento-wheel-rows");
+    if (!host) return;
+    host.innerHTML = "";
+    const picks = [
+      WHEELS.find((w) => w.file === "Moza/MOZA_FSR2.png"),
+      WHEELS.find((w) => w.file === "Simagic/Simagic_GT_NEO.png"),
+      WHEELS.find((w) => w.file === "Fanatec/Fanatec_BMW_M4_GT3.png"),
+    ].filter(Boolean);
+    const builtinLbl = I18N[currentLang]["bento.builtin"] || "Built-in";
+    picks.forEach((w) => {
+      const row = document.createElement("div");
+      row.className = "bento-wrow";
+      const img = document.createElement("img");
+      img.src = `${WHEEL_CDN}${w.file}`;
+      img.alt = w.name;
+      img.onerror = () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          img.src = `${WHEEL_RAW}${w.file}`;
+        }
+      };
+      const name = document.createElement("strong");
+      const brand = w.brand.charAt(0).toUpperCase() + w.brand.slice(1);
+      name.textContent = `${brand} ${w.name}`;
+      const badge = document.createElement("span");
+      badge.textContent = builtinLbl;
+      row.append(img, name, badge);
+      host.appendChild(row);
+    });
+  }
+
   function simpleWheelSvg() {
     return `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <circle cx="60" cy="60" r="46" stroke="#dce5f5" stroke-width="10"/>
       <path d="M18 56 H102" stroke="#9aa8c4" stroke-width="7" stroke-linecap="round"/>
       <path d="M60 60 V102" stroke="#9aa8c4" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="60" cy="60" r="14" fill="#171e2f" stroke="#4d7cff" stroke-width="3"/>
-      <rect x="57" y="10" width="6" height="10" rx="2" fill="#4d7cff"/>
+      <circle cx="60" cy="60" r="14" fill="#171e2f" stroke="#5282ff" stroke-width="3"/>
+      <rect x="57" y="10" width="6" height="10" rx="2" fill="#5282ff"/>
     </svg>`;
   }
 
@@ -691,12 +830,11 @@
   }
 
   function renderModules() {
-    const map = [
+    [
       ["chips-driving", MODULES.driving],
       ["chips-race", MODULES.race],
       ["chips-assist", MODULES.assist],
-    ];
-    map.forEach(([id, dict]) => {
+    ].forEach(([id, dict]) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.innerHTML = (dict[currentLang] || dict["zh-TW"])
@@ -715,6 +853,12 @@
 
     const mockVer = document.getElementById("mock-ver");
     if (mockVer) mockVer.textContent = verTag;
+
+    const codeVer = document.getElementById("bento-code-ver");
+    if (codeVer) codeVer.textContent = `"${ver}"`;
+
+    const pkgVer = document.getElementById("bento-pkg-ver");
+    if (pkgVer) pkgVer.textContent = `${verTag} · CSP`;
 
     const ctaText = document.getElementById("hero-cta-text");
     if (ctaText) {
@@ -747,7 +891,10 @@
     document.body.classList.toggle("lang-zh-CN", currentLang === "zh-CN");
     document.body.classList.toggle("lang-zh-TW", currentLang === "zh-TW");
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const curLbl = document.getElementById("lang-current");
+    if (curLbl) curLbl.textContent = LANG_SHORT[currentLang] || "繁中";
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === currentLang);
     });
 
@@ -763,32 +910,87 @@
 
     if (window.__applyThemeLabel) window.__applyThemeLabel();
     if (window.__renderMiniGallery) window.__renderMiniGallery();
+    renderBentoWheelRows();
     renderBrandFilters();
     renderWheels();
     renderModules();
     renderChangelog();
-    if (window.__syncNavIndicator) {
-      requestAnimationFrame(window.__syncNavIndicator);
-    }
+    if (window.__syncNavIndicator) requestAnimationFrame(window.__syncNavIndicator);
+    if (window.__applyHudScale) requestAnimationFrame(window.__applyHudScale);
   }
 
-  async function fetchLiveVersion() {
-    if (captureMode) return;
-    const urls = [`${CDN_BASE}version.json`, `${RAW_BASE}version.json`];
-    for (const url of urls) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data && data.version) {
-          remoteVersion = data;
-          renderChangelog();
-          return;
+  // ===== Dropdown Language Switcher + Mobile Menu =====
+  function initHeaderMenus() {
+    const langDD = document.getElementById("lang-dd");
+    const langBtn = document.getElementById("lang-trigger");
+    const burger = document.getElementById("nav-burger");
+    const drawer = document.getElementById("mobile-drawer");
+
+    if (langDD && langBtn) {
+      langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = langDD.classList.toggle("open");
+        langBtn.setAttribute("aria-expanded", String(open));
+        if (open && drawer && burger) {
+          drawer.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
         }
-      } catch (_) {
-        // try next mirror
-      }
+      });
+      document.querySelectorAll(".lang-option").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          applyLanguage(opt.dataset.lang);
+          langDD.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        });
+      });
     }
+
+    if (burger && drawer) {
+      burger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = drawer.classList.toggle("open");
+        burger.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", String(open));
+        if (open && langDD && langBtn) {
+          langDD.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          drawer.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    document.addEventListener("click", () => {
+      if (langDD && langBtn) {
+        langDD.classList.remove("open");
+        langBtn.setAttribute("aria-expanded", "false");
+      }
+      if (drawer && burger) {
+        drawer.classList.remove("open");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (langDD && langBtn) {
+          langDD.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        }
+        if (drawer && burger) {
+          drawer.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        }
+      }
+    });
   }
 
   // ===== Sliding Navbar Active Pill & Scroll Spy =====
@@ -847,9 +1049,7 @@
       let current = sectionIds[0];
       for (const id of sectionIds) {
         const sec = document.getElementById(id);
-        if (sec && sec.offsetTop <= probeY) {
-          current = id;
-        }
+        if (sec && sec.offsetTop <= probeY) current = id;
       }
       if (current !== activeNavId) setActiveNav(current);
     }, { passive: true });
@@ -862,15 +1062,47 @@
     setActiveNav(activeNavId);
   }
 
-  // Bind language buttons
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-  });
+  // ===== Subtle Scroll-Reveal Animations =====
+  function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (captureMode || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  }
 
-  // Boot
+  async function fetchLiveVersion() {
+    if (captureMode) return;
+    for (const url of [`${CDN_BASE}version.json`, `${RAW_BASE}version.json`]) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && data.version) {
+          remoteVersion = data;
+          renderChangelog();
+          return;
+        }
+      } catch (_) {}
+    }
+  }
+
   initStarfield();
+  initHudScale();
   initMockup();
+  initHeaderMenus();
   initNavPills();
+  initReveal();
   applyLanguage(currentLang);
   fetchLiveVersion();
 })();

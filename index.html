@@ -3,25 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEGEND HUD — Assetto Corsa 多組別耐力賽自訂 HUD</title>
-  <meta name="description" content="專為 Assetto Corsa (CSP) 打造的高性能多組別耐力賽自訂 HUD：22 個獨立模組、33 款透明品牌方向盤圖庫、5 種語言完整支援與遊戲內一鍵增量熱更新。" />
-  <meta name="theme-color" content="#07090F" />
+  <title>LEGEND HUD — Assetto Corsa 自訂 HUD</title>
+  <meta name="description" content="適用於 Assetto Corsa (CSP) 的自訂 HUD，內建 22 個獨立模組、33 款透明品牌方向盤圖庫與遊戲內增量熱更新。" />
+  <meta name="theme-color" content="#08090c" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="LEGEND HUD — Assetto Corsa 多組別耐力賽自訂 HUD" />
-  <meta property="og:description" content="22 個獨立 HUD 模組、33 款透明品牌方向盤圖庫、遊戲內一鍵增量熱更新。" />
+  <meta property="og:title" content="LEGEND HUD — Assetto Corsa 自訂 HUD" />
+  <meta property="og:description" content="22 個獨立模組、33 款品牌方向盤圖庫、遊戲內直接更新。" />
   <meta property="og:image" content="https://cdn.jsdelivr.net/gh/LegendMiss-L/LEGEND-HUD@main/.github/assets/hero-banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="lang-zh-TW">
-  <!-- Fullscreen Starfield Canvas -->
+  <!-- Fullscreen Two-Layer Neverlose Starfield + Bokeh Canvas -->
   <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="ambient-glow ambient-hero" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-mid" aria-hidden="true"></div>
 
-  <!-- Floating Pill Navbar -->
+  <!-- Floating Neverlose Pill Navbar -->
   <header class="navbar-wrap" id="navbar">
     <nav class="navbar">
       <div class="nav-left">
@@ -31,25 +29,43 @@
         <div class="nav-pills" id="nav-pills">
           <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
           <a href="#hero" class="nav-pill active" data-i18n="nav.home">首頁</a>
-          <a href="#wheels" class="nav-pill" data-i18n="nav.wheels">方向盤圖庫</a>
-          <a href="#modules" class="nav-pill" data-i18n="nav.modules">核心模組</a>
-          <a href="#changelog" class="nav-pill" data-i18n="nav.changelog">更新日誌</a>
+          <a href="#bento" class="nav-pill" data-i18n="nav.features">功能</a>
+          <a href="#wheels" class="nav-pill" data-i18n="nav.wheels">方向盤</a>
+          <a href="#changelog" class="nav-pill" data-i18n="nav.changelog">更新</a>
         </div>
       </div>
 
       <div class="nav-right">
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="zh-TW">繁中</button>
-          <button type="button" class="lang-btn" data-lang="zh-CN">简中</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <div class="lang-dd" id="lang-dd">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></svg>
+            <span id="lang-current">繁中</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox">
+            <button type="button" class="lang-option active" data-lang="zh-TW">繁體中文</button>
+            <button type="button" class="lang-option" data-lang="zh-CN">简体中文</button>
+            <button type="button" class="lang-option" data-lang="en">English</button>
+          </div>
         </div>
-        <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener" class="nav-outline-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+        <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener" class="nav-outline-btn" aria-label="GitHub">
           <span>GitHub</span>
         </a>
-        <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" class="nav-cta-btn" data-i18n="nav.download">立即下載</a>
+        <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" class="nav-cta-btn" data-i18n="nav.download">下載</a>
+        <button type="button" class="nav-burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
     </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#hero" class="mobile-link" data-i18n="nav.home">首頁</a>
+      <a href="#bento" class="mobile-link" data-i18n="nav.features">功能</a>
+      <a href="#wheels" class="mobile-link" data-i18n="nav.wheels">方向盤</a>
+      <a href="#changelog" class="mobile-link" data-i18n="nav.changelog">更新</a>
+      <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener" class="mobile-link mobile-ext">GitHub ↗</a>
+    </div>
   </header>
 
   <main>
@@ -78,395 +94,414 @@
           </div>
         </div>
 
-        <!-- 3D Perspective-Tilted 1:1 Real LEGEND HUD Settings Window -->
+        <!-- 1:1 Real LEGEND HUD V1.3.5 Window with Inertial 3D Parallax & Mobile Auto-Scale -->
         <div class="hero-showcase" id="hero-showcase">
-          <div class="hud-exposure" aria-hidden="true"></div>
-          <div class="hud-perspective" id="hud-tilt">
-            <div class="hud-window">
-              <!-- Exact Real Sidebar -->
-              <aside class="hud-sidebar">
-                <div class="hud-brand">
-                  <div class="hud-lg-tile">
-                    <img src="assets/legend_mark.png" alt="LG" />
-                  </div>
-                  <div class="hud-brand-meta">
-                    <span class="hud-brand-name">LEGEND</span>
-                    <span class="hud-brand-sub">Assetto Corsa · <em id="mock-ver">V1.3.5</em></span>
-                  </div>
-                </div>
-
-                <div class="hud-nav-group hud-nav-top">
-                  <div class="hud-nav-row"><span class="hud-ico">⛭</span><span data-i18n="mock.navGeneral">一般</span></div>
-                  <div class="hud-nav-row"><span class="hud-ico">◈</span><span data-i18n="mock.navTheme">主題與節日</span></div>
-                  <div class="hud-nav-row"><span class="hud-ico">▤</span><span data-i18n="mock.navChangelog">更新日誌</span></div>
-                </div>
-
-                <div class="hud-nav-group">
-                  <div class="hud-nav-label" data-i18n="mock.grpDriving">駕駛</div>
-                  <div class="hud-nav-row active"><span class="hud-ico">◎</span><span data-i18n="mock.navPedals">踏板</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">◔</span><span data-i18n="mock.navLaps">圈速</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">ılı</span><span data-i18n="mock.navDelta">時間差</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">◉</span><span data-i18n="mock.navTyres">輪胎</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⬡</span><span data-i18n="mock.navDamage">車損</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⏣</span><span data-i18n="mock.navFuel">燃油計算</span><i class="hud-dot on"></i></div>
-                </div>
-
-                <div class="hud-nav-group">
-                  <div class="hud-nav-label" data-i18n="mock.grpRace">賽況</div>
-                  <div class="hud-nav-row"><span class="hud-ico">▤</span><span data-i18n="mock.navLB">排行榜</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⇄</span><span data-i18n="mock.navRel">相對間距</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⚑</span><span data-i18n="mock.navFlags">賽旗</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⋮</span><span data-i18n="mock.navLights">發車燈</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⍾</span><span data-i18n="mock.navToast">賽事提示</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">△</span><span data-i18n="mock.navAlert">快車提醒</span><i class="hud-dot on"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">⌖</span><span data-i18n="mock.navPit">進站策略</span><i class="hud-dot off"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">P</span><span data-i18n="mock.navPitLane">維修區</span><i class="hud-dot off"></i></div>
-                  <div class="hud-nav-row"><span class="hud-ico">▷</span><span data-i18n="mock.navReplay">回放控制條</span><i class="hud-dot off"></i></div>
-                </div>
-
-                <div class="hud-sidebar-footer">
-                  <div class="hud-edit-row">
-                    <div class="hud-edit-pill">
-                      <span>⸬</span>
-                      <span data-i18n="mock.layoutEdit">佈局編輯模式</span>
+          <div class="hud-scale-stage" id="hud-scale-stage">
+            <div class="hud-exposure" aria-hidden="true"></div>
+            <div class="hud-perspective" id="hud-tilt">
+              <div class="hud-window" id="hud-window">
+                <!-- Exact Real Sidebar -->
+                <aside class="hud-sidebar">
+                  <div class="hud-brand">
+                    <div class="hud-lg-tile">
+                      <img src="assets/legend_mark.png" alt="LG" />
                     </div>
-                    <button type="button" class="hud-reset-sq" aria-label="Reset">↻</button>
-                  </div>
-                  <div class="hud-driver-card">
-                    <div class="hud-avatar">LG</div>
-                    <div class="hud-driver-meta">
-                      <strong>LegendMiss</strong>
-                      <span>Alfa Romeo 155 TI V6</span>
-                      <span>Nordschleife - Enduran...</span>
-                    </div>
-                    <span class="hud-drv-chev">›</span>
-                  </div>
-                </div>
-              </aside>
-
-              <!-- Exact Real Content Pane -->
-              <div class="hud-main">
-                <!-- Topbar -->
-                <div class="hud-topbar">
-                  <div class="hud-topbar-left">
-                    <div class="hud-chip">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
-                      <span data-i18n="mock.profile">方案 1</span>
-                      <span class="chev">⌄</span>
-                    </div>
-                    <button type="button" class="hud-chip theme-cycle-btn" id="theme-cycle-btn" title="點擊切換選單配色預設">
-                      <i class="theme-swatch" id="theme-swatch"></i>
-                      <span id="theme-label">深曜藍</span>
-                      <span class="chev">⌄</span>
-                    </button>
-                  </div>
-                  <div class="hud-topbar-right">
-                    <span class="hud-icon-btn">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </span>
-                    <span class="hud-icon-btn">×</span>
-                  </div>
-                </div>
-
-                <!-- Pinned Page Header -->
-                <div class="hud-page-header">
-                  <h3 class="hud-page-title" data-i18n="mock.navPedals">踏板</h3>
-                  <div class="hud-page-actions">
-                    <span class="hud-action-btn" data-i18n="mock.recenter">居中找回</span>
-                    <span class="hud-action-btn" data-i18n="mock.resetDefault">恢復預設</span>
-                    <div class="hud-enable-wrap">
-                      <span data-i18n="mock.enableWin">啟用此視窗</span>
-                      <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Enable HUD"></button>
+                    <div class="hud-brand-meta">
+                      <span class="hud-brand-name">LEGEND</span>
+                      <span class="hud-brand-sub">Assetto Corsa · <em id="mock-ver">V1.3.5</em></span>
                     </div>
                   </div>
-                </div>
 
-                <!-- Exact 2-Column Pedals Form -->
-                <div class="hud-pane-grid">
-                  <!-- Left Column -->
-                  <div class="hud-col">
-                    <div class="hud-sec-label" data-i18n="mock.navGeneral">一般</div>
-                    <div class="hud-card">
-                      <div class="hud-row">
-                        <span data-i18n="mock.scale">縮放</span>
-                        <div class="hud-slider-wrap">
-                          <input type="range" min="30" max="300" value="100" class="hud-slider" id="mock-scale-slider" />
-                          <span class="hud-val" id="mock-scale-val">1.00</span>
+                  <div class="hud-nav-group hud-nav-top">
+                    <div class="hud-nav-row"><span class="hud-ico">⛭</span><span data-i18n="mock.navGeneral">一般</span></div>
+                    <div class="hud-nav-row"><span class="hud-ico">◈</span><span data-i18n="mock.navTheme">主題與節日</span></div>
+                    <div class="hud-nav-row"><span class="hud-ico">▤</span><span data-i18n="mock.navChangelog">更新日誌</span></div>
+                  </div>
+
+                  <div class="hud-nav-group">
+                    <div class="hud-nav-label" data-i18n="mock.grpDriving">駕駛</div>
+                    <div class="hud-nav-row active"><span class="hud-ico">◎</span><span data-i18n="mock.navPedals">踏板</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">◔</span><span data-i18n="mock.navLaps">圈速</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">ılı</span><span data-i18n="mock.navDelta">時間差</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">◉</span><span data-i18n="mock.navTyres">輪胎</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⬡</span><span data-i18n="mock.navDamage">車損</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⏣</span><span data-i18n="mock.navFuel">燃油計算</span><i class="hud-dot on"></i></div>
+                  </div>
+
+                  <div class="hud-nav-group">
+                    <div class="hud-nav-label" data-i18n="mock.grpRace">賽況</div>
+                    <div class="hud-nav-row"><span class="hud-ico">▤</span><span data-i18n="mock.navLB">排行榜</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⇄</span><span data-i18n="mock.navRel">相對間距</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⚑</span><span data-i18n="mock.navFlags">賽旗</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⋮</span><span data-i18n="mock.navLights">發車燈</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⍾</span><span data-i18n="mock.navToast">賽事提示</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">△</span><span data-i18n="mock.navAlert">快車提醒</span><i class="hud-dot on"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">⌖</span><span data-i18n="mock.navPit">進站策略</span><i class="hud-dot off"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">P</span><span data-i18n="mock.navPitLane">維修區</span><i class="hud-dot off"></i></div>
+                    <div class="hud-nav-row"><span class="hud-ico">▷</span><span data-i18n="mock.navReplay">回放控制條</span><i class="hud-dot off"></i></div>
+                  </div>
+
+                  <div class="hud-sidebar-footer">
+                    <div class="hud-edit-row">
+                      <div class="hud-edit-pill">
+                        <span>⸬</span>
+                        <span data-i18n="mock.layoutEdit">佈局編輯模式</span>
+                      </div>
+                      <button type="button" class="hud-reset-sq" aria-label="Reset">↻</button>
+                    </div>
+                    <div class="hud-driver-card">
+                      <div class="hud-avatar">LG</div>
+                      <div class="hud-driver-meta">
+                        <strong>LegendMiss</strong>
+                        <span>Alfa Romeo 155 TI V6</span>
+                        <span>Nordschleife - Enduran...</span>
+                      </div>
+                      <span class="hud-drv-chev">›</span>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- Exact Real Content Pane -->
+                <div class="hud-main">
+                  <div class="hud-topbar">
+                    <div class="hud-topbar-left">
+                      <div class="hud-chip">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                        <span data-i18n="mock.profile">方案 1</span>
+                        <span class="chev">⌄</span>
+                      </div>
+                      <button type="button" class="hud-chip theme-cycle-btn" id="theme-cycle-btn" title="切換選單配色預設">
+                        <i class="theme-swatch" id="theme-swatch"></i>
+                        <span id="theme-label">深曜藍</span>
+                        <span class="chev">⌄</span>
+                      </button>
+                    </div>
+                    <div class="hud-topbar-right">
+                      <span class="hud-icon-btn">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      </span>
+                      <span class="hud-icon-btn">×</span>
+                    </div>
+                  </div>
+
+                  <div class="hud-page-header">
+                    <h3 class="hud-page-title" data-i18n="mock.navPedals">踏板</h3>
+                    <div class="hud-page-actions">
+                      <span class="hud-action-btn" data-i18n="mock.recenter">居中找回</span>
+                      <span class="hud-action-btn" data-i18n="mock.resetDefault">恢復預設</span>
+                      <div class="hud-enable-wrap">
+                        <span data-i18n="mock.enableWin">啟用此視窗</span>
+                        <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Enable HUD"></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hud-pane-grid">
+                    <div class="hud-col">
+                      <div class="hud-sec-label" data-i18n="mock.navGeneral">一般</div>
+                      <div class="hud-card">
+                        <div class="hud-row">
+                          <span data-i18n="mock.scale">縮放</span>
+                          <div class="hud-slider-wrap">
+                            <input type="range" min="30" max="300" value="100" class="hud-slider" id="mock-scale-slider" />
+                            <span class="hud-val" id="mock-scale-val">1.00</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div class="hud-sec-label" data-i18n="mock.secSteering">轉向與儀表</div>
-                    <div class="hud-card">
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.gear">檔位</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.speed">車速</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span>ABS</span>
-                        <span class="hud-inline-right">
-                          <em class="hud-hint-blue" data-i18n="mock.noAbs">該車輛沒有 ABS</em>
-                          <i class="hud-switch"></i>
-                        </span>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.wheel">方向盤</span><i class="hud-switch"></i>
-                      </button>
+                      <div class="hud-sec-label" data-i18n="mock.secSteering">轉向與儀表</div>
+                      <div class="hud-card">
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.gear">檔位</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.speed">車速</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span>ABS</span>
+                          <span class="hud-inline-right">
+                            <em class="hud-hint-blue" data-i18n="mock.noAbs">該車輛沒有 ABS</em>
+                            <i class="hud-switch"></i>
+                          </span>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.wheel">方向盤</span><i class="hud-switch"></i>
+                        </button>
 
-                      <!-- Real V1.3.5 wheelGallery inside the card -->
-                      <div class="hud-wg">
-                        <div class="hud-wg-preview">
-                          <div class="hud-wg-thumb">
-                            <img id="mock-wheel-img" alt="MOZA FSR2" src="" />
+                        <div class="hud-wg">
+                          <div class="hud-wg-preview">
+                            <div class="hud-wg-thumb">
+                              <img id="mock-wheel-img" alt="MOZA FSR2" src="" />
+                            </div>
+                            <div class="hud-wg-meta">
+                              <strong id="mock-wheel-name">FSR2</strong>
+                              <span id="mock-wheel-sub">Moza · 33</span>
+                            </div>
+                            <span class="hud-wg-upload" data-i18n="mock.uploadWheel">上傳方向盤</span>
                           </div>
-                          <div class="hud-wg-meta">
-                            <strong id="mock-wheel-name">FSR2</strong>
-                            <span id="mock-wheel-sub">Moza · 33 款</span>
-                          </div>
-                          <span class="hud-wg-upload" data-i18n="mock.uploadWheel">上傳方向盤</span>
+                          <div class="hud-wg-pills" id="mock-wg-pills"></div>
+                          <div class="hud-wg-grid" id="mock-wg-grid"></div>
                         </div>
-                        <div class="hud-wg-pills" id="mock-wg-pills"></div>
-                        <div class="hud-wg-grid" id="mock-wg-grid"></div>
+                      </div>
+
+                      <div class="hud-sec-label" data-i18n="mock.secOthers">其他</div>
+                      <div class="hud-card">
+                        <div class="hud-row">
+                          <span data-i18n="mock.fuel">燃油</span>
+                          <span class="hud-inline-right">
+                            <span class="hud-drop-mini" data-i18n="mock.posBR">右下</span>
+                            <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Fuel"></button>
+                          </span>
+                        </div>
+                        <div class="hud-row">
+                          <span data-i18n="mock.bb">煞車平衡</span>
+                          <span class="hud-inline-right">
+                            <span class="hud-drop-mini" data-i18n="mock.posBL">左下</span>
+                            <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Brake Bias"></button>
+                          </span>
+                        </div>
+                        <button type="button" class="hud-toggle-row" data-checked="false">
+                          <span data-i18n="mock.tc">循跡控制</span>
+                          <span class="hud-inline-right">
+                            <em class="hud-hint-blue" data-i18n="mock.noTc">該車輛沒有循跡控制</em>
+                            <i class="hud-switch"></i>
+                          </span>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="false">
+                          <span>DRS</span>
+                          <span class="hud-inline-right">
+                            <em class="hud-hint-blue" data-i18n="mock.noDrs">該車輛沒有 DRS</em>
+                            <i class="hud-switch"></i>
+                          </span>
+                        </button>
                       </div>
                     </div>
 
-                    <div class="hud-sec-label" data-i18n="mock.secOthers">其他</div>
-                    <div class="hud-card">
-                      <div class="hud-row">
-                        <span data-i18n="mock.fuel">燃油</span>
-                        <span class="hud-inline-right">
-                          <span class="hud-drop-mini" data-i18n="mock.posBR">右下</span>
-                          <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Fuel"></button>
-                        </span>
+                    <div class="hud-col">
+                      <div class="hud-sec-label" data-i18n="mock.navPedals">踏板</div>
+                      <div class="hud-card">
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.throttle">油門</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.brake">煞車</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.clutch">離合器</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="false">
+                          <span data-i18n="mock.handbrake">手煞車</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.pct">踏板顯示百分比</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.limits">限位刻度線</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="true">
+                          <span data-i18n="mock.ffb">顯示 FFB 削波條</span><i class="hud-switch"></i>
+                        </button>
+                        <button type="button" class="hud-toggle-row" data-checked="false">
+                          <span data-i18n="mock.assist">ABS/TC 介入踏板高亮</span><i class="hud-switch"></i>
+                        </button>
                       </div>
-                      <div class="hud-row">
-                        <span data-i18n="mock.bb">煞車平衡</span>
-                        <span class="hud-inline-right">
-                          <span class="hud-drop-mini" data-i18n="mock.posBL">左下</span>
-                          <button type="button" class="hud-switch-btn" data-checked="true" aria-label="Brake Bias"></button>
-                        </span>
-                      </div>
-                      <button type="button" class="hud-toggle-row" data-checked="false">
-                        <span data-i18n="mock.tc">循跡控制</span>
-                        <span class="hud-inline-right">
-                          <em class="hud-hint-blue" data-i18n="mock.noTc">該車輛沒有循跡控制</em>
-                          <i class="hud-switch"></i>
-                        </span>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="false">
-                        <span>DRS</span>
-                        <span class="hud-inline-right">
-                          <em class="hud-hint-blue" data-i18n="mock.noDrs">該車輛沒有 DRS</em>
-                          <i class="hud-switch"></i>
-                        </span>
-                      </button>
-                    </div>
-                  </div>
 
-                  <!-- Right Column -->
-                  <div class="hud-col">
-                    <div class="hud-sec-label" data-i18n="mock.navPedals">踏板</div>
-                    <div class="hud-card">
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.throttle">油門</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.brake">煞車</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.clutch">離合器</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="false">
-                        <span data-i18n="mock.handbrake">手煞車</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.pct">踏板顯示百分比</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.limits">限位刻度線</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span data-i18n="mock.ffb">顯示 FFB 削波條</span><i class="hud-switch"></i>
-                      </button>
-                      <button type="button" class="hud-toggle-row" data-checked="false">
-                        <span data-i18n="mock.assist">ABS/TC 介入踏板高亮</span><i class="hud-switch"></i>
-                      </button>
-                    </div>
-
-                    <div class="hud-sec-label">RPM &amp; P2P</div>
-                    <div class="hud-card">
-                      <button type="button" class="hud-toggle-row" data-checked="true">
-                        <span>RPM</span>
-                        <span class="hud-inline-right">
-                          <em class="hud-dots-more">•••</em>
-                          <i class="hud-switch"></i>
-                        </span>
-                      </button>
-                      <div class="hud-row">
-                        <span data-i18n="mock.rpmPos">位置</span>
-                        <span class="hud-drop-wide" data-i18n="mock.rpmPosVal">頂部通欄（全寬）</span>
-                      </div>
-                      <div class="hud-row">
-                        <span data-i18n="mock.rpmType">類型</span>
-                        <span class="hud-drop-wide" data-i18n="mock.rpmTypeVal">斜切競速塊</span>
-                      </div>
-                      <div class="hud-rpm-box">
-                        <div class="hud-rpm-bars" id="mock-rpm-bars"></div>
-                        <div class="hud-rpm-readout">
-                          <strong>5750</strong>
+                      <div class="hud-sec-label">RPM &amp; P2P</div>
+                      <div class="hud-card">
+                        <button type="button" class="hud-toggle-row" data-checked="true">
                           <span>RPM</span>
+                          <span class="hud-inline-right">
+                            <em class="hud-dots-more">•••</em>
+                            <i class="hud-switch"></i>
+                          </span>
+                        </button>
+                        <div class="hud-row">
+                          <span data-i18n="mock.rpmPos">位置</span>
+                          <span class="hud-drop-wide" data-i18n="mock.rpmPosVal">頂部通欄（全寬）</span>
                         </div>
-                      </div>
-                      <div class="hud-row">
-                        <span data-i18n="mock.rpmPreset">轉速燈配色方案</span>
-                        <span class="hud-drop-wide" data-i18n="mock.rpmPresetVal">極簡白銀</span>
+                        <div class="hud-row">
+                          <span data-i18n="mock.rpmType">類型</span>
+                          <span class="hud-drop-wide" data-i18n="mock.rpmTypeVal">斜切競速塊</span>
+                        </div>
+                        <div class="hud-rpm-box">
+                          <div class="hud-rpm-bars" id="mock-rpm-bars"></div>
+                          <div class="hud-rpm-readout">
+                            <strong>5750</strong>
+                            <span>RPM</span>
+                          </div>
+                        </div>
+                        <div class="hud-row">
+                          <span data-i18n="mock.rpmPreset">轉速燈配色方案</span>
+                          <span class="hud-drop-wide" data-i18n="mock.rpmPresetVal">極簡白銀</span>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
+                <div class="hud-edge-fade" aria-hidden="true"></div>
               </div>
-              <div class="hud-edge-fade" aria-hidden="true"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <a href="#wheels" class="scroll-down-btn" aria-label="Scroll down">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <a href="#bento" class="scroll-down-btn" aria-label="Scroll down">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </a>
     </section>
 
-    <!-- WHEEL SHOWCASE SECTION -->
+    <!-- NEVERLOSE ASYMMETRIC BENTO GRID -->
+    <section class="section bento-section" id="bento">
+      <div class="container">
+        <div class="sec-head-left reveal">
+          <h2 class="sec-heading" data-i18n="bento.heading">核心體驗</h2>
+        </div>
+
+        <div class="nl-bento">
+          <!-- Left Tall Card: Embedded Settings Preview -->
+          <article class="nl-card nl-card-tall reveal">
+            <div class="nl-preview nl-preview-menu">
+              <div class="mini-panel">
+                <div class="mini-panel-row"><span data-i18n="bento.r1">踏板遙測</span><i class="mini-sw on"></i></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r2">獨立轉速燈</span><i class="mini-sw on"></i></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r3">輪胎液態負荷</span><i class="mini-sw on"></i></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r4">排行榜與相對間距</span><i class="mini-sw on"></i></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r5">盲區雷達</span><i class="mini-sw on"></i></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r6">獨立進站 MFD</span><i class="mini-sw"></i></div>
+                <div class="mini-panel-row mini-panel-sep"><span data-i18n="bento.r7">全域縮放</span><span class="mini-bar"><i style="width: 56%"></i></span><em class="mini-num">1.00</em></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r8">介面語言</span><span class="mini-sel">繁體中文 ⌄</span></div>
+                <div class="mini-panel-row"><span data-i18n="bento.r9">配置存檔</span><span class="mini-sel">方案 1 ⌄</span></div>
+              </div>
+              <div class="nl-preview-fade"></div>
+            </div>
+            <div class="nl-card-body">
+              <h3 data-i18n="bento.c1Title">一個選單，掌控 22 個模組</h3>
+              <p data-i18n="bento.c1Desc">涵蓋駕駛遙測、賽況戰術與賽道地圖，全部支援獨立開關、縮放與拖曳排版。</p>
+              <a href="#changelog" class="nl-link" data-i18n="bento.c1Link">查看模組清單 →</a>
+            </div>
+          </article>
+
+          <!-- Right Column -->
+          <div class="nl-bento-right">
+            <!-- Top Wide Card: Code Preview (Updater) -->
+            <article class="nl-card nl-card-code reveal">
+              <div class="nl-preview nl-preview-code">
+                <pre class="nl-code"><code><span class="c-key">"version"</span>: <span class="c-str" id="bento-code-ver">"1.3.5"</span>,
+<span class="c-key">"mirrors"</span>: [<span class="c-str">"cdn.jsdelivr.net"</span>, <span class="c-str">"raw.githubusercontent.com"</span>],
+<span class="c-key">"verify"</span>: <span class="c-str">"crc32"</span>,
+<span class="c-kw">exclude</span> = {
+  <span class="c-str">"assets/pedals/wheels/Custom/"</span>,
+  <span class="c-str">"user/trackSections/"</span>
+}</code></pre>
+                <div class="nl-preview-fade"></div>
+              </div>
+              <div class="nl-card-body">
+                <h3 data-i18n="bento.c2Title">遊戲內熱更新</h3>
+                <p data-i18n="bento.c2Desc">開啟設定自動比對版本，可選擇直接更新或略過，保留自訂方向盤與路段資料。</p>
+                <a href="https://raw.githubusercontent.com/LegendMiss-L/LEGEND-HUD/main/version.json" target="_blank" rel="noopener" class="nl-link" data-i18n="bento.c2Link">檢視 version.json ↗</a>
+              </div>
+            </article>
+
+            <!-- Bottom Split Pair -->
+            <div class="nl-bento-split">
+              <!-- Market-Style Stacked Wheel Rows -->
+              <article class="nl-card reveal">
+                <div class="nl-preview nl-preview-rows" id="bento-wheel-rows"></div>
+                <div class="nl-card-body">
+                  <h3 data-i18n="bento.c3Title">方向盤圖庫</h3>
+                  <p data-i18n="bento.c3Desc">內建 33 款去背方向盤，支援自訂擴充。</p>
+                  <a href="#wheels" class="nl-link" data-i18n="bento.c3Link">瀏覽全部 →</a>
+                </div>
+              </article>
+
+              <!-- Package Card -->
+              <article class="nl-card reveal">
+                <div class="nl-preview nl-preview-pkg">
+                  <div class="pkg-head">
+                    <span class="pkg-icon"><img src="assets/legend_mark.png" alt="LG" /></span>
+                    <div class="pkg-info">
+                      <strong>LEGEND-HUD-CN.zip</strong>
+                      <span id="bento-pkg-ver">V1.3.5 · CSP</span>
+                    </div>
+                  </div>
+                  <div class="pkg-chips">
+                    <span class="pkg-chip">Content Manager</span>
+                    <span class="pkg-chip" data-i18n="bento.langChip">5 種語言</span>
+                  </div>
+                </div>
+                <div class="nl-card-body">
+                  <h3 data-i18n="bento.c4Title">開箱即用</h3>
+                  <p data-i18n="bento.c4Desc">拖入 Content Manager 安裝，支援配置匯入匯出。</p>
+                  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" class="nl-link" data-i18n="bento.c4Link">下載最新版 →</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEERING WHEEL GALLERY -->
     <section class="section wheels-section" id="wheels">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="wheels-heading" data-i18n="wheels.title">方向盤圖庫</h2>
-          <p class="section-subtitle" data-i18n="wheels.subtitle">
-            內建 33 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。
-          </p>
+        <div class="sec-head-split reveal">
+          <div>
+            <h2 class="sec-heading" id="wheels-heading" data-i18n="wheels.title">方向盤圖庫</h2>
+            <p class="sec-sub" data-i18n="wheels.subtitle">內建 33 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。</p>
+          </div>
+          <div class="brand-filters" id="brand-filters" role="tablist" aria-label="Steering Wheel Brands"></div>
         </div>
-
-        <div class="brand-filters" id="brand-filters" role="tablist" aria-label="Steering Wheel Brands"></div>
-        <div class="wheel-grid" id="wheel-grid"></div>
+        <div class="wheel-grid reveal" id="wheel-grid"></div>
       </div>
     </section>
 
-    <!-- MODULES & FEATURES SECTION -->
-    <section class="section modules-section" id="modules">
+    <!-- MODULES LIST + INSTALL + LIVE CHANGELOG -->
+    <section class="section info-section" id="changelog">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" data-i18n="modules.title">模組與功能</h2>
-          <p class="section-subtitle" data-i18n="modules.subtitle">
-            所有視窗皆可獨立開關、縮放與拖曳排版，支援 5 種語言。
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <div class="glass-card feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <h3 data-i18n="feat.f1Title">零 GC 百人房流暢引擎</h3>
-            <p data-i18n="feat.f1Desc">複用資料緩衝區、高分段 SDF 抗鋸齒地圖著色器與自適應掃描頻率，大幅降低多人耐力賽的幀時間波動。</p>
-          </div>
-
-          <div class="glass-card feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-            </div>
-            <h3 data-i18n="feat.f2Title">遊戲內一鍵增量熱更新</h3>
-            <p data-i18n="feat.f2Desc">自動偵測新版並支援使用者自由選擇「一鍵熱更新」或「暫不更新」；GitHub / jsDelivr 雙源 CRC32 校驗，安全保留自訂檔案。</p>
-          </div>
-
-          <div class="glass-card feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <h3 data-i18n="feat.f3Title">5 種語言完整在地化</h3>
-            <p data-i18n="feat.f3Desc">內建繁體中文、簡體中文、English、Español、Português (BR)，並維持嚴格的多語系鍵值同步。</p>
-          </div>
-
-          <div class="glass-card feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            </div>
-            <h3 data-i18n="feat.f4Title">佈局編輯與節日主題</h3>
-            <p data-i18n="feat.f4Desc">視覺化佈局編輯模式、多套存檔剪貼簿分享、本地化快捷鍵衝突偵測，以及聖誕、萬聖、中秋氛圍主題。</p>
-          </div>
-        </div>
-
-        <div class="modules-matrix">
-          <div class="glass-card module-group">
-            <div class="mg-header"><span class="mg-dot blue"></span><strong data-i18n="mod.g1">駕駛與遙測 (8)</strong></div>
-            <div class="chip-list" id="chips-driving"></div>
-          </div>
-          <div class="glass-card module-group">
-            <div class="mg-header"><span class="mg-dot cyan"></span><strong data-i18n="mod.g2">賽況與戰術 (8)</strong></div>
-            <div class="chip-list" id="chips-race"></div>
-          </div>
-          <div class="glass-card module-group">
-            <div class="mg-header"><span class="mg-dot emerald"></span><strong data-i18n="mod.g3">地圖與輔助 (6)</strong></div>
-            <div class="chip-list" id="chips-assist"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INSTALL & LIVE CHANGELOG SECTION -->
-    <section class="section install-section" id="changelog">
-      <div class="container">
-        <div class="install-changelog-grid">
-          <!-- Install Steps -->
-          <div>
-            <h2 class="section-title sm" data-i18n="install.title">安裝方式</h2>
-            <div class="steps-list">
-              <div class="glass-card step-card">
-                <span class="step-num">01</span>
-                <div>
-                  <h4 data-i18n="install.s1Title">下載安裝包</h4>
-                  <p data-i18n-html="install.s1Desc">點擊下載最新版 <code>LEGEND-HUD-CN.zip</code>（需配合 Custom Shaders Patch 使用）。</p>
-                </div>
+        <div class="info-grid">
+          <div class="nl-card info-panel reveal">
+            <h2 class="info-title" data-i18n="mod.heading">22 個獨立模組</h2>
+            <div class="mod-groups">
+              <div class="mod-group">
+                <div class="mod-group-label" data-i18n="mod.g1">駕駛與遙測 (8)</div>
+                <div class="chip-list" id="chips-driving"></div>
               </div>
-              <div class="glass-card step-card">
-                <span class="step-num">02</span>
-                <div>
-                  <h4 data-i18n="install.s2Title">拖入 Content Manager</h4>
-                  <p data-i18n="install.s2Desc">直接將壓縮包拖進 Content Manager 安裝，或解壓覆蓋至 Assetto Corsa 遊戲根目錄。</p>
-                </div>
+              <div class="mod-group">
+                <div class="mod-group-label" data-i18n="mod.g2">賽況與戰術 (8)</div>
+                <div class="chip-list" id="chips-race"></div>
               </div>
-              <div class="glass-card step-card">
-                <span class="step-num">03</span>
-                <div>
-                  <h4 data-i18n="install.s3Title">進入賽道開啟設定</h4>
-                  <p data-i18n="install.s3Desc">於右側應用欄打開 LEGEND Settings；V1.3.4+ 使用者未來皆可在遊戲內直接一鍵熱更新。</p>
-                </div>
+              <div class="mod-group">
+                <div class="mod-group-label" data-i18n="mod.g3">地圖與輔助 (6)</div>
+                <div class="chip-list" id="chips-assist"></div>
               </div>
             </div>
+
+            <div class="install-inline">
+              <h3 data-i18n="install.title">安裝方式</h3>
+              <ol class="install-ol">
+                <li data-i18n-html="install.s1">下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。</li>
+                <li data-i18n="install.s2">拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。</li>
+                <li data-i18n="install.s3">進賽道後於右側應用欄開啟 LEGEND Settings。</li>
+              </ol>
+            </div>
           </div>
 
-          <!-- Live Changelog -->
-          <div>
+          <div class="nl-card info-panel reveal">
             <div class="cl-head-row">
-              <h2 class="section-title sm" data-i18n="cl.title">更新紀錄</h2>
+              <h2 class="info-title" data-i18n="cl.title">更新紀錄</h2>
               <span class="cl-live-badge" id="cl-live-badge">V1.3.5 · 2026-12-31</span>
             </div>
-
-            <div class="glass-card cl-card">
-              <div class="cl-card-header">
-                <strong id="cl-latest-title">LEGEND HUD V1.3.5</strong>
-                <a id="cl-release-link" href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest" target="_blank" rel="noopener" data-i18n="cl.viewRelease">前往 Release ↗</a>
+            <div class="cl-latest-bar">
+              <strong id="cl-latest-title">LEGEND HUD V1.3.5</strong>
+              <a id="cl-release-link" href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest" target="_blank" rel="noopener" class="nl-link" data-i18n="cl.viewRelease">Release ↗</a>
+            </div>
+            <ul class="cl-list" id="cl-notes-list"></ul>
+            <div class="cl-prev">
+              <div class="cl-prev-head">
+                <span>V1.3.4</span>
+                <span>2026-12-31</span>
               </div>
-              <ul class="cl-list" id="cl-notes-list"></ul>
-
-              <div class="cl-prev">
-                <div class="cl-prev-head">
-                  <span>V1.3.4</span>
-                  <span>2026-12-31</span>
-                </div>
-                <p data-i18n="cl.v134">新增 33 款品牌透明方向盤分類圖庫（支援自訂上傳）、GitHub 加密發行流程與遊戲內自動偵測一鍵增量熱更新。</p>
-              </div>
+              <p data-i18n="cl.v134">新增 33 款品牌方向盤分類圖庫（支援自訂上傳）與遊戲內增量熱更新。</p>
             </div>
           </div>
         </div>
@@ -474,24 +509,48 @@
     </section>
   </main>
 
+  <!-- Neverlose Multi-Column Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="lg-badge sm">LG</span>
-        <div>
-          <strong>LEGEND HUD</strong>
-          <p data-i18n="footer.credits">致謝參考：CHN HUD (CH &amp; CN) · CMRT Essential / Complete HUD (CMRT Group)</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-wordmark">LEGEND</div>
+          <div class="footer-pills">
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://github.com/LegendMiss-L/LEGEND-HUD/issues" target="_blank" rel="noopener" data-i18n="footer.issues">問題回報</a>
+          </div>
+          <p class="footer-legal" data-i18n="footer.credits">參考致謝：CHN HUD (CH &amp; CN) · CMRT Essential / Complete HUD (CMRT Group)。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colNav">導覽</h4>
+          <a href="#hero" data-i18n="nav.home">首頁</a>
+          <a href="#bento" data-i18n="nav.features">功能</a>
+          <a href="#wheels" data-i18n="nav.wheels">方向盤</a>
+          <a href="#changelog" data-i18n="nav.changelog">更新</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colProject">專案</h4>
+          <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" data-i18n="nav.download">下載</a>
+          <a href="https://github.com/LegendMiss-L/LEGEND-HUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
+          <a href="https://raw.githubusercontent.com/LegendMiss-L/LEGEND-HUD/main/version.json" target="_blank" rel="noopener">version.json</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colCredits">致謝</h4>
+          <a href="https://www.overtake.gg/downloads/chn-hud.78851/" target="_blank" rel="noopener">CHN HUD</a>
+          <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">CMRT Group</a>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/LegendMiss-L/LEGEND-HUD/issues" target="_blank" rel="noopener" data-i18n="footer.issues">問題回報</a>
-        <a href="https://www.overtake.gg/downloads/chn-hud.78851/" target="_blank" rel="noopener">CHN HUD</a>
+
+      <div class="footer-bottom">
+        <span>LEGEND HUD · Assetto Corsa (CSP)</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
