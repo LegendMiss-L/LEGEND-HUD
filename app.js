@@ -788,6 +788,9 @@
     renderWheels();
     renderModules();
     renderChangelog();
+    if (window.__syncNavIndicator) {
+      requestAnimationFrame(window.__syncNavIndicator);
+    }
   }
 
   async function fetchLiveVersion() {
@@ -809,6 +812,77 @@
     }
   }
 
+  // ===== Sliding Navbar Active Pill & Scroll Spy =====
+  function initNavPills() {
+    const pills = Array.from(document.querySelectorAll(".nav-pill"));
+    const indicator = document.getElementById("nav-pill-indicator");
+    const logo = document.querySelector(".nav-logo");
+    if (!pills.length || !indicator) return;
+
+    const sectionIds = pills.map((p) => (p.getAttribute("href") || "").replace(/^#/, "")).filter(Boolean);
+    let activeNavId = sectionIds[0] || "hero";
+    let lockUntil = 0;
+
+    function syncIndicator() {
+      const activeEl = pills.find((p) => p.dataset.navId === activeNavId || p.getAttribute("href") === `#${activeNavId}`) || pills[0];
+      if (!activeEl) return;
+      indicator.style.width = `${activeEl.offsetWidth}px`;
+      indicator.style.transform = `translateX(${activeEl.offsetLeft}px)`;
+    }
+
+    function setActiveNav(id) {
+      if (!id) return;
+      activeNavId = id;
+      pills.forEach((p) => {
+        const pid = (p.getAttribute("href") || "").replace(/^#/, "");
+        p.classList.toggle("active", pid === id);
+      });
+      syncIndicator();
+    }
+
+    pills.forEach((p) => {
+      const pid = (p.getAttribute("href") || "").replace(/^#/, "");
+      p.dataset.navId = pid;
+      p.addEventListener("click", () => {
+        lockUntil = Date.now() + 750;
+        setActiveNav(pid);
+      });
+    });
+
+    if (logo) {
+      logo.addEventListener("click", () => {
+        lockUntil = Date.now() + 750;
+        setActiveNav("hero");
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      if (Date.now() < lockUntil) return;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
+      if (scrollBottom >= docH - 60) {
+        setActiveNav(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+      const probeY = window.scrollY + 220;
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= probeY) {
+          current = id;
+        }
+      }
+      if (current !== activeNavId) setActiveNav(current);
+    }, { passive: true });
+
+    window.addEventListener("resize", syncIndicator);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncIndicator);
+    }
+    window.__syncNavIndicator = syncIndicator;
+    setActiveNav(activeNavId);
+  }
+
   // Bind language buttons
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
@@ -817,6 +891,7 @@
   // Boot
   initStarfield();
   initMockup();
+  initNavPills();
   applyLanguage(currentLang);
   fetchLiveVersion();
 })();
