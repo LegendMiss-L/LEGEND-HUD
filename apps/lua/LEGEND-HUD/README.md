@@ -1,4 +1,4 @@
-# LEGEND V1.3.4 — Assetto Corsa 多组别耐力赛自定义 HUD
+# LEGEND V1.3.5 — Assetto Corsa 多组别耐力赛自定义 HUD
 
 由 **LEGEND** 制作与维护的 Assetto Corsa（神力科莎）Custom Shaders Patch (CSP) 自定义 HUD 插件。
 
