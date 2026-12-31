@@ -19,10 +19,14 @@
     { id: "all", label: { "zh-TW": "全部", "zh-CN": "全部", en: "All" } },
     { id: "moza", label: "Moza" },
     { id: "simagic", label: "Simagic" },
+    { id: "conspit", label: "Conspit" },
     { id: "pxn", label: "PXN" },
     { id: "fanatec", label: "Fanatec" },
     { id: "thrustmaster", label: "Thrustmaster" },
     { id: "logitech", label: "Logitech" },
+    { id: "asetek", label: "Asetek" },
+    { id: "cubecontrols", label: "Cube Controls" },
+    { id: "gsi", label: "GSI" },
     { id: "classic", label: { "zh-TW": "經典", "zh-CN": "经典", en: "Classic" } },
   ];
 
@@ -49,17 +53,30 @@
     { file: "Simagic/Simagic_GTC.png", name: "GTC", brand: "simagic" },
     { file: "Simagic/Simagic_Aston_Martin_Valkyrie.png", name: "Valkyrie", brand: "simagic", featured: true },
     { file: "Simagic/Simagic_KTM_XBOW_GT2.png", name: "KTM X-BOW GT2", brand: "simagic" },
-    { file: "PXN/PXN_GT_ONE.png", name: "GT ONE", brand: "pxn", featured: true },
+    { file: "Conspit/Conspit_300GT.png", name: "300GT", brand: "conspit", featured: true },
+    { file: "Conspit/Conspit_290_GP.png", name: "290 GP", brand: "conspit", featured: true },
+    { file: "Conspit/Conspit_MAX_01.png", name: "MAX 01", brand: "conspit", featured: true },
+    { file: "Conspit/Conspit_HAO_DX320.png", name: "H.AO DX320", brand: "conspit" },
+    { file: "PXN/PXN_GT_ONE.png", name: "GT ONE", brand: "pxn" },
     { file: "PXN/PXN_W_FC.png", name: "W FC", brand: "pxn" },
     { file: "PXN/PXN_W_FS.png", name: "W FS", brand: "pxn" },
-    { file: "PXN/PXN_W_DS_R2.png", name: "W DS R2", brand: "pxn", featured: true },
+    { file: "PXN/PXN_W_DS_R2.png", name: "W DS R2", brand: "pxn" },
+    { file: "PXN/PXN_W_CS_R2.png", name: "W CS R2", brand: "pxn" },
     { file: "Fanatec/Fanatec_Formula_V25.png", name: "Formula V2.5", brand: "fanatec" },
     { file: "Fanatec/Fanatec_McLaren_GT3_V2.png", name: "McLaren GT3 V2", brand: "fanatec", featured: true },
-    { file: "Fanatec/Fanatec_BMW_M4_GT3.png", name: "BMW M4 GT3", brand: "fanatec", featured: true },
+    { file: "Fanatec/Fanatec_BMW_M4_GT3.png", name: "BMW M4 GT3", brand: "fanatec" },
+    { file: "Fanatec/Fanatec_ClubSport_RS.png", name: "ClubSport RS", brand: "fanatec" },
     { file: "Thrustmaster/Thrustmaster_SF1000.png", name: "Ferrari SF1000", brand: "thrustmaster", featured: true },
     { file: "Thrustmaster/Thrustmaster_488_GT3.png", name: "Ferrari 488 GT3", brand: "thrustmaster" },
     { file: "Thrustmaster/Thrustmaster_T300_RS.png", name: "T300 RS GT", brand: "thrustmaster" },
-    { file: "Logitech/Logitech_G_PRO.png", name: "G PRO Racing", brand: "logitech", featured: true },
+    { file: "Logitech/Logitech_G_PRO.png", name: "G PRO Racing", brand: "logitech" },
+    { file: "Logitech/Logitech_G29.png", name: "G29", brand: "logitech", featured: true },
+    { file: "Asetek/Asetek_Forte_Formula.png", name: "Forte Formula", brand: "asetek", featured: true },
+    { file: "Asetek/Asetek_Invicta_Formula.png", name: "Invicta Formula", brand: "asetek", featured: true },
+    { file: "Asetek/Asetek_La_Prima_GT.png", name: "La Prima GT", brand: "asetek" },
+    { file: "CubeControls/Cube_GT_Pro_V2.png", name: "GT Pro V2", brand: "cubecontrols", featured: true },
+    { file: "GSI/GSI_Hyper_P1.png", name: "Hyper P1", brand: "gsi", featured: true },
+    { file: "GSI/GSI_Formula_Pro_Elite_V2.png", name: "Formula Pro Elite V2", brand: "gsi" },
   ];
 
   const MODULES = {
@@ -90,7 +107,7 @@
       "nav.changelog": "更新",
       "nav.download": "下載",
       "hero.title": "更純粹的<br />賽道遙測",
-      "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>33 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
+      "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
       "hero.ctaPrimary": "下載 {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "一般",
@@ -169,7 +186,7 @@
       "bento.c2Desc": "開啟設定自動比對版本，可選擇直接更新或略過，保留自訂方向盤與路段資料。",
       "bento.c2Link": "檢視 version.json ↗",
       "bento.c3Title": "方向盤圖庫",
-      "bento.c3Desc": "內建 33 款去背方向盤，支援自訂擴充。",
+      "bento.c3Desc": "內建 46 款去背方向盤，支援自訂擴充。",
       "bento.c3Link": "瀏覽全部 →",
       "bento.c4Title": "開箱即用",
       "bento.c4Desc": "拖入 Content Manager 安裝，支援配置匯入匯出。",
@@ -177,7 +194,7 @@
       "bento.langChip": "5 種語言",
       "bento.builtin": "內建",
       "wheels.title": "方向盤圖庫",
-      "wheels.subtitle": "內建 33 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
+      "wheels.subtitle": "內建 46 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
       "mod.heading": "22 個獨立模組",
       "mod.g1": "駕駛與遙測 (8)",
       "mod.g2": "賽況與戰術 (8)",
@@ -202,7 +219,7 @@
       "nav.changelog": "更新",
       "nav.download": "下载",
       "hero.title": "更纯粹的<br />赛道遥测",
-      "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>33 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
+      "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>46 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
       "hero.ctaPrimary": "下载 {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "常规",
@@ -281,7 +298,7 @@
       "bento.c2Desc": "打开设置自动比对版本，可选择直接更新或略过，保留自定义方向盘与路段数据。",
       "bento.c2Link": "查看 version.json ↗",
       "bento.c3Title": "方向盘图库",
-      "bento.c3Desc": "内置 33 款去背方向盘，支持自定义扩充。",
+      "bento.c3Desc": "内置 46 款去背方向盘，支持自定义扩充。",
       "bento.c3Link": "浏览全部 →",
       "bento.c4Title": "开箱即用",
       "bento.c4Desc": "拖入 Content Manager 安装，支持配置导入导出。",
@@ -289,7 +306,7 @@
       "bento.langChip": "5 种语言",
       "bento.builtin": "内置",
       "wheels.title": "方向盘图库",
-      "wheels.subtitle": "内置 33 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
+      "wheels.subtitle": "内置 46 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
       "mod.heading": "22 个独立模块",
       "mod.g1": "驾驶与遥测 (8)",
       "mod.g2": "赛况与战术 (8)",
@@ -314,7 +331,7 @@
       "nav.changelog": "Updates",
       "nav.download": "Download",
       "hero.title": "Clean telemetry,<br />every lap",
-      "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>33 brand wheels</strong>, and <strong>in-game updates</strong>.",
+      "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>46 brand wheels</strong>, and <strong>in-game updates</strong>.",
       "hero.ctaPrimary": "Download {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "General",
@@ -393,7 +410,7 @@
       "bento.c2Desc": "Checks versions automatically with install or skip choices, keeping custom files intact.",
       "bento.c2Link": "Inspect version.json ↗",
       "bento.c3Title": "Wheel gallery",
-      "bento.c3Desc": "33 transparent PNG wheels included, with Custom folder support.",
+      "bento.c3Desc": "46 transparent PNG wheels included, with Custom folder support.",
       "bento.c3Link": "Browse all →",
       "bento.c4Title": "Ready to install",
       "bento.c4Desc": "Drop into Content Manager with clipboard profile sharing.",
@@ -401,7 +418,7 @@
       "bento.langChip": "5 languages",
       "bento.builtin": "Built-in",
       "wheels.title": "Steering Wheels",
-      "wheels.subtitle": "33 transparent PNG wheels included, plus Custom folder support.",
+      "wheels.subtitle": "46 transparent PNG wheels included, plus Custom folder support.",
       "mod.heading": "22 Independent Modules",
       "mod.g1": "Driving & Telemetry (8)",
       "mod.g2": "Race & Strategy (8)",
@@ -422,13 +439,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.5",
+    version: "1.3.6",
     date: "2026-12-31",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 升級「版本與線上更新」雙行排版與「暫不更新」選項，窄視窗與大字體下絕不重疊。\n2. 修復滑桿雙擊重設、自訂方向盤刪除按鈕、頂欄/浮卡點擊穿透、Esc 逐層關閉與退出清理。\n3. 修復小地圖邊框回彈、分段編輯旗標遺失、捲動刪除按鈕錯位及賽道名特殊字元問題。\n4. 熱更新補齊含空格路徑 URL 編碼、CRC 失敗切換鏡像與寫入異常保護。",
-      "zh-cn": "1. 升级「版本与在线更新」双行排版与「暂不更新」选项，窄窗口与大字号下绝不重叠。\n2. 修复滑块双击重置、自定义方向盘删除按钮、顶栏/浮卡点击穿透、Esc 逐层关闭与退出清理。\n3. 修复小地图边框回弹、分段编辑标志丢失、滚动删除按钮错位及赛道名特殊字符问题。\n4. 热更新补齐含空格路径 URL 编码、CRC 失败切换镜像与写入异常保护。",
-      en: "1. Redesigned Version & Updates card (2-tier layout + Skip option) with zero overlap at narrow widths.\n2. Fixed slider double-click reset, custom wheel delete button, overlay click-through, and Esc layering.\n3. Fixed map border snap-back, section edit flags, scrolled delete hitbox, and unsafe track names.\n4. Hardened hot-updater with URL encoding, CRC mirror retry, and pcall(io.save).",
+      "zh-tw": "1. 新增 13 款透明方向盤（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek（Forte / Invicta / La Prima）、GSI（Hyper P1 / Formula Pro Elite V2）、Cube Controls GT Pro V2，並補齊 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「純淨白 (淺色)」選單主題，比照 Neverlose 淺色風格適配側欄、毛玻璃、開關、品牌標題、方向盤圖庫與預設預覽卡。\n3. 官網同步適配白色主題（點擊日月按鈕聯動切換展示窗配色）並更新至 46 款品牌方向盤圖庫。",
+      "zh-cn": "1. 新增 13 款透明方向盘（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek（Forte / Invicta / La Prima）、GSI（Hyper P1 / Formula Pro Elite V2）、Cube Controls GT Pro V2，并补齐 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「纯净白 (浅色)」菜单主题，仿照 Neverlose 浅色风格适配侧栏、毛玻璃、开关、品牌标题、方向盘图库与预设预览卡。\n3. 官网同步适配白色主题（点击日月按钮联动切换展示窗配色）并更新至 46 款品牌方向盘图库。",
+      en: "1. Added 13 transparent wheels (46 total): Conspit (300GT, 290 GP, MAX 01, H.AO DX320), Asetek (Forte, Invicta, La Prima), GSI (Hyper P1, Formula Pro Elite V2), Cube Controls GT Pro V2, plus Logitech G29, Fanatec ClubSport RS, and PXN W CS R2.\n2. Added Pure White (Light) menu theme inspired by Neverlose Light with full light-mode support across the entire UI.\n3. Synced the website light mode with the Pure White HUD preview and expanded the gallery to 46 wheels.",
     },
   };
 
@@ -587,6 +604,7 @@
       currentTheme = next === "light" ? "light" : "dark";
       document.documentElement.dataset.theme = currentTheme;
       localStorage.setItem("legend_theme", currentTheme);
+      if (window.__syncMockTheme) window.__syncMockTheme(currentTheme === "light");
       if (window.__redrawStarfield) window.__redrawStarfield();
     }
 
@@ -686,7 +704,7 @@
       if (wheelSubEl) {
         const b = BRANDS.find((x) => x.id === w.brand);
         const bLbl = b ? (typeof b.label === "string" ? b.label : (b.label[currentLang] || b.label["zh-TW"])) : w.brand;
-        wheelSubEl.textContent = `${bLbl} · 33`;
+        wheelSubEl.textContent = `${bLbl} · ${WHEELS.length}`;
       }
     }
 
@@ -755,35 +773,43 @@
       }
     }
 
-    // 6 Real Theme Presets from menuTheme.lua
+    // All 7 Real Theme Presets from menuTheme.lua (including Neverlose White "snow")
     const THEMES = [
-      { ac: "#5282ff", rgb: "82, 130, 255", bg: "#0d1017", sb: "#101621", cd: "#131721", ct: "#191e2a", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian" } },
+      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#090c14", sb: "#0d121c", cd: "#10141e", ct: "#161b26", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian" } },
+      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#f4f6fb", sb: "#ebeef5", cd: "#ffffff", ct: "#eef1f7", label: { "zh-TW": "純淨白", "zh-CN": "纯净白", en: "Pure White" } },
       { ac: "#e5484d", rgb: "229, 72, 77", bg: "#0c0d10", sb: "#090a0d", cd: "#131419", ct: "#191a21", label: { "zh-TW": "碳黑緋紅", "zh-CN": "碳黑绯红", en: "Crimson" } },
       { ac: "#2ad89e", rgb: "42, 216, 158", bg: "#090f11", sb: "#070c0e", cd: "#0e171a", ct: "#131e22", label: { "zh-TW": "暗夜翡翠", "zh-CN": "暗夜翡翠", en: "Emerald" } },
       { ac: "#38bdf8", rgb: "56, 189, 248", bg: "#12151d", sb: "#0e1118", cd: "#191d28", ct: "#1f2432", label: { "zh-TW": "極地岩灰", "zh-CN": "极地岩灰", en: "Arctic" } },
       { ac: "#9b6bff", rgb: "155, 107, 255", bg: "#0c0a13", sb: "#09080f", cd: "#13101e", ct: "#191528", label: { "zh-TW": "星雲幻紫", "zh-CN": "星云幻紫", en: "Violet" } },
       { ac: "#f59e0b", rgb: "245, 158, 11", bg: "#0e0d0b", sb: "#0b0a09", cd: "#161411", ct: "#1d1a16", label: { "zh-TW": "黑金琥珀", "zh-CN": "黑金琥珀", en: "Amber" } },
     ];
-    let themeIdx = 0;
+    let themeIdx = currentTheme === "light" ? 1 : 0;
     const tiltEl = document.getElementById("hud-tilt");
     const themeBtn = document.getElementById("theme-cycle-btn");
     const themeLabel = document.getElementById("theme-label");
-    window.__applyThemeLabel = () => {
-      if (themeLabel) themeLabel.textContent = THEMES[themeIdx].label[currentLang] || THEMES[themeIdx].label["zh-TW"];
-    };
-    if (themeBtn && tiltEl) {
-      themeBtn.addEventListener("click", () => {
-        themeIdx = (themeIdx + 1) % THEMES.length;
-        const t = THEMES[themeIdx];
+    function applyMockThemeIdx(idx) {
+      themeIdx = idx;
+      const t = THEMES[themeIdx];
+      if (tiltEl) {
         tiltEl.style.setProperty("--hud-accent", t.ac);
         tiltEl.style.setProperty("--hud-accent-rgb", t.rgb);
         tiltEl.style.setProperty("--hud-bg", t.bg);
         tiltEl.style.setProperty("--hud-sb", t.sb);
         tiltEl.style.setProperty("--hud-card", t.cd);
         tiltEl.style.setProperty("--hud-ctrl", t.ct);
-        window.__applyThemeLabel();
+      }
+      if (themeLabel) themeLabel.textContent = t.label[currentLang] || t.label["zh-TW"];
+    }
+    window.__applyThemeLabel = () => {
+      if (themeLabel) themeLabel.textContent = THEMES[themeIdx].label[currentLang] || THEMES[themeIdx].label["zh-TW"];
+    };
+    window.__syncMockTheme = (isLight) => applyMockThemeIdx(isLight ? 1 : 0);
+    if (themeBtn && tiltEl) {
+      themeBtn.addEventListener("click", () => {
+        applyMockThemeIdx((themeIdx + 1) % THEMES.length);
       });
     }
+    applyMockThemeIdx(themeIdx);
 
     document.querySelectorAll(".hud-toggle-row, .hud-switch-btn").forEach((el) => {
       el.addEventListener("click", () => {

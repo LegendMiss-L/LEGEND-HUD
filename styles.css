@@ -263,6 +263,147 @@ html[data-theme="light"] .mod-list {
   color: #273044;
 }
 
+/* ===== Light Mode 1:1 Neverlose White ("snow") Hero HUD ===== */
+html[data-theme="light"] .hud-perspective {
+  --hud-bg: #f4f6fb;
+  --hud-sb: #ebeef5;
+  --hud-card: #ffffff;
+  --hud-ctrl: #eef1f7;
+  --hud-accent: #4c76f5;
+  --hud-accent-rgb: 76, 118, 245;
+  --hud-text: #121622;
+  --hud-muted: #5a6477;
+  --hud-dim: #848ea2;
+  --hud-border: rgba(15, 23, 42, 0.085);
+}
+
+html[data-theme="light"] .hud-window {
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 28px 72px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .hud-nav-row.active {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .hud-nav-top {
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .hud-dot.off {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] .hud-edit-pill,
+html[data-theme="light"] .hud-chip,
+html[data-theme="light"] .hud-action-btn,
+html[data-theme="light"] .hud-drop-mini,
+html[data-theme="light"] .hud-drop-wide,
+html[data-theme="light"] .hud-wg-upload,
+html[data-theme="light"] .hud-val {
+  color: #1c2434;
+}
+
+html[data-theme="light"] .hud-driver-card {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme="light"] .hud-avatar {
+  background: #121622;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .hud-row,
+html[data-theme="light"] .hud-toggle-row {
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .hud-switch,
+html[data-theme="light"] .hud-switch-btn {
+  background: #cbd3e2;
+}
+
+html[data-theme="light"] .hud-switch::after,
+html[data-theme="light"] .hud-switch-btn::after {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .hud-slider {
+  background: linear-gradient(90deg, var(--hud-accent) 0%, var(--hud-accent) 26%, #d2d9e6 26%, #d2d9e6 100%);
+}
+
+html[data-theme="light"] .hud-slider::-webkit-slider-thumb {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+}
+
+html[data-theme="light"] .hud-drop-mini::after,
+html[data-theme="light"] .hud-drop-wide::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235a6477' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] .hud-wg-thumb {
+  background: #eef1f7;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .wg-pill {
+  background: #eef1f7;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #4f586b;
+}
+
+html[data-theme="light"] .wg-pill.active {
+  color: var(--hud-accent);
+  background: rgba(var(--hud-accent-rgb), 0.12);
+  border-color: rgba(var(--hud-accent-rgb), 0.55);
+}
+
+html[data-theme="light"] .wg-tile {
+  background: #f6f8fc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .wg-tile.active {
+  background: rgba(var(--hud-accent-rgb), 0.1);
+  border-color: rgba(var(--hud-accent-rgb), 0.65);
+}
+
+html[data-theme="light"] .wg-tile span {
+  color: #273044;
+}
+
+html[data-theme="light"] .hud-rpm-box {
+  background: #eef1f7;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .rpm-seg {
+  background: #cfd5e2;
+}
+
+html[data-theme="light"] .rpm-seg.lit {
+  background: #182032;
+}
+
+html[data-theme="light"] .rpm-seg.red-zone {
+  background: #e5b8bc;
+}
+
+html[data-theme="light"] .rpm-seg.lit.red-zone {
+  background: #e5484d;
+}
+
+html[data-theme="light"] .hud-rpm-readout strong {
+  color: #121622;
+}
+
+html[data-theme="light"] .hud-edge-fade {
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, transparent 28%);
+}
+
 html[data-theme="light"] .footer-pills a {
   background: #ffffff;
   border-color: rgba(15, 23, 42, 0.1);
