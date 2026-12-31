@@ -421,13 +421,23 @@
   let currentLang = savedLang && I18N[savedLang] ? savedLang : "zh-TW";
   let currentBrand = "all";
 
-  // ===== Two-Layer Neverlose Starfield + Foreground Soft Bokeh =====
+  const savedTheme = params.get("theme") || (captureMode ? "dark" : localStorage.getItem("legend_theme"));
+  let currentTheme = savedTheme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = currentTheme;
+
+  // ===== Two-Layer Neverlose Starfield + Foreground Depth Canvas =====
   function initStarfield() {
     const canvas = document.getElementById("starfield");
+    const fgCanvas = document.getElementById("starfield-fg");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    const fgCtx = fgCanvas ? fgCanvas.getContext("2d") : null;
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
+    if (fgCanvas) {
+      fgCanvas.width = w;
+      fgCanvas.height = h;
+    }
 
     let seed = 133742;
     const rand = () => {
@@ -448,7 +458,6 @@
       layer: 0.25 + rand() * 0.75,
     }));
 
-    // Subtle out-of-focus foreground dust motes matching neverlose.cc
     const bokehCount = captureMode ? 10 : Math.min(12, Math.max(6, Math.floor(w / 140)));
     const bokeh = Array.from({ length: bokehCount }, () => ({
       x: rand() * w,
@@ -456,7 +465,17 @@
       r: rand() * 4.2 + 2.2,
       a: rand() * 0.16 + 0.06,
       vy: -(rand() * 0.22 + 0.08),
-      layer: 1.4,
+    }));
+
+    // Sparse foreground specks floating in front of the tilted hero UI
+    const fgCount = captureMode ? 12 : 14;
+    const fgSpecks = Array.from({ length: fgCount }, () => ({
+      x: w * 0.38 + rand() * w * 0.62,
+      y: rand() * h * 0.92,
+      r: rand() * 1.7 + 0.7,
+      a: rand() * 0.32 + 0.14,
+      vy: -(rand() * 0.18 + 0.05),
+      soft: rand() > 0.55,
     }));
 
     let scrollY = window.scrollY;
@@ -465,12 +484,19 @@
       window.addEventListener("resize", () => {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
+        if (fgCanvas) {
+          fgCanvas.width = w;
+          fgCanvas.height = h;
+        }
       });
     }
 
     function drawFrame(t) {
-      ctx.clearRect(0, 0, w, h);
+      const isLight = currentTheme === "light";
+      const rgb = isLight ? "35, 52, 92" : "225, 232, 248";
+      const alphaMul = isLight ? 0.42 : 1.0;
 
+      ctx.clearRect(0, 0, w, h);
       for (const s of stars) {
         if (!captureMode) {
           s.x += s.vx;
@@ -483,7 +509,7 @@
         const py = ((s.y - scrollY * 0.06 * s.layer) % (h + 12) + (h + 12)) % (h + 12) - 6;
         ctx.beginPath();
         ctx.arc(s.x, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(225, 232, 248, ${s.a * tw})`;
+        ctx.fillStyle = `rgba(${rgb}, ${(s.a * tw * alphaMul).toFixed(3)})`;
         ctx.fill();
       }
 
@@ -494,18 +520,93 @@
         }
         const py = ((b.y - scrollY * 0.12) % (h + 32) + (h + 32)) % (h + 32) - 16;
         const g = ctx.createRadialGradient(b.x, py, 0, b.x, py, b.r * 2.2);
-        g.addColorStop(0, `rgba(220, 228, 245, ${b.a})`);
-        g.addColorStop(1, "rgba(220, 228, 245, 0)");
+        g.addColorStop(0, `rgba(${rgb}, ${(b.a * alphaMul).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.beginPath();
         ctx.arc(b.x, py, b.r * 2.2, 0, Math.PI * 2);
         ctx.fillStyle = g;
         ctx.fill();
       }
 
+      if (fgCtx) {
+        fgCtx.clearRect(0, 0, w, h);
+        const fgVisible = !captureMode && scrollY < h * 0.85;
+        if (fgVisible || captureMode === "hero") {
+          for (const f of fgSpecks) {
+            if (!captureMode) {
+              f.y += f.vy;
+              if (f.y < -12) { f.y = h + 12; }
+            }
+            const py = f.y - scrollY * 0.18;
+            if (f.soft) {
+              const g = fgCtx.createRadialGradient(f.x, py, 0, f.x, py, f.r * 2.8);
+              g.addColorStop(0, `rgba(${rgb}, ${(f.a * 0.65 * alphaMul).toFixed(3)})`);
+              g.addColorStop(1, `rgba(${rgb}, 0)`);
+              fgCtx.beginPath();
+              fgCtx.arc(f.x, py, f.r * 2.8, 0, Math.PI * 2);
+              fgCtx.fillStyle = g;
+              fgCtx.fill();
+            } else {
+              fgCtx.beginPath();
+              fgCtx.arc(f.x, py, f.r * 0.85, 0, Math.PI * 2);
+              fgCtx.fillStyle = `rgba(${rgb}, ${(f.a * alphaMul).toFixed(3)})`;
+              fgCtx.fill();
+            }
+          }
+        }
+      }
+
       if (!captureMode) requestAnimationFrame(drawFrame);
     }
 
     drawFrame(0);
+    window.__redrawStarfield = () => drawFrame(0);
+  }
+
+  // ===== Neverlose Radial Expanding Dark / Light Theme Toggle =====
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle-btn");
+    if (!btn) return;
+
+    function applyTheme(next) {
+      currentTheme = next === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = currentTheme;
+      localStorage.setItem("legend_theme", currentTheme);
+      if (window.__redrawStarfield) window.__redrawStarfield();
+    }
+
+    btn.addEventListener("click", (e) => {
+      const next = currentTheme === "dark" ? "light" : "dark";
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyTheme(next);
+        return;
+      }
+
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      });
+    });
   }
 
   // ===== Mobile Auto-Scale for the 1:1 Real HUD Window =====
@@ -526,7 +627,7 @@
       const pad = window.innerWidth <= 560 ? 32 : 48;
       const vw = document.documentElement.clientWidth || window.innerWidth;
       const avail = Math.min(showcase.clientWidth || (vw - pad), vw - pad);
-      const nativeW = 810;
+      const nativeW = 860;
       const nativeH = win.offsetHeight || 540;
       const scale = Math.min(1, Math.max(0.3, avail / nativeW));
       stage.style.width = `${nativeW}px`;
@@ -689,27 +790,27 @@
     // Smooth Inertial 3D Parallax (desktop only)
     const showcase = document.getElementById("hero-showcase");
     if (!captureMode && showcase && tiltEl) {
-      let curX = 3.5;
-      let curY = -11;
-      let tgtX = 3.5;
-      let tgtY = -11;
+      let curX = 6.5;
+      let curY = -17;
+      let tgtX = 6.5;
+      let tgtY = -17;
       showcase.addEventListener("mousemove", (e) => {
         if (window.innerWidth <= 1080) return;
         const rect = showcase.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width - 0.5;
         const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tgtY = -11 + rx * 7.5;
-        tgtX = 3.5 - ry * 5.5;
+        tgtY = -17 + rx * 7.5;
+        tgtX = 6.5 - ry * 5.5;
       });
       showcase.addEventListener("mouseleave", () => {
-        tgtX = 3.5;
-        tgtY = -11;
+        tgtX = 6.5;
+        tgtY = -17;
       });
       const stepTilt = () => {
         if (window.innerWidth > 1080) {
           curX += (tgtX - curX) * 0.085;
           curY += (tgtY - curY) * 0.085;
-          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-1.6deg)`;
+          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3deg)`;
         }
         requestAnimationFrame(stepTilt);
       };
@@ -1098,6 +1199,7 @@
   }
 
   initStarfield();
+  initThemeToggle();
   initHudScale();
   initMockup();
   initHeaderMenus();
