@@ -642,7 +642,7 @@
       const pad = window.innerWidth <= 560 ? 32 : 48;
       const vw = document.documentElement.clientWidth || window.innerWidth;
       const avail = Math.min(showcase.clientWidth || (vw - pad), vw - pad);
-      const nativeW = 790;
+      const nativeW = 750;
       const nativeH = win.offsetHeight || 540;
       const scale = Math.min(1, Math.max(0.3, avail / nativeW));
       stage.style.width = `${nativeW}px`;
@@ -805,27 +805,27 @@
     // Smooth Inertial 3D Parallax (desktop only)
     const showcase = document.getElementById("hero-showcase");
     if (!captureMode && showcase && tiltEl) {
-      let curX = 7.5;
-      let curY = -18;
-      let tgtX = 7.5;
-      let tgtY = -18;
+      let curX = 2;
+      let curY = 15;
+      let tgtX = 2;
+      let tgtY = 15;
       showcase.addEventListener("mousemove", (e) => {
         if (window.innerWidth <= 1080) return;
         const rect = showcase.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width - 0.5;
         const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tgtY = -18 + rx * 7.5;
-        tgtX = 7.5 - ry * 5.5;
+        tgtY = 15 + rx * 5.0;
+        tgtX = 2 - ry * 3.5;
       });
       showcase.addEventListener("mouseleave", () => {
-        tgtX = 7.5;
-        tgtY = -18;
+        tgtX = 2;
+        tgtY = 15;
       });
       const stepTilt = () => {
         if (window.innerWidth > 1080) {
           curX += (tgtX - curX) * 0.085;
           curY += (tgtY - curY) * 0.085;
-          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3.5deg)`;
+          tiltEl.style.transform = `rotateY(${curY.toFixed(3)}deg) rotateX(${curX.toFixed(3)}deg) rotateZ(-3deg)`;
         }
         requestAnimationFrame(stepTilt);
       };

@@ -718,9 +718,9 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
   max-width: 1040px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(290px, 390px) minmax(0, 1fr);
+  grid-template-columns: 370px minmax(0, 1fr);
   align-items: center;
-  gap: 48px;
+  gap: clamp(72px, 11vw, 215px);
 }
 
 .hero-copy {
@@ -826,12 +826,14 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
   width: 100%;
   display: flex;
   justify-content: flex-start;
-  perspective: 1400px;
+  overflow: visible;
+  perspective: 1200px;
+  perspective-origin: 22% 62%;
 }
 
 .hud-scale-stage {
   position: relative;
-  width: 790px;
+  width: 750px;
   transform-origin: top left;
 }
 
@@ -857,8 +859,8 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
   --hud-border: rgba(255, 255, 255, 0.068);
   position: relative;
   z-index: 1;
-  width: 790px;
-  transform: rotateY(-18deg) rotateX(7.5deg) rotateZ(-3.5deg);
+  width: 750px;
+  transform: rotateY(15deg) rotateX(2deg) rotateZ(-3deg);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -866,15 +868,15 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
 .hud-window {
   position: relative;
   display: grid;
-  grid-template-columns: 174px 1fr;
+  grid-template-columns: 168px 1fr;
   border-radius: 14px;
   overflow: hidden;
   background: var(--hud-bg);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: -28px 34px 86px rgba(0, 0, 0, 0.78);
   color: var(--hud-text);
-  -webkit-mask-image: linear-gradient(98deg, #000 46%, rgba(0, 0, 0, 0.8) 63%, rgba(0, 0, 0, 0.24) 82%, transparent 98%);
-  mask-image: linear-gradient(98deg, #000 46%, rgba(0, 0, 0, 0.8) 63%, rgba(0, 0, 0, 0.24) 82%, transparent 98%);
+  -webkit-mask-image: linear-gradient(96deg, #000 46%, rgba(0, 0, 0, 0.74) 64%, rgba(0, 0, 0, 0.18) 82%, transparent 97%);
+  mask-image: linear-gradient(96deg, #000 46%, rgba(0, 0, 0, 0.74) 64%, rgba(0, 0, 0, 0.18) 82%, transparent 97%);
 }
 
 .hud-edge-fade {
@@ -1259,8 +1261,8 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
   justify-content: space-between;
   gap: 6px;
   width: 100%;
-  min-height: 27px;
-  padding: 3px 0;
+  min-height: 24px;
+  padding: 2px 0;
   font-size: 10.5px;
   font-weight: 500;
   color: var(--hud-text);
@@ -2325,8 +2327,8 @@ body.capture-hero .hero {
 
 body.capture-hero .hero-inner {
   max-width: 1260px;
-  grid-template-columns: 390px 1fr;
-  gap: 44px;
+  grid-template-columns: 380px 1fr;
+  gap: 96px;
 }
 
 body.capture-wheels {
@@ -2426,7 +2428,7 @@ body.capture-bottom .info-section {
     position: absolute;
     top: 0;
     left: 0;
-    width: 790px;
+    width: 750px;
     max-width: none;
     transform-origin: top left;
   }
