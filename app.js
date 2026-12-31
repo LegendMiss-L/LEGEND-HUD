@@ -101,42 +101,60 @@
       "hero.m1": "獨立 HUD 模組",
       "hero.m2": "透明品牌方向盤",
       "hero.m3": "種介面語言",
-      "mock.grpGeneral": "系統",
-      "mock.grpRace": "賽況模組",
-      "mock.tabPedals": "踏板與方向盤",
-      "mock.tabTelemetry": "輪胎與遙測",
-      "mock.tabUpdates": "更新日誌",
+      "mock.navGeneral": "一般",
+      "mock.navTheme": "主題與節日",
+      "mock.navChangelog": "更新日誌",
+      "mock.grpDriving": "駕駛",
+      "mock.grpRace": "賽況",
+      "mock.navPedals": "踏板",
+      "mock.navLaps": "圈速",
+      "mock.navDelta": "時間差",
+      "mock.navTyres": "輪胎",
+      "mock.navDamage": "車損",
+      "mock.navFuel": "燃油計算",
+      "mock.navLB": "排行榜",
+      "mock.navRel": "相對間距",
+      "mock.navFlags": "賽旗",
+      "mock.navLights": "發車燈",
+      "mock.navToast": "賽事提示",
+      "mock.navAlert": "快車提醒",
+      "mock.navPit": "進站策略",
+      "mock.navPitLane": "維修區",
+      "mock.navReplay": "回放控制條",
       "mock.layoutEdit": "佈局編輯模式",
       "mock.profile": "方案 1",
-      "mock.cardSteering": "轉向與儀表",
-      "mock.scale": "縮放比例",
-      "mock.gear": "擋位顯示",
-      "mock.speed": "車速顯示",
-      "mock.wheel": "方向盤即時轉角",
-      "mock.wheelSub": "33 款品牌透明圖庫",
-      "mock.cardPedals": "踏板與轉速燈",
-      "mock.throttle": "油門 / 煞車 / 離合",
+      "mock.recenter": "居中找回",
+      "mock.resetDefault": "恢復預設",
+      "mock.enableWin": "啟用此視窗",
+      "mock.scale": "縮放",
+      "mock.secSteering": "轉向與儀表",
+      "mock.gear": "檔位",
+      "mock.speed": "車速",
+      "mock.noAbs": "該車輛沒有 ABS",
+      "mock.wheel": "方向盤",
+      "mock.uploadWheel": "上傳方向盤",
+      "mock.secOthers": "其他",
+      "mock.fuel": "燃油",
+      "mock.posBR": "右下",
+      "mock.posBL": "左下",
+      "mock.bb": "煞車平衡",
+      "mock.tc": "循跡控制",
+      "mock.noTc": "該車輛沒有循跡控制",
+      "mock.noDrs": "該車輛沒有 DRS",
+      "mock.throttle": "油門",
+      "mock.brake": "煞車",
+      "mock.clutch": "離合器",
+      "mock.handbrake": "手煞車",
+      "mock.pct": "踏板顯示百分比",
+      "mock.limits": "限位刻度線",
       "mock.ffb": "顯示 FFB 削波條",
-      "mock.abs": "ABS/TC 介入高亮",
-      "mock.rpmStyle": "斜切競速轉速塊",
-      "mock.cardOther": "進階模組",
-      "mock.fuel": "燃油餘量計算",
-      "mock.bb": "煞車平衡 (BB)",
-      "mock.drs": "DRS / 牽引力控制",
-      "mock.cardTyres": "輪胎與負荷遙測",
-      "mock.liquid": "絲滑液態過載負荷",
-      "mock.temps": "胎溫 / 胎壓 / 磨損",
-      "mock.damage": "車損即時示意圖",
-      "mock.delta": "即時時間差 Delta",
-      "mock.cardRace": "賽況與輔助",
-      "mock.radar": "盲區接近雷達",
-      "mock.pitmfd": "獨立進站 MFD",
-      "mock.fastcar": "快車接近提醒",
-      "mock.replay": "回放遙測控制列",
-      "mock.cardUpdater": "版本與線上熱更新",
-      "mock.upToDate": "目前已是最新版本 · GitHub / jsDelivr 雙源 CRC 校驗",
-      "mock.btnHotUpdate": "一鍵熱更新",
-      "mock.btnSkip": "暫不更新",
+      "mock.assist": "ABS/TC 介入踏板高亮",
+      "mock.rpmPos": "位置",
+      "mock.rpmPosVal": "頂部通欄（全寬）",
+      "mock.rpmType": "類型",
+      "mock.rpmTypeVal": "斜切競速塊",
+      "mock.rpmPreset": "轉速燈配色方案",
+      "mock.rpmPresetVal": "極簡白銀",
       "wheels.eyebrow": "品牌透明方向盤圖庫",
       "wheels.title": "33 款精選方向盤，自由切換",
       "wheels.subtitle": "所有內建方向盤皆為 512×512 高清去背透明 PNG，針對深色賽車 HUD 消除白邊與溢色；亦支援拖入自訂圖片擴充。",
@@ -182,42 +200,60 @@
       "hero.m1": "独立 HUD 模块",
       "hero.m2": "透明品牌方向盘",
       "hero.m3": "种界面语言",
-      "mock.grpGeneral": "系统",
-      "mock.grpRace": "赛况模块",
-      "mock.tabPedals": "踏板与方向盘",
-      "mock.tabTelemetry": "轮胎与遥测",
-      "mock.tabUpdates": "更新日志",
+      "mock.navGeneral": "常规",
+      "mock.navTheme": "主题与节日",
+      "mock.navChangelog": "更新日志",
+      "mock.grpDriving": "驾驶",
+      "mock.grpRace": "赛况",
+      "mock.navPedals": "踏板",
+      "mock.navLaps": "圈速",
+      "mock.navDelta": "时间差",
+      "mock.navTyres": "轮胎",
+      "mock.navDamage": "车损",
+      "mock.navFuel": "燃油计算",
+      "mock.navLB": "排行榜",
+      "mock.navRel": "相对间距",
+      "mock.navFlags": "赛旗",
+      "mock.navLights": "发车灯",
+      "mock.navToast": "赛事提示",
+      "mock.navAlert": "快车提醒",
+      "mock.navPit": "进站策略",
+      "mock.navPitLane": "维修区",
+      "mock.navReplay": "回放控制条",
       "mock.layoutEdit": "布局编辑模式",
       "mock.profile": "方案 1",
-      "mock.cardSteering": "转向与仪表",
-      "mock.scale": "缩放比例",
-      "mock.gear": "挡位显示",
-      "mock.speed": "车速显示",
-      "mock.wheel": "方向盘实时转角",
-      "mock.wheelSub": "33 款品牌透明图库",
-      "mock.cardPedals": "踏板与转速灯",
-      "mock.throttle": "油门 / 刹车 / 离合",
+      "mock.recenter": "居中找回",
+      "mock.resetDefault": "恢复默认",
+      "mock.enableWin": "启用此窗口",
+      "mock.scale": "缩放",
+      "mock.secSteering": "转向与仪表",
+      "mock.gear": "挡位",
+      "mock.speed": "车速",
+      "mock.noAbs": "该车辆没有 ABS",
+      "mock.wheel": "方向盘",
+      "mock.uploadWheel": "上传方向盘",
+      "mock.secOthers": "其他",
+      "mock.fuel": "燃油",
+      "mock.posBR": "右下",
+      "mock.posBL": "左下",
+      "mock.bb": "刹车平衡",
+      "mock.tc": "牵引力控制",
+      "mock.noTc": "该车辆没有牵引力控制",
+      "mock.noDrs": "该车辆没有 DRS",
+      "mock.throttle": "油门",
+      "mock.brake": "刹车",
+      "mock.clutch": "离合",
+      "mock.handbrake": "手刹",
+      "mock.pct": "踏板显示百分比",
+      "mock.limits": "限位刻度线",
       "mock.ffb": "显示 FFB 削波条",
-      "mock.abs": "ABS/TC 介入高亮",
-      "mock.rpmStyle": "斜切竞速转速块",
-      "mock.cardOther": "进阶模块",
-      "mock.fuel": "燃油余量计算",
-      "mock.bb": "刹车平衡 (BB)",
-      "mock.drs": "DRS / 牵引力控制",
-      "mock.cardTyres": "轮胎与负荷遥测",
-      "mock.liquid": "丝滑液态过载负荷",
-      "mock.temps": "胎温 / 胎压 / 磨损",
-      "mock.damage": "车损实时示意图",
-      "mock.delta": "实时时间差 Delta",
-      "mock.cardRace": "赛况与辅助",
-      "mock.radar": "盲区接近雷达",
-      "mock.pitmfd": "独立进站 MFD",
-      "mock.fastcar": "快车接近提醒",
-      "mock.replay": "回放遥测控制列",
-      "mock.cardUpdater": "版本与在线热更新",
-      "mock.upToDate": "当前已是最新版本 · GitHub / jsDelivr 双源 CRC 校验",
-      "mock.btnHotUpdate": "一键热更新",
-      "mock.btnSkip": "暂不更新",
+      "mock.assist": "ABS/TC 介入踏板高亮",
+      "mock.rpmPos": "位置",
+      "mock.rpmPosVal": "顶部通栏（全宽）",
+      "mock.rpmType": "类型",
+      "mock.rpmTypeVal": "斜切竞速块",
+      "mock.rpmPreset": "转速灯配色方案",
+      "mock.rpmPresetVal": "极简白银",
       "wheels.eyebrow": "品牌透明方向盘图库",
       "wheels.title": "33 款精选方向盘，自由切换",
       "wheels.subtitle": "所有内置方向盘均为 512×512 高清去背透明 PNG，针对深色赛车 HUD 消除白边与溢色；亦支持拖入自定义图片扩充。",
@@ -263,42 +299,60 @@
       "hero.m1": "HUD Modules",
       "hero.m2": "Steering Wheels",
       "hero.m3": "Languages",
-      "mock.grpGeneral": "SYSTEM",
-      "mock.grpRace": "RACE",
-      "mock.tabPedals": "Pedals & Wheel",
-      "mock.tabTelemetry": "Tyres & Telemetry",
-      "mock.tabUpdates": "Updates",
+      "mock.navGeneral": "General",
+      "mock.navTheme": "Theme & Events",
+      "mock.navChangelog": "Changelog",
+      "mock.grpDriving": "Driving",
+      "mock.grpRace": "Race",
+      "mock.navPedals": "Pedals",
+      "mock.navLaps": "Lap Times",
+      "mock.navDelta": "Delta",
+      "mock.navTyres": "Tyres",
+      "mock.navDamage": "Damage",
+      "mock.navFuel": "Fuel Calc",
+      "mock.navLB": "Leaderboard",
+      "mock.navRel": "Relatives",
+      "mock.navFlags": "Flags",
+      "mock.navLights": "Start Lights",
+      "mock.navToast": "Race Toast",
+      "mock.navAlert": "Fast Car",
+      "mock.navPit": "Pit Strategy",
+      "mock.navPitLane": "Pit Lane",
+      "mock.navReplay": "Replay Bar",
       "mock.layoutEdit": "Layout Edit Mode",
       "mock.profile": "Profile 1",
-      "mock.cardSteering": "STEERING & GAUGES",
+      "mock.recenter": "Recenter",
+      "mock.resetDefault": "Reset",
+      "mock.enableWin": "Enable Window",
       "mock.scale": "Scale",
-      "mock.gear": "Gear Display",
-      "mock.speed": "Speedometer",
-      "mock.wheel": "Live Wheel Rotation",
-      "mock.wheelSub": "33 Brand PNG Gallery",
-      "mock.cardPedals": "PEDALS & RPM",
-      "mock.throttle": "Throttle / Brake / Clutch",
-      "mock.ffb": "FFB Clipping Bar",
-      "mock.abs": "ABS/TC Active Highlight",
-      "mock.rpmStyle": "Oblique Shift Lights",
-      "mock.cardOther": "EXTRA",
-      "mock.fuel": "Fuel Calculator",
-      "mock.bb": "Brake Bias (BB)",
-      "mock.drs": "DRS / TC Status",
-      "mock.cardTyres": "TYRES & LOAD",
-      "mock.liquid": "Fluid Tyre Load",
-      "mock.temps": "Temp / Pressure / Wear",
-      "mock.damage": "Car Damage Map",
-      "mock.delta": "Live Lap Delta",
-      "mock.cardRace": "RACE & ASSIST",
-      "mock.radar": "Blind-Spot Radar",
-      "mock.pitmfd": "Standalone Pit MFD",
-      "mock.fastcar": "Fast Car Approaching",
-      "mock.replay": "Replay Telemetry Bar",
-      "mock.cardUpdater": "VERSION & HOT UPDATER",
-      "mock.upToDate": "Up to date · Dual GitHub / jsDelivr CRC32 check",
-      "mock.btnHotUpdate": "Hot Update",
-      "mock.btnSkip": "Later",
+      "mock.secSteering": "Steering & Gauges",
+      "mock.gear": "Gear",
+      "mock.speed": "Speed",
+      "mock.noAbs": "No ABS on car",
+      "mock.wheel": "Wheel",
+      "mock.uploadWheel": "Upload Wheel",
+      "mock.secOthers": "Others",
+      "mock.fuel": "Fuel",
+      "mock.posBR": "Bottom R",
+      "mock.posBL": "Bottom L",
+      "mock.bb": "Brake Bias",
+      "mock.tc": "Traction Ctrl",
+      "mock.noTc": "No TC on car",
+      "mock.noDrs": "No DRS on car",
+      "mock.throttle": "Throttle",
+      "mock.brake": "Brake",
+      "mock.clutch": "Clutch",
+      "mock.handbrake": "Handbrake",
+      "mock.pct": "Show Percent",
+      "mock.limits": "Limit Lines",
+      "mock.ffb": "Show FFB Clip",
+      "mock.assist": "ABS/TC Flash",
+      "mock.rpmPos": "Position",
+      "mock.rpmPosVal": "Top Full Width",
+      "mock.rpmType": "Style",
+      "mock.rpmTypeVal": "Slant Blocks",
+      "mock.rpmPreset": "Color Preset",
+      "mock.rpmPresetVal": "Minimal Silver",
       "wheels.eyebrow": "TRANSPARENT WHEEL GALLERY",
       "wheels.title": "33 curated wheels, ready to swap",
       "wheels.subtitle": "Every built-in steering wheel is a clean 512×512 transparent PNG de-fringed for dark cockpits — plus custom folder support.",
@@ -416,110 +470,163 @@
     drawFrame(0);
   }
 
-  // ===== 3D Tilted Mockup Interactions =====
+  // ===== 1:1 Real HUD Mockup Interactions =====
   function initMockup() {
+    let mockBrand = "all";
+    let mockWheelFile = "Moza/MOZA_FSR2.png";
+
     const wheelImg = document.getElementById("mock-wheel-img");
-    if (wheelImg) {
-      wheelImg.src = `${WHEEL_CDN}Moza/MOZA_FSR2.png`;
+    const wheelNameEl = document.getElementById("mock-wheel-name");
+    const wheelSubEl = document.getElementById("mock-wheel-sub");
+    const wgPills = document.getElementById("mock-wg-pills");
+    const wgGrid = document.getElementById("mock-wg-grid");
+
+    function updateMockPreview(w) {
+      if (!w || !wheelImg) return;
+      mockWheelFile = w.file;
+      wheelImg.src = `${WHEEL_CDN}${w.file}`;
       wheelImg.onerror = () => {
         if (!wheelImg.dataset.fallback) {
           wheelImg.dataset.fallback = "1";
-          wheelImg.src = `${WHEEL_RAW}Moza/MOZA_FSR2.png`;
+          wheelImg.src = `${WHEEL_RAW}${w.file}`;
         }
       };
+      const name = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
+      if (wheelNameEl) wheelNameEl.textContent = name;
+      if (wheelSubEl) {
+        const b = BRANDS.find((x) => x.id === w.brand);
+        const bLbl = b ? (typeof b.label === "string" ? b.label : (b.label[currentLang] || b.label["zh-TW"])) : w.brand;
+        wheelSubEl.textContent = `${bLbl} · 33`;
+      }
     }
 
-    // RPM Bars
+    function renderMiniGallery() {
+      if (wgPills) {
+        wgPills.innerHTML = "";
+        BRANDS.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `wg-pill${mockBrand === b.id ? " active" : ""}`;
+          btn.textContent = typeof b.label === "string" ? b.label : (b.label[currentLang] || b.label["zh-TW"]);
+          btn.addEventListener("click", () => {
+            mockBrand = b.id;
+            renderMiniGallery();
+          });
+          wgPills.appendChild(btn);
+        });
+      }
+      if (wgGrid) {
+        wgGrid.innerHTML = "";
+        const candidates = mockBrand === "all"
+          ? [
+              WHEELS.find((w) => w.file === "Moza/MOZA_FSR2.png"),
+              WHEELS.find((w) => w.file === "Simagic/Simagic_GT_NEO.png"),
+              WHEELS.find((w) => w.file === "PXN/PXN_GT_ONE.png"),
+            ].filter(Boolean)
+          : WHEELS.filter((w) => w.brand === mockBrand && !w.isSimple).slice(0, 3);
+        candidates.forEach((w) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `wg-tile${mockWheelFile === w.file ? " active" : ""}`;
+          const img = document.createElement("img");
+          img.src = `${WHEEL_CDN}${w.file}`;
+          img.alt = typeof w.name === "string" ? w.name : w.name["zh-TW"];
+          img.onerror = () => {
+            if (!img.dataset.fallback) {
+              img.dataset.fallback = "1";
+              img.src = `${WHEEL_RAW}${w.file}`;
+            }
+          };
+          const sp = document.createElement("span");
+          sp.textContent = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
+          btn.append(img, sp);
+          btn.addEventListener("click", () => {
+            updateMockPreview(w);
+            renderMiniGallery();
+          });
+          wgGrid.appendChild(btn);
+        });
+      }
+    }
+
+    const defaultW = WHEELS.find((w) => w.file === mockWheelFile) || WHEELS[2];
+    updateMockPreview(defaultW);
+    renderMiniGallery();
+    window.__renderMiniGallery = renderMiniGallery;
+
+    // Flat Real Minimal Silver RPM Blocks (18 oblique segments: 11 lit white, 3 off grey, 4 dark red zone)
     const rpmBars = document.getElementById("mock-rpm-bars");
-    const rpmNum = document.getElementById("mock-rpm-num");
     if (rpmBars) {
-      const segs = 16;
+      const segs = 18;
       for (let i = 0; i < segs; i++) {
         const el = document.createElement("span");
         el.className = "rpm-seg";
+        if (i < 11) el.classList.add("lit");
+        if (i >= 14) el.classList.add("red-zone");
         rpmBars.appendChild(el);
-      }
-      const paintRpm = (lit) => {
-        const children = rpmBars.children;
-        for (let i = 0; i < children.length; i++) {
-          const el = children[i];
-          el.classList.toggle("lit", i < lit);
-          el.classList.toggle("mid", i >= 7 && i < 12);
-          el.classList.toggle("red", i >= 12);
-        }
-        if (rpmNum) rpmNum.textContent = String(5200 + lit * 220);
-      };
-      paintRpm(12);
-      if (!captureMode) {
-        let phase = 0;
-        setInterval(() => {
-          phase += 0.14;
-          const lit = Math.round(9 + Math.sin(phase) * 5.2);
-          paintRpm(Math.max(4, Math.min(16, lit)));
-        }, 120);
       }
     }
 
-    // Theme Accent Cycler
+    // All 6 Real Theme Presets from menuTheme.lua
     const THEMES = [
-      { hex: "#4d7cff", rgb: "77, 124, 255", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Cobalt" } },
-      { hex: "#ef4444", rgb: "239, 68, 68", label: { "zh-TW": "賽道紅", "zh-CN": "赛道红", en: "Race Red" } },
-      { hex: "#10b981", rgb: "16, 185, 129", label: { "zh-TW": "翡翠綠", "zh-CN": "翡翠绿", en: "Emerald" } },
-      { hex: "#8b5cf6", rgb: "139, 92, 246", label: { "zh-TW": "魅影紫", "zh-CN": "魅影紫", en: "Amethyst" } },
+      { ac: "#5282ff", rgb: "82, 130, 255", bg: "#0d1017", sb: "#101621", cd: "#131721", ct: "#191e2a", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian" } },
+      { ac: "#e5484d", rgb: "229, 72, 77", bg: "#0c0d10", sb: "#090a0d", cd: "#131419", ct: "#191a21", label: { "zh-TW": "碳黑緋紅", "zh-CN": "碳黑绯红", en: "Crimson" } },
+      { ac: "#2ad89e", rgb: "42, 216, 158", bg: "#090f11", sb: "#070c0e", cd: "#0e171a", ct: "#131e22", label: { "zh-TW": "暗夜翡翠", "zh-CN": "暗夜翡翠", en: "Emerald" } },
+      { ac: "#38bdf8", rgb: "56, 189, 248", bg: "#12151d", sb: "#0e1118", cd: "#191d28", ct: "#1f2432", label: { "zh-TW": "極地岩灰", "zh-CN": "极地岩灰", en: "Arctic" } },
+      { ac: "#9b6bff", rgb: "155, 107, 255", bg: "#0c0a13", sb: "#09080f", cd: "#13101e", ct: "#191528", label: { "zh-TW": "星雲幻紫", "zh-CN": "星云幻紫", en: "Violet" } },
+      { ac: "#f59e0b", rgb: "245, 158, 11", bg: "#0e0d0b", sb: "#0b0a09", cd: "#161411", ct: "#1d1a16", label: { "zh-TW": "黑金琥珀", "zh-CN": "黑金琥珀", en: "Amber" } },
     ];
     let themeIdx = 0;
+    const tiltEl = document.getElementById("hud-tilt");
     const themeBtn = document.getElementById("theme-cycle-btn");
     const themeLabel = document.getElementById("theme-label");
     window.__applyThemeLabel = () => {
       if (themeLabel) themeLabel.textContent = THEMES[themeIdx].label[currentLang] || THEMES[themeIdx].label["zh-TW"];
     };
-    if (themeBtn) {
+    if (themeBtn && tiltEl) {
       themeBtn.addEventListener("click", () => {
         themeIdx = (themeIdx + 1) % THEMES.length;
         const t = THEMES[themeIdx];
-        document.documentElement.style.setProperty("--accent", t.hex);
-        document.documentElement.style.setProperty("--accent-rgb", t.rgb);
+        tiltEl.style.setProperty("--hud-accent", t.ac);
+        tiltEl.style.setProperty("--hud-accent-rgb", t.rgb);
+        tiltEl.style.setProperty("--hud-bg", t.bg);
+        tiltEl.style.setProperty("--hud-sb", t.sb);
+        tiltEl.style.setProperty("--hud-card", t.cd);
+        tiltEl.style.setProperty("--hud-ctrl", t.ct);
         window.__applyThemeLabel();
       });
     }
 
-    // Tabs
-    document.querySelectorAll(".hud-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".hud-tab").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".hud-pane").forEach((p) => p.classList.toggle("active", p.dataset.pane === target));
-      });
-    });
-
     // Interactive Toggles
-    document.querySelectorAll(".hud-toggle-row").forEach((row) => {
-      row.addEventListener("click", () => {
-        row.dataset.checked = row.dataset.checked === "true" ? "false" : "true";
+    document.querySelectorAll(".hud-toggle-row, .hud-switch-btn").forEach((el) => {
+      el.addEventListener("click", () => {
+        el.dataset.checked = el.dataset.checked === "true" ? "false" : "true";
       });
     });
 
-    // Scale Slider
+    // Scale Slider with live track fill
     const slider = document.getElementById("mock-scale-slider");
     const valEl = document.getElementById("mock-scale-val");
     if (slider && valEl) {
       slider.addEventListener("input", () => {
-        valEl.textContent = (Number(slider.value) / 100).toFixed(2);
+        const v = Number(slider.value);
+        const pct = ((v - 30) / 270) * 100;
+        slider.style.background = `linear-gradient(90deg, var(--hud-accent) 0%, var(--hud-accent) ${pct}%, #2b3140 ${pct}%, #2b3140 100%)`;
+        valEl.textContent = (v / 100).toFixed(2);
       });
     }
 
     // Subtle 3D Mouse Parallax
     const showcase = document.getElementById("hero-showcase");
-    const tilt = document.getElementById("hud-tilt");
-    if (!captureMode && showcase && tilt && window.matchMedia("(min-width: 1081px)").matches) {
+    if (!captureMode && showcase && tiltEl && window.matchMedia("(min-width: 1081px)").matches) {
       showcase.addEventListener("mousemove", (e) => {
         const rect = showcase.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width - 0.5;
         const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        tilt.style.transform = `rotateY(${(-14 + rx * 9).toFixed(2)}deg) rotateX(${(5 - ry * 7).toFixed(2)}deg) rotateZ(-2.2deg)`;
+        tiltEl.style.transform = `rotateY(${(-11 + rx * 7).toFixed(2)}deg) rotateX(${(3.5 - ry * 5.5).toFixed(2)}deg) rotateZ(-1.6deg)`;
       });
       showcase.addEventListener("mouseleave", () => {
-        tilt.style.transform = "rotateY(-14deg) rotateX(5deg) rotateZ(-2.2deg)";
+        tiltEl.style.transform = "rotateY(-11deg) rotateX(3.5deg) rotateZ(-1.6deg)";
       });
     }
   }
@@ -676,6 +783,7 @@
     });
 
     if (window.__applyThemeLabel) window.__applyThemeLabel();
+    if (window.__renderMiniGallery) window.__renderMiniGallery();
     renderBrandFilters();
     renderWheels();
     renderModules();
