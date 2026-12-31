@@ -1,0 +1,2 @@
+-- LEGEND V1.1 (Protected Build)
+local _0x1={}local _0x2=(render~=nil)local _0x3=(_0x2 and render.BlendMode~=nil)local _0x4=(_0x2 and render.AntialiasingMode~=nil)_0x1.BLEND_ACCURATE=_0x3 and(render.BlendMode.BlendAccurate or render.BlendMode.AlphaBlend)or nil _0x1.BLEND_OPAQUE=_0x3 and render.BlendMode.Opaque or nil _0x1.AA_NONE=_0x4 and render.AntialiasingMode.None or nil _0x1.hasRenderShader=(ui~=nil and ui.renderShader~=nil)_0x1.hasExtraCanvas=(ui~=nil and ui.ExtraCanvas~=nil)return _0x1

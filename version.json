@@ -1,0 +1,14 @@
+{
+  "version": "1.3.4",
+  "tag": "v1.3.4",
+  "date": "2026-12-31",
+  "manifest": "update_manifest.json",
+  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest",
+  "notes": {
+    "zh-cn": "1. 新增「品牌分类方向盘图库」：内置 33 款透明去白边方向盘（经典 / Moza / Simagic / PXN / Fanatec / Thrustmaster / Logitech），支持悬停模拟转向与 Custom 自定义上传/删除。\n2. 新增「在线检查更新与游戏内增量热更新」：自动检测 GitHub 最新版本并支持一键校验热更新（内置 jsDelivr CDN 镜像回退，自动保留自定义方向盘与赛道分段）。",
+    "zh-tw": "1. 新增「品牌分類方向盤圖庫」：內建 33 款透明去白邊方向盤（經典 / Moza / Simagic / PXN / Fanatec / Thrustmaster / Logitech），支援懸停模擬轉向與 Custom 自訂上傳/刪除。\n2. 新增「線上檢查更新與遊戲內增量熱更新」：自動偵測 GitHub 最新版本並支援一鍵校驗熱更新（內建 jsDelivr CDN 鏡像備援，自動保留自訂方向盤與賽道分段）。",
+    "en": "1. Added brand-categorized wheel gallery: 33 built-in transparent steering wheels (Classic, Moza, Simagic, PXN, Fanatec, Thrustmaster, Logitech) with hover steering preview and Custom upload/delete.\n2. Added online update check & in-game incremental hot-updater via GitHub + jsDelivr CDN with CRC32 verification.",
+    "es": "1. Nueva galería de volantes por marcas: 33 volantes transparentes integrados con vista previa giratoria y soporte Custom.\n2. Nuevo comprobador y actualizador incremental en caliente vía GitHub + jsDelivr con verificación CRC32.",
+    "pt-br": "1. Nova galeria de volantes por marcas: 33 volantes transparentes integrados com prévia giratória e suporte Custom.\n2. Novo verificador e atualizador incremental em tempo real via GitHub + jsDelivr com verificação CRC32."
+  }
+}
