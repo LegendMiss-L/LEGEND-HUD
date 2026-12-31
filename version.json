@@ -1,14 +1,14 @@
 {
-  "version": "1.3.5",
-  "tag": "v1.3.5",
+  "version": "1.3.6",
+  "tag": "v1.3.6",
   "date": "2026-12-31",
   "manifest": "update_manifest.json",
   "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest",
   "notes": {
-    "zh-cn": "1. 升级「版本与在线更新」双行排版与「暂不更新」选项，窄窗口与大字号下绝不重叠。\n2. 修复滑块双击重置、自定义方向盘删除按钮、顶栏/浮卡点击穿透、Esc 逐层关闭与退出清理。\n3. 修复小地图边框回弹、分段编辑标志丢失、滚动删除按钮错位及赛道名特殊字符问题。\n4. 热更新补齐含空格路径 URL 编码、CRC 失败切换镜像与写入异常保护，菜单细节全面打磨。",
-    "zh-tw": "1. 升級「版本與線上更新」雙行排版與「暫不更新」選項，窄視窗與大字體下絕不重疊。\n2. 修復滑桿雙擊重設、自訂方向盤刪除按鈕、頂欄/浮卡點擊穿透、Esc 逐層關閉與退出清理。\n3. 修復小地圖邊框回彈、分段編輯旗標遺失、捲動刪除按鈕錯位及賽道名特殊字元問題。\n4. 熱更新補齊含空格路徑 URL 編碼、CRC 失敗切換鏡像與寫入異常保護，選單細節全面打磨。",
-    "en": "1. Redesigned Version & Updates card (2-tier layout + Skip option) with zero overlap at narrow widths or large UI scales.\n2. Fixed slider double-click reset, custom wheel delete button, overlay click-through, Esc layering, and stale popovers.\n3. Fixed map border slider snap-back, section edit flags, scrolled delete hitbox, and unsafe track names.\n4. Hardened hot-updater with URL encoding, CRC mirror retry, and pcall(io.save) plus UTF-8 truncation & RPM preset fixes.",
-    "es": "1. Tarjeta de actualizaciones rediseñada en 2 filas con opción Omitir.\n2. Corregidos doble clic en deslizadores, borrado de volantes propios, clics fantasma, Esc y cierre limpio.\n3. Corregidos rebote de borde de mapa, edición de sectores, scroll y nombres de pista.\n4. Actualizador reforzado con codificación URL, reintento CRC y pcall(io.save).",
-    "pt-br": "1. Cartão de atualizações redesenhado em 2 linhas com opção Agora não.\n2. Corrigidos clique duplo em sliders, exclusão de volante próprio, cliques vazados, Esc e fechamento limpo.\n3. Corrigidos borda do mapa, edição de setores, scroll e nomes de pista.\n4. Atualizador reforçado com codificação URL, retry CRC e pcall(io.save)."
+    "zh-cn": "1. 新增 13 款透明方向盘（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek、GSI、Cube Controls GT Pro V2，并补齐 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「纯净白 (浅色)」菜单主题，完整适配侧栏、毛玻璃、开关、品牌标题、方向盘图库与预设预览卡。\n3. 官网同步适配白色主题（点击日月按钮联动切换展示窗配色）并更新至 46 款品牌方向盘图库。",
+    "zh-tw": "1. 新增 13 款透明方向盤（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek、GSI、Cube Controls GT Pro V2，並補齊 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「純淨白 (淺色)」選單主題，完整適配側欄、毛玻璃、開關、品牌標題、方向盤圖庫與預設預覽卡。\n3. 官網同步適配白色主題（點擊日月按鈕聯動切換展示窗配色）並更新至 46 款品牌方向盤圖庫。",
+    "en": "1. Added 13 transparent wheels (46 total): Conspit (300GT, 290 GP, MAX 01, H.AO DX320), Asetek, GSI, Cube Controls GT Pro V2, plus Logitech G29, Fanatec ClubSport RS, and PXN W CS R2.\n2. Added Pure White (Light) menu theme inspired by Neverlose Light with full light-mode support across the UI.\n3. Synced the website light mode with the Pure White HUD preview and expanded the gallery to 46 wheels.",
+    "es": "1. Añadidos 13 volantes transparentes (46 en total): Conspit, Asetek, GSI, Cube Controls GT Pro V2, Logitech G29, Fanatec ClubSport RS y PXN W CS R2.\n2. Añadido el tema claro Blanco puro con soporte completo en la interfaz.\n3. Sincronizado el modo claro del sitio web y actualizado a 46 volantes.",
+    "pt-br": "1. Adicionados 13 volantes transparentes (46 no total): Conspit, Asetek, GSI, Cube Controls GT Pro V2, Logitech G29, Fanatec ClubSport RS e PXN W CS R2.\n2. Adicionado o tema claro Branco puro com suporte completo na interface.\n3. Sincronizado o modo claro do site e atualizado para 46 volantes."
   }
 }

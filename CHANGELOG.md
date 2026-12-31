@@ -2,6 +2,13 @@
 
 只写最直白的话，一眼就能看懂改了什么。
 
+## V1.3.6（2026-12-31）
+
+### 新增功能
+- **「方向盘图库扩充至 46 款」**：新增 **Conspit 全系**（`300GT` / `290 GP` / `MAX 01` / `H.AO DX320`）、**Asetek**（`Forte Formula` / `Invicta Formula` / `La Prima GT`）、**GSI**（`Hyper P1` / `Formula Pro Elite V2`）、**Cube Controls**（`GT Pro V2`），并补齐 `Logitech G29`、`Fanatec ClubSport RS`、`PXN W CS R2`。全部为 512×512 透明去背 PNG，深色与浅色背景均无白边。
+- **「纯净白 (浅色)」菜单主题**：仿照 Neverlose 浅色风格新增白色主题预设，完整适配侧栏、毛玻璃、开关、品牌标题、方向盘图库、预设预览卡与分割线。
+- **「官网同步适配白色主题」**：切换官网深浅色时，首页 HUD 展示窗会同步切换「深曜蓝 / 纯净白」，并更新线上 46 款方向盘展墙。
+
 ## V1.3.5（2026-12-31）
 
 ### 新增与交互优化
