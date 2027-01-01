@@ -216,6 +216,7 @@
       "cl.title": "更新紀錄",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
+      "cl.v137": "修復回放暫停畫面抖動、回放排名錯亂並降低回放縮略圖與毛玻璃 GPU 負載。",
       "footer.issues": "問題回報",
       "footer.credits": "參考致謝：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
       "footer.colNav": "導覽",
@@ -338,6 +339,7 @@
       "cl.title": "更新记录",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
+      "cl.v137": "修复回放暂停画面抖动、回放排名错乱并降低回放缩略图与毛玻璃 GPU 负载。",
       "footer.issues": "问题反馈",
       "footer.credits": "参考致谢：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
       "footer.colNav": "导航",
@@ -460,6 +462,7 @@
       "cl.title": "Changelog",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
+      "cl.v137": "Fixed replay pause jitter, replay ranking bugs, and reduced replay thumbnail & blur GPU load.",
       "footer.issues": "Issues",
       "footer.credits": "Credits: CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group).",
       "footer.colNav": "Navigation",
@@ -469,13 +472,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.7.3",
+    version: "1.3.8",
     date: "2027-01-01",
-    releaseUrl: `https://github.com/${REPO}/releases/latest`,
+    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.8`,
     notes: {
-      "zh-tw": "1. 全面重製「開發預覽」視覺：側欄 DEV 微徽章 + 與卡片等寬的磨砂玻璃狀態條（告別廉價黃框）。\n2. 修復進站/觀戰車輛排到頂部、虛假圈數差與倍速回放卡頓。\n3. 支援所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一鍵熱更新。",
-      "zh-cn": "1. 全面重制「开发预览」视觉：侧栏 DEV 微徽章 + 与卡片等宽的磨砂玻璃状态条（告别廉价黄框）。\n2. 修复进站/观战车辆排到顶部、虚假圈数差与倍速回放卡顿。\n3. 支持所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一键热更新。",
-      en: "1. Redesigned Dev Preview UI: sleek sidebar DEV micro-pill and flush frosted glass banner.\n2. Includes replay pit-car ranking, phantom lap-gap, and smooth per-frame speed fixes.\n3. Direct in-game hot-update for all 1.3.7 / 1.3.7.1 / 1.3.7.2 installs.",
+      "zh-tw": "1. 全面接入 AC 原生回放指令（暫停靜音無煙、-4x/-2x/0.5x/1x/2x/4x 絲滑切換、連動踏板方向盤）並徹底修復聯機/進站回放排名錯亂。\n2. 新增獨立「局部小地圖」視窗（併入「地圖」子標籤）與獨立「跟隨車輛 / 局部放大」開關；踏板新增獨立方向盤/油量/煞車平衡浮窗與 3 套預設。\n3. 輪胎新增「方式 E：中心擴散載荷倉」；天氣列新增「豎向卡片」排版；側欄重整為 4 大清晰分類，支援全 HUD 預設居中開啟與越界救援。",
+      "zh-cn": "1. 全面接入 AC 原生回放指令（暂停静音无烟、-4x/-2x/0.5x/1x/2x/4x 丝滑切换、联动踏板方向盘）并彻底修复联机/进站回放排名错乱。\n2. 新增独立「局部小地图」窗口（并入「地图」子标签）与独立「跟随车辆 / 局部放大」开关；踏板新增独立方向盘/油量/刹车平衡浮窗与 3 套预设。\n3. 轮胎新增「方式 E：中心扩散载荷仓」；天气栏新增「竖向卡片」排版；侧栏重整为 4 大清晰分类，支持全 HUD 默认居中打开与越界救援。",
+      en: "1. Native AC replay steering (silent/no-smoke pause, silky -4x/-2x/0.5x/1x/2x/4x, Pedals wheel sync) & full online/pit replay ranking fix.\n2. New independent Mini Map window (in Map sub-tabs) with decoupled Follow Car & Local Zoom; modular Pedals with floating Wheel / Fuel / Brake Bias & 3 presets.\n3. Tyres Style E center-expanding load bar, Weather Vertical Card, 4-group sidebar, and smart centered window opening with off-screen rescue.",
     },
   };
 
