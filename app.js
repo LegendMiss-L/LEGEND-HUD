@@ -492,13 +492,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.8.2",
+    version: "1.3.8.3",
     date: "2027-01-01",
-    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.8.2`,
+    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.8.3`,
     notes: {
-      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復「原生側邊列 ↔ LEGEND 高級抽屜」雙向切換失效：恢復常駐獨佔鉤子並提前攔截右邊緣，杜絕原版黑色長條搶先彈出。\n2. 全面修復純白淺色主題低對比度：關閉提示橫幅、佈局確認警告條、更新日誌徽章與衝突按鈕皆升級為深色高對比度配色。\n3. 大幅最佳化回放幀率與 CPU 佔用：降低排行榜/相對間距/回放排名更新頻率、按需呼叫世界座標樣條投影，移除地圖與毛玻璃每幀強刷。\n4. 回放控制條新增「儲存」膠囊按鈕（左鍵喚出/隱藏原生回放條以儲存完整回放，右鍵快速儲存近 30 秒片段）；設定頁同步提供快捷按鈕。",
-      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复「原生侧边栏 ↔ LEGEND 高级抽屉」双向切换失效：恢复常驻独占钩子并提前拦截右边缘，杜绝原版黑色长条抢先弹出。\n2. 全面修复纯白浅色主题低对比度：关闭提示横幅、布局确认警告条、更新日志徽章与冲突按钮均升级为深色高对比度配色。\n3. 大幅优化回放帧率与 CPU 占用：降低排行榜/相对间距/回放排名刷新频率、按需调用世界坐标样条投影，移除地图与毛玻璃每帧强刷。\n4. 回放控制条新增「保存」胶囊按钮（左键唤出/隐藏原生回放条以保存完整回放，右键快速保存近 30 秒片段）；设置页同步提供快捷按钮。",
-      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed bidirectional switching between Native AC Taskbar and LEGEND Luxury Drawer by keeping the exclusive HUD hook active and intercepting the right edge early.\n2. Fixed light-theme contrast across the disabled-HUD banner, profile confirmation bars, changelog tags, and keybind conflict buttons.\n3. Major replay FPS & CPU optimization: throttled ranking/leaderboard/relative updates, on-demand world spline projection, and removed forced per-frame map & blur redraws.\n4. Added a Save Replay button right on the replay bar (LMB toggles AC native bar to save full replay; RMB saves last 30s CSP clip).",
+      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底根治右側黑條側邊列切換失效：改為直接無損讀寫 CSP gui.ini 的 [HIDE] HIDE_TASKBAR，即時真正隱藏/恢復 CSP New Taskbar。\n2. LEGEND 高級抽屜移至 ui.onUIFinale 最頂層繪製，確保在駕駛與回放模式下皆不被任何視窗遮擋。",
+      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底根治右侧黑条侧边栏切换失效：改为直接无损读写 CSP gui.ini 的 [HIDE] HIDE_TASKBAR，实时真正隐藏/恢复 CSP New Taskbar。\n2. LEGEND 高级抽屉移至 ui.onUIFinale 最顶层绘制，确保在驾驶与回放模式下均不被任何窗口遮挡。",
+      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Root-fixed right-edge sidebar switching by losslessly toggling [HIDE] HIDE_TASKBAR in CSP gui.ini to genuinely hide/restore CSP New Taskbar.\n2. Moved LEGEND Luxury Drawer rendering to ui.onUIFinale so it always renders cleanly on top in both driving and replay.",
     },
   };
 
