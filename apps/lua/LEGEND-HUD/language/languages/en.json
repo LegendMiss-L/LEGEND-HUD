@@ -824,7 +824,7 @@
   "CL_V136_01": "Added 13 transparent wheels (46 total): Conspit (300GT, 290 GP, MAX 01, H.AO DX320), Asetek (Forte, Invicta, La Prima), GSI (Hyper P1, Formula Pro Elite V2), Cube Controls GT Pro V2, plus Logitech G29, Fanatec ClubSport RS, and PXN W CS R2.",
   "CL_V136_02": "Added Pure White (Light) menu theme inspired by Neverlose Light with full light-mode support for sidebar, acrylic shell, toggles, brand header, wheel gallery, and preset previews.",
   "CL_V136_03": "Synced the website light mode with the Pure White HUD preview and expanded the online wheel gallery to 46 wheels.",
-  "CL_V137_01": "Fixed stutter during normal and fast/reverse replay (2x/4x/-2x): hands 1x playback back to AC native engine with zero per-frame seeks, and throttles pause/speed fallback smoothly.",
+  "CL_V137_01": "Fixed replay stutter, stuck resume after pause, and continuous scrubber drag issues (2x/4x/-2x): verifies SIM.replayPlaybackRate to prevent deadlocks, locks drag session cleanly, snaps landing frame on release, and hands 1x back to native engine.",
   "CL_V137_02": "Reduced replay thumbnail capture GPU overhead: pauses full-screen blits during scrubbing/fast playback, widens 1x capture to 2.5s, and shrinks atlas cells to 160x90 (~61% less bandwidth).",
   "CL_V137_03": "Throttled replay marker scanning to 0.15s and relaxed replay acrylic blur refresh to 0.18s for steadier 1% Low frametimes."
 }
