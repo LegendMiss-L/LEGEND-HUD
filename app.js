@@ -103,6 +103,7 @@
     "zh-TW": {
       "nav.home": "首頁",
       "nav.features": "功能",
+      "nav.video": "影片",
       "nav.wheels": "方向盤",
       "nav.changelog": "更新",
       "nav.download": "下載",
@@ -193,6 +194,13 @@
       "bento.c4Link": "下載最新版 →",
       "bento.langChip": "5 種語言",
       "bento.builtin": "內建",
+      "video.title": "演示影片",
+      "video.subtitle": "LEGEND HUD V1.3.6 完整實機與介面演示 · 2K 60FPS",
+      "video.c1": "LEGEND HUD V1.3.6 完整演示",
+      "video.c2": "起跑燈與 F1 實機遙測",
+      "video.c3": "重製側邊欄與 46 款方向盤",
+      "video.c4": "Spa 陣型與一體化回放列",
+      "video.openBili": "前往 Bilibili 觀看 2K60 ↗",
       "wheels.title": "方向盤圖庫",
       "wheels.subtitle": "內建 46 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
       "mod.heading": "22 個獨立模組",
@@ -215,6 +223,7 @@
     "zh-CN": {
       "nav.home": "首页",
       "nav.features": "功能",
+      "nav.video": "视频",
       "nav.wheels": "方向盘",
       "nav.changelog": "更新",
       "nav.download": "下载",
@@ -305,6 +314,13 @@
       "bento.c4Link": "下载最新版 →",
       "bento.langChip": "5 种语言",
       "bento.builtin": "内置",
+      "video.title": "演示视频",
+      "video.subtitle": "LEGEND HUD V1.3.6 完整实机与界面演示 · 2K 60FPS",
+      "video.c1": "LEGEND HUD V1.3.6 完整演示",
+      "video.c2": "起跑灯与 F1 实机遥测",
+      "video.c3": "重制侧边栏与 46 款方向盘",
+      "video.c4": "Spa 阵型与一体化回放列",
+      "video.openBili": "前往 Bilibili 观看 2K60 ↗",
       "wheels.title": "方向盘图库",
       "wheels.subtitle": "内置 46 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
       "mod.heading": "22 个独立模块",
@@ -327,6 +343,7 @@
     en: {
       "nav.home": "Home",
       "nav.features": "Features",
+      "nav.video": "Video",
       "nav.wheels": "Wheels",
       "nav.changelog": "Updates",
       "nav.download": "Download",
@@ -417,6 +434,13 @@
       "bento.c4Link": "Download latest →",
       "bento.langChip": "5 languages",
       "bento.builtin": "Built-in",
+      "video.title": "Showcase",
+      "video.subtitle": "Full LEGEND HUD V1.3.6 live gameplay & UI demo · 2K 60FPS",
+      "video.c1": "LEGEND HUD V1.3.6 Full Showcase",
+      "video.c2": "Start Lights & F1 Live Telemetry",
+      "video.c3": "Redesigned Sidebar & 46 Wheels",
+      "video.c4": "Spa Grid & Unified Replay Bar",
+      "video.openBili": "Watch 2K60 on Bilibili ↗",
       "wheels.title": "Steering Wheels",
       "wheels.subtitle": "46 transparent PNG wheels included, plus Custom folder support.",
       "mod.heading": "22 Independent Modules",
@@ -1211,6 +1235,52 @@
     }
   }
 
+  // ===== Video Showcase Modal (Bilibili Embed) =====
+  function initVideoModal() {
+    const modal = document.getElementById("video-modal");
+    const backdrop = document.getElementById("video-modal-backdrop");
+    const closeBtn = document.getElementById("video-modal-close");
+    const iframe = document.getElementById("video-modal-iframe");
+    const titleEl = document.getElementById("video-modal-title");
+    const extEl = document.getElementById("video-modal-ext");
+    if (!modal || !iframe) return;
+
+    function openVideo(bvid, startSec, titleText) {
+      const t = Number(startSec) || 0;
+      const url = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&high_quality=1&danmaku=0&autoplay=1&t=${t}`;
+      iframe.src = url;
+      if (titleEl) titleEl.textContent = titleText || "LEGEND HUD V1.3.6";
+      if (extEl) extEl.href = `https://www.bilibili.com/video/${encodeURIComponent(bvid)}/${t > 0 ? `?t=${t}` : ""}`;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVideo() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      iframe.src = "";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".video-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const bvid = card.dataset.bvid || "BV1kF2ezPEUV";
+        const start = card.dataset.start || "0";
+        const titleNode = card.querySelector("strong");
+        openVideo(bvid, start, titleNode ? titleNode.textContent : "LEGEND HUD V1.3.6");
+      });
+    });
+
+    if (backdrop) backdrop.addEventListener("click", closeVideo);
+    if (closeBtn) closeBtn.addEventListener("click", closeVideo);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeVideo();
+      }
+    });
+  }
+
   initStarfield();
   initThemeToggle();
   initHudScale();
@@ -1218,6 +1288,7 @@
   initHeaderMenus();
   initNavPills();
   initReveal();
+  initVideoModal();
   applyLanguage(currentLang);
   fetchLiveVersion();
 })();

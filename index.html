@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -31,6 +31,7 @@
           <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
           <a href="#hero" class="nav-pill active" data-i18n="nav.home">首頁</a>
           <a href="#bento" class="nav-pill" data-i18n="nav.features">功能</a>
+          <a href="#showcase" class="nav-pill" data-i18n="nav.video">影片</a>
           <a href="#wheels" class="nav-pill" data-i18n="nav.wheels">方向盤</a>
           <a href="#changelog" class="nav-pill" data-i18n="nav.changelog">更新</a>
         </div>
@@ -72,6 +73,7 @@
     <div class="mobile-drawer" id="mobile-drawer">
       <a href="#hero" class="mobile-link" data-i18n="nav.home">首頁</a>
       <a href="#bento" class="mobile-link" data-i18n="nav.features">功能</a>
+      <a href="#showcase" class="mobile-link" data-i18n="nav.video">影片</a>
       <a href="#wheels" class="mobile-link" data-i18n="nav.wheels">方向盤</a>
       <a href="#changelog" class="mobile-link" data-i18n="nav.changelog">更新</a>
       <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener" class="mobile-link mobile-ext">GitHub ↗</a>
@@ -460,6 +462,76 @@
       </div>
     </section>
 
+    <!-- SHOWCASE VIDEO SECTION (Neverlose "Our YouTube" Style) -->
+    <section class="section video-section" id="showcase">
+      <div class="container">
+        <div class="sec-head-split reveal">
+          <div>
+            <h2 class="sec-heading" data-i18n="video.title">演示影片</h2>
+            <p class="sec-sub" data-i18n="video.subtitle">LEGEND HUD V1.3.6 完整實機與介面演示 · 2K 60FPS</p>
+          </div>
+          <a href="https://www.bilibili.com/video/BV1kF2ezPEUV/" target="_blank" rel="noopener" class="video-bili-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Bilibili</span>
+          </a>
+        </div>
+
+        <div class="video-grid reveal">
+          <button type="button" class="video-card" data-bvid="BV1kF2ezPEUV" data-start="0">
+            <div class="video-thumb">
+              <img src="assets/thumb_cover.jpg" alt="LEGEND HUD V1.3.6 完整演示" loading="lazy" />
+              <span class="video-play-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="video-time-badge">04:23</span>
+            </div>
+            <div class="video-meta">
+              <strong data-i18n="video.c1">LEGEND HUD V1.3.6 完整演示</strong>
+            </div>
+          </button>
+
+          <button type="button" class="video-card" data-bvid="BV1kF2ezPEUV" data-start="40">
+            <div class="video-thumb">
+              <img src="assets/thumb_f1.jpg" alt="起跑燈與 F1 實機遙測" loading="lazy" />
+              <span class="video-play-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="video-time-badge">00:40</span>
+            </div>
+            <div class="video-meta">
+              <strong data-i18n="video.c2">起跑燈與 F1 實機遙測</strong>
+            </div>
+          </button>
+
+          <button type="button" class="video-card" data-bvid="BV1kF2ezPEUV" data-start="77">
+            <div class="video-thumb">
+              <img src="assets/thumb_sidebar.jpg" alt="重製側邊欄與 46 款方向盤" loading="lazy" />
+              <span class="video-play-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="video-time-badge">01:17</span>
+            </div>
+            <div class="video-meta">
+              <strong data-i18n="video.c3">重製側邊欄與 46 款方向盤</strong>
+            </div>
+          </button>
+
+          <button type="button" class="video-card" data-bvid="BV1kF2ezPEUV" data-start="184">
+            <div class="video-thumb">
+              <img src="assets/thumb_replay.jpg" alt="Spa 陣型與一體化回放列" loading="lazy" />
+              <span class="video-play-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="video-time-badge">03:04</span>
+            </div>
+            <div class="video-meta">
+              <strong data-i18n="video.c4">Spa 陣型與一體化回放列</strong>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- STEERING WHEEL GALLERY -->
     <section class="section wheels-section" id="wheels">
       <div class="container">
@@ -547,6 +619,7 @@
             <h4 data-i18n="footer.colNav">導覽</h4>
             <a href="#hero" data-i18n="nav.home">首頁</a>
             <a href="#bento" data-i18n="nav.features">功能</a>
+            <a href="#showcase" data-i18n="nav.video">影片</a>
             <a href="#wheels" data-i18n="nav.wheels">方向盤</a>
             <a href="#changelog" data-i18n="nav.changelog">更新</a>
           </div>
@@ -572,6 +645,23 @@
     </div>
   </footer>
 
-  <script src="app.js?v=11"></script>
+  <!-- Video Player Modal -->
+  <div class="video-modal" id="video-modal" aria-hidden="true">
+    <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="video-modal-head">
+        <span class="video-modal-title" id="video-modal-title">LEGEND HUD V1.3.6 完整演示</span>
+        <div class="video-modal-actions">
+          <a id="video-modal-ext" href="https://www.bilibili.com/video/BV1kF2ezPEUV/" target="_blank" rel="noopener" class="video-modal-ext" data-i18n="video.openBili">前往 Bilibili 觀看 2K60 ↗</a>
+          <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="video-modal-frame">
+        <iframe id="video-modal-iframe" src="" title="LEGEND HUD Showcase" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=12"></script>
 </body>
 </html>
