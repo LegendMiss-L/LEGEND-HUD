@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -552,51 +552,87 @@
     <!-- MODULES LIST + INSTALL + LIVE CHANGELOG -->
     <section class="section info-section" id="changelog">
       <div class="container">
+        <div class="sec-head reveal">
+          <h2 class="sec-heading" data-i18n="info.heading">模組與更新</h2>
+          <p class="sec-sub" data-i18n="info.sub">26 個獨立視窗自由組合，支援遊戲內一鍵增量熱更新。</p>
+        </div>
+
         <div class="info-grid">
-          <div class="nl-card info-panel reveal">
-            <h2 class="info-title" data-i18n="mod.heading">22 個獨立模組</h2>
-            <div class="mod-cols">
-              <div class="mod-col">
-                <div class="mod-group-label" data-i18n="mod.g1">駕駛與遙測 (8)</div>
-                <ul class="mod-list" id="chips-driving"></ul>
+          <div class="nl-card info-panel info-modules reveal">
+            <div class="info-head-row">
+              <h3 class="info-title" data-i18n="mod.heading">26 個獨立視窗</h3>
+              <span class="info-meta-pill" data-i18n="mod.meta">4 大分類 · 獨立拖曳</span>
+            </div>
+
+            <div class="mod-groups-grid">
+              <div class="mod-group-box">
+                <div class="mod-group-label" data-i18n="mod.g1">駕駛與遙測</div>
+                <div class="mod-tags" id="chips-driving"></div>
               </div>
-              <div class="mod-col">
-                <div class="mod-group-label" data-i18n="mod.g2">賽況與戰術 (8)</div>
-                <ul class="mod-list" id="chips-race"></ul>
+              <div class="mod-group-box">
+                <div class="mod-group-label" data-i18n="mod.g2">賽況與策略</div>
+                <div class="mod-tags" id="chips-race"></div>
               </div>
-              <div class="mod-col">
-                <div class="mod-group-label" data-i18n="mod.g3">地圖與輔助 (6)</div>
-                <ul class="mod-list" id="chips-assist"></ul>
+              <div class="mod-group-box">
+                <div class="mod-group-label" data-i18n="mod.g3">地圖與警示</div>
+                <div class="mod-tags" id="chips-awareness"></div>
+              </div>
+              <div class="mod-group-box">
+                <div class="mod-group-label" data-i18n="mod.g4">環境與輔助</div>
+                <div class="mod-tags" id="chips-utility"></div>
               </div>
             </div>
 
             <div class="install-inline">
-              <h3 data-i18n="install.title">安裝方式</h3>
-              <ol class="install-ol">
-                <li data-i18n-html="install.s1">下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。</li>
-                <li data-i18n="install.s2">拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。</li>
-                <li data-i18n="install.s3">進賽道後於右側應用欄開啟 LEGEND Settings。</li>
-                <li data-i18n="install.s4">更新前建議先至「一般 → 佈局方案」儲存或匯出目前佈局。</li>
+              <h4 data-i18n="install.title">安裝方式</h4>
+              <ol class="install-steps">
+                <li><span class="step-num">01</span><span data-i18n-html="install.s1">下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。</span></li>
+                <li><span class="step-num">02</span><span data-i18n="install.s2">拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。</span></li>
+                <li><span class="step-num">03</span><span data-i18n="install.s3">進賽道後於右側應用欄開啟 LEGEND Settings。</span></li>
               </ol>
+              <div class="install-tip">
+                <i class="install-tip-dot" aria-hidden="true"></i>
+                <span data-i18n="install.s4">更新前建議先至「一般 → 佈局方案」儲存或匯出目前佈局。</span>
+              </div>
             </div>
           </div>
 
-          <div class="nl-card info-panel reveal">
+          <div class="nl-card info-panel info-changelog reveal">
             <div class="cl-head-row">
-              <h2 class="info-title" data-i18n="cl.title">更新紀錄</h2>
-              <span class="cl-live-badge" id="cl-live-badge">V1.3.8 · 2027-01-01</span>
+              <h3 class="info-title" data-i18n="cl.title">更新紀錄</h3>
+              <span class="cl-live-badge" id="cl-live-badge">
+                <i class="cl-live-dot" aria-hidden="true"></i>
+                <span id="cl-live-badge-txt">V1.3.8 · 2027-01-01</span>
+              </span>
             </div>
-            <div class="cl-latest-bar">
-              <strong id="cl-latest-title">LEGEND HUD V1.3.8</strong>
-              <a id="cl-release-link" href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest" target="_blank" rel="noopener" class="nl-link" data-i18n="cl.viewRelease">Release ↗</a>
-            </div>
-            <ul class="cl-list" id="cl-notes-list"></ul>
-            <div class="cl-prev">
-              <div class="cl-prev-head">
-                <span>V1.3.7</span>
-                <span>2027-01-01</span>
+
+            <div class="cl-release-box">
+              <div class="cl-latest-bar">
+                <div class="cl-title-wrap">
+                  <strong id="cl-latest-title">LEGEND HUD V1.3.8</strong>
+                  <span class="cl-latest-pill">LATEST</span>
+                </div>
+                <a id="cl-release-link" href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest" target="_blank" rel="noopener" class="cl-rel-btn" data-i18n="cl.viewRelease">Release ↗</a>
               </div>
-              <p data-i18n="cl.v137">修復回放暫停畫面抖動、回放排名錯亂並降低回放縮略圖與毛玻璃 GPU 負載。</p>
+              <div class="cl-tip-bar" id="cl-tip-bar" hidden></div>
+              <ul class="cl-list" id="cl-notes-list"></ul>
+            </div>
+
+            <div class="cl-timeline">
+              <div class="cl-prev-card">
+                <div class="cl-prev-head">
+                  <strong>V1.3.7</strong>
+                  <span>2027-01-01</span>
+                </div>
+                <p data-i18n="cl.v137">修復回放暫停畫面抖動、回放排名錯亂並降低回放縮略圖與毛玻璃 GPU 負載。</p>
+              </div>
+              <div class="cl-prev-card">
+                <div class="cl-prev-head">
+                  <strong>V1.3.6</strong>
+                  <span>2026-12-31</span>
+                </div>
+                <p data-i18n="cl.v136">新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。</p>
+              </div>
             </div>
           </div>
         </div>
@@ -666,6 +702,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>

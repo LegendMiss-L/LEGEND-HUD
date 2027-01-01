@@ -81,19 +81,24 @@
 
   const MODULES = {
     driving: {
-      "zh-TW": ["踏板遙測", "獨立轉速燈", "圈速計時", "即時時間差", "輪胎狀態", "車損示意圖", "燃油計算", "彎道提示"],
-      "zh-CN": ["踏板遥测", "独立转速灯", "圈速计时", "实时时间差", "轮胎状态", "车损示意图", "燃油计算", "弯道提示"],
-      en: ["Pedals", "RPM Lights", "Lap Timing", "Delta Bar", "Tyres", "Damage", "Fuel Calc", "Corner Hints"],
+      "zh-TW": ["踏板遙測", "獨立轉速燈", "獨立方向盤", "獨立油量", "獨立煞車比", "圈速計時", "即時時間差", "輪胎狀態", "車損示意圖", "燃油計算"],
+      "zh-CN": ["踏板遥测", "独立转速灯", "独立方向盘", "独立油量", "独立刹车比", "圈速计时", "实时时间差", "轮胎状态", "车损示意图", "燃油计算"],
+      en: ["Pedals", "RPM Lights", "Wheel", "Fuel Pill", "Brake Bias", "Lap Timing", "Delta Bar", "Tyres", "Damage", "Fuel Calc"],
     },
     race: {
-      "zh-TW": ["排行榜", "相對間距", "賽旗提示", "發車燈", "賽事提示", "快車提醒", "進站策略", "進站 MFD"],
-      "zh-CN": ["排行榜", "相对间距", "赛旗提示", "发车灯", "赛事提示", "快车提醒", "进站策略", "进站 MFD"],
-      en: ["Leaderboard", "Relatives", "Race Flags", "Start Lights", "Race Toast", "Fast Car Alert", "Pit Strategy", "Pit MFD"],
+      "zh-TW": ["排行榜", "相對間距", "進站 MFD", "進站策略", "維修區限速", "賽事提示", "發車燈"],
+      "zh-CN": ["排行榜", "相对间距", "进站 MFD", "进站策略", "维修区限速", "赛事提示", "发车灯"],
+      en: ["Leaderboard", "Relatives", "Pit MFD", "Pit Strategy", "Pit Limiter", "Race Toast", "Start Lights"],
     },
-    assist: {
-      "zh-TW": ["賽道地圖", "盲區雷達", "維修區限速", "天氣與賽溫", "回放控制條", "狀態膠囊條"],
-      "zh-CN": ["赛道地图", "盲区雷达", "维修区限速", "天气与赛温", "回放控制条", "状态胶囊条"],
-      en: ["Track Map", "Radar", "Pit Limiter", "Weather", "Replay Bar", "Status Capsule"],
+    awareness: {
+      "zh-TW": ["賽道地圖", "局部小地圖", "盲區雷達", "快車提醒", "賽旗提示", "彎道提示"],
+      "zh-CN": ["赛道地图", "局部小地图", "盲区雷达", "快车提醒", "赛旗提示", "弯道提示"],
+      en: ["Track Map", "Mini Map", "Radar", "Fast Car Alert", "Race Flags", "Corner Hints"],
+    },
+    utility: {
+      "zh-TW": ["天氣與耐力", "狀態膠囊條", "回放控制條"],
+      "zh-CN": ["天气与耐力", "状态胶囊条", "回放控制条"],
+      en: ["Weather & Stint", "Status Capsule", "Replay Bar"],
     },
   };
 
@@ -205,10 +210,14 @@
       "video.openBili": "前往 Bilibili 觀看 2K60 ↗",
       "wheels.title": "方向盤圖庫",
       "wheels.subtitle": "內建 46 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
-      "mod.heading": "22 個獨立模組",
-      "mod.g1": "駕駛與遙測 (8)",
-      "mod.g2": "賽況與戰術 (8)",
-      "mod.g3": "地圖與輔助 (6)",
+      "info.heading": "模組與更新",
+      "info.sub": "26 個獨立視窗自由組合，支援遊戲內一鍵增量熱更新。",
+      "mod.heading": "26 個獨立視窗",
+      "mod.meta": "4 大分類 · 獨立拖曳",
+      "mod.g1": "駕駛與遙測",
+      "mod.g2": "賽況與策略",
+      "mod.g3": "地圖與警示",
+      "mod.g4": "環境與輔助",
       "install.title": "安裝方式",
       "install.s1": "下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。",
       "install.s2": "拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。",
@@ -329,10 +338,14 @@
       "video.openBili": "前往 Bilibili 观看 2K60 ↗",
       "wheels.title": "方向盘图库",
       "wheels.subtitle": "内置 46 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
-      "mod.heading": "22 个独立模块",
-      "mod.g1": "驾驶与遥测 (8)",
-      "mod.g2": "赛况与战术 (8)",
-      "mod.g3": "地图与辅助 (6)",
+      "info.heading": "模块与更新",
+      "info.sub": "26 个独立窗口自由组合，支持游戏内一键增量热更新。",
+      "mod.heading": "26 个独立窗口",
+      "mod.meta": "4 大分类 · 独立拖拽",
+      "mod.g1": "驾驶与遥测",
+      "mod.g2": "赛况与策略",
+      "mod.g3": "地图与警示",
+      "mod.g4": "环境与辅助",
       "install.title": "安装方式",
       "install.s1": "下载最新版 <code>LEGEND-HUD-CN.zip</code>（需安装 CSP）。",
       "install.s2": "拖入 Content Manager 安装，或解压覆盖至 AC 根目录。",
@@ -453,10 +466,14 @@
       "video.openBili": "Watch 2K60 on Bilibili ↗",
       "wheels.title": "Steering Wheels",
       "wheels.subtitle": "46 transparent PNG wheels included, plus Custom folder support.",
-      "mod.heading": "22 Independent Modules",
-      "mod.g1": "Driving & Telemetry (8)",
-      "mod.g2": "Race & Strategy (8)",
-      "mod.g3": "Maps & Assist (6)",
+      "info.heading": "Modules & Updates",
+      "info.sub": "26 independent windows with one-click in-game hot updates.",
+      "mod.heading": "26 Independent Windows",
+      "mod.meta": "4 groups · Free layout",
+      "mod.g1": "Driving & Telemetry",
+      "mod.g2": "Race & Strategy",
+      "mod.g3": "Map & Alerts",
+      "mod.g4": "Environment & Assist",
       "install.title": "Installation",
       "install.s1": "Download the latest <code>LEGEND-HUD-CN.zip</code> (requires CSP).",
       "install.s2": "Drop into Content Manager or extract into your AC directory.",
@@ -983,12 +1000,13 @@
     [
       ["chips-driving", MODULES.driving],
       ["chips-race", MODULES.race],
-      ["chips-assist", MODULES.assist],
+      ["chips-awareness", MODULES.awareness],
+      ["chips-utility", MODULES.utility],
     ].forEach(([id, dict]) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.innerHTML = (dict[currentLang] || dict["zh-TW"])
-        .map((label) => `<li>${label}</li>`)
+        .map((label) => `<span class="mod-tag">${label}</span>`)
         .join("");
     });
   }
@@ -1016,8 +1034,8 @@
       ctaText.textContent = tpl.replace("{ver}", verTag);
     }
 
-    const badge = document.getElementById("cl-live-badge");
-    if (badge) badge.textContent = `${verTag} · ${date}`;
+    const badgeTxt = document.getElementById("cl-live-badge-txt");
+    if (badgeTxt) badgeTxt.textContent = `${verTag} · ${date}`;
 
     const title = document.getElementById("cl-latest-title");
     if (title) title.textContent = `LEGEND HUD ${verTag}`;
@@ -1025,12 +1043,23 @@
     const link = document.getElementById("cl-release-link");
     if (link && remoteVersion.releaseUrl) link.href = remoteVersion.releaseUrl;
 
+    const tipEl = document.getElementById("cl-tip-bar");
     const listEl = document.getElementById("cl-notes-list");
     if (listEl) {
       const key = currentLang === "zh-TW" ? "zh-tw" : (currentLang === "zh-CN" ? "zh-cn" : "en");
       const raw = (remoteVersion.notes && (remoteVersion.notes[key] || remoteVersion.notes["zh-tw"] || remoteVersion.notes.en)) || "";
-      const lines = raw.split(/\r?\n/).map((s) => s.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
-      listEl.innerHTML = lines.map((line) => `<li>${line}</li>`).join("");
+      const allLines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const tipLine = allLines.find((s) => /^(【提醒】|Tip:|Consejo:|Dica:)/i.test(s)) || "";
+      const bullets = allLines.filter((s) => s !== tipLine).map((s) => s.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
+      if (tipEl) {
+        if (tipLine) {
+          tipEl.textContent = tipLine.replace(/^【提醒】\s*/, "").replace(/^Tip:\s*/i, "");
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+      }
+      listEl.innerHTML = bullets.map((line) => `<li>${line}</li>`).join("");
     }
   }
 
