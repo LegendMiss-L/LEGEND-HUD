@@ -213,6 +213,7 @@
       "install.s1": "下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。",
       "install.s2": "拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。",
       "install.s3": "進賽道後於右側應用欄開啟 LEGEND Settings。",
+      "install.s4": "更新前建議先至「一般 → 佈局方案」儲存或匯出目前佈局。",
       "cl.title": "更新紀錄",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
@@ -336,6 +337,7 @@
       "install.s1": "下载最新版 <code>LEGEND-HUD-CN.zip</code>（需安装 CSP）。",
       "install.s2": "拖入 Content Manager 安装，或解压覆盖至 AC 根目录。",
       "install.s3": "进赛道后在右侧应用栏打开 LEGEND Settings。",
+      "install.s4": "更新前建议先在「常规 → 布局方案」保存或导出当前布局。",
       "cl.title": "更新记录",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
@@ -459,6 +461,7 @@
       "install.s1": "Download the latest <code>LEGEND-HUD-CN.zip</code> (requires CSP).",
       "install.s2": "Drop into Content Manager or extract into your AC directory.",
       "install.s3": "Open LEGEND Settings from the right app bar in-game.",
+      "install.s4": "Tip: Save or export your layout under General → Profiles before updating.",
       "cl.title": "Changelog",
       "cl.viewRelease": "Release ↗",
       "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
@@ -476,9 +479,9 @@
     date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.8`,
     notes: {
-      "zh-tw": "1. 全面接入 AC 原生回放指令（暫停靜音無煙、-4x/-2x/0.5x/1x/2x/4x 絲滑切換、連動踏板方向盤）並徹底修復聯機/進站回放排名錯亂。\n2. 新增獨立「局部小地圖」視窗（併入「地圖」子標籤）與獨立「跟隨車輛 / 局部放大」開關；踏板新增獨立方向盤/油量/煞車平衡浮窗與 3 套預設。\n3. 輪胎新增「方式 E：中心擴散載荷倉」；天氣列新增「豎向卡片」排版；側欄重整為 4 大清晰分類，支援全 HUD 預設居中開啟與越界救援。",
-      "zh-cn": "1. 全面接入 AC 原生回放指令（暂停静音无烟、-4x/-2x/0.5x/1x/2x/4x 丝滑切换、联动踏板方向盘）并彻底修复联机/进站回放排名错乱。\n2. 新增独立「局部小地图」窗口（并入「地图」子标签）与独立「跟随车辆 / 局部放大」开关；踏板新增独立方向盘/油量/刹车平衡浮窗与 3 套预设。\n3. 轮胎新增「方式 E：中心扩散载荷仓」；天气栏新增「竖向卡片」排版；侧栏重整为 4 大清晰分类，支持全 HUD 默认居中打开与越界救援。",
-      en: "1. Native AC replay steering (silent/no-smoke pause, silky -4x/-2x/0.5x/1x/2x/4x, Pedals wheel sync) & full online/pit replay ranking fix.\n2. New independent Mini Map window (in Map sub-tabs) with decoupled Follow Car & Local Zoom; modular Pedals with floating Wheel / Fuel / Brake Bias & 3 presets.\n3. Tyres Style E center-expanding load bar, Weather Vertical Card, 4-group sidebar, and smart centered window opening with off-screen rescue.",
+      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 全面接入 AC 原生回放指令（暫停靜音無煙、-4x/-2x/0.5x/1x/2x/4x 絲滑切換、連動踏板方向盤）並徹底修復聯機/進站回放排名錯亂。\n2. 新增獨立「局部小地圖」視窗（併入「地圖」子標籤）與獨立「跟隨車輛 / 局部放大」開關；踏板新增獨立方向盤/油量/煞車平衡浮窗與 3 套預設。\n3. 輪胎新增「方式 E：中心擴散載荷倉」；天氣列新增「豎向卡片」排版；側欄重整為 4 大清晰分類，支援全 HUD 預設居中開啟與越界救援。",
+      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 全面接入 AC 原生回放指令（暂停静音无烟、-4x/-2x/0.5x/1x/2x/4x 丝滑切换、联动踏板方向盘）并彻底修复联机/进站回放排名错乱。\n2. 新增独立「局部小地图」窗口（并入「地图」子标签）与独立「跟随车辆 / 局部放大」开关；踏板新增独立方向盘/油量/刹车平衡浮窗与 3 套预设。\n3. 轮胎新增「方式 E：中心扩散载荷仓」；天气栏新增「竖向卡片」排版；侧栏重整为 4 大清晰分类，支持全 HUD 默认居中打开与越界救援。",
+      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Native AC replay steering (silent/no-smoke pause, silky -4x/-2x/0.5x/1x/2x/4x, Pedals wheel sync) & full online/pit replay ranking fix.\n2. New independent Mini Map window (in Map sub-tabs) with decoupled Follow Car & Local Zoom; modular Pedals with floating Wheel / Fuel / Brake Bias & 3 presets.\n3. Tyres Style E center-expanding load bar, Weather Vertical Card, 4-group sidebar, and smart centered window opening with off-screen rescue.",
     },
   };
 
