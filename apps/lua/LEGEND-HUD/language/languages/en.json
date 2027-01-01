@@ -827,6 +827,6 @@
   "CL_V137_01": "Fixed replay pause jitter, stuck resume, and scrubber dragging; smoother fast-forward.",
   "CL_V137_02": "Fixed inaccurate replay positions across leaderboard, relatives, map, weather bar, and replay bar.",
   "CL_V137_03": "Lowered replay thumbnail capture and acrylic blur GPU load for steadier FPS.",
-  "DEV_BUILD_BADGE": "DEV BUILD",
-  "DEV_BUILD_NOTICE": "Currently in active development — bugs may occur. Use at your own discretion."
+  "DEV_BUILD_BADGE": "DEV PREVIEW",
+  "DEV_BUILD_NOTICE": "Active development preview — occasional bugs may occur."
 }

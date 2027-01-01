@@ -827,6 +827,6 @@
   "CL_V137_01": "Corregidos temblores al pausar, reanudar y arrastrar la barra en replay; avance rápido más fluido.",
   "CL_V137_02": "Corregidas posiciones en replay en tabla, relativos, mapa, clima y barra de replay.",
   "CL_V137_03": "Reducida la carga de GPU en miniaturas y desenfoque acrílico durante el replay.",
-  "DEV_BUILD_BADGE": "EN DESARROLLO",
-  "DEV_BUILD_NOTICE": "Versión en desarrollo: puede contener errores. Úsala bajo tu propia responsabilidad."
+  "DEV_BUILD_BADGE": "VISTA PREVIA",
+  "DEV_BUILD_NOTICE": "Versión en desarrollo activo: pueden ocurrir errores ocasionales."
 }
