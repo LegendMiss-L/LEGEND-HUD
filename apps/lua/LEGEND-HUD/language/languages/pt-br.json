@@ -826,5 +826,7 @@
   "CL_V136_03": "Sincronizado o modo claro do site com a prévia do HUD e atualizado para 46 volantes.",
   "CL_V137_01": "Corrigidos tremulação ao pausar, falha ao retomar e arraste da barra no replay; avanço mais fluido.",
   "CL_V137_02": "Corrigidas posições no replay em tabela, relativos, mapa, clima e barra de replay.",
-  "CL_V137_03": "Reduzida a carga de GPU em miniaturas e desfoque acrílico durante o replay."
+  "CL_V137_03": "Reduzida a carga de GPU em miniaturas e desfoque acrílico durante o replay.",
+  "DEV_BUILD_BADGE": "EM DESENVOLVIMENTO",
+  "DEV_BUILD_NOTICE": "Versão em desenvolvimento: pode conter bugs. Use por sua conta e risco."
 }
