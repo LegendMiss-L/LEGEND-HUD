@@ -213,7 +213,7 @@
       "install.s3": "進賽道後於右側應用欄開啟 LEGEND Settings。",
       "cl.title": "更新紀錄",
       "cl.viewRelease": "Release ↗",
-      "cl.v134": "新增 33 款品牌方向盤分類圖庫（支援自訂上傳）與遊戲內增量熱更新。",
+      "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
       "footer.issues": "問題回報",
       "footer.credits": "參考致謝：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
       "footer.colNav": "導覽",
@@ -333,7 +333,7 @@
       "install.s3": "进赛道后在右侧应用栏打开 LEGEND Settings。",
       "cl.title": "更新记录",
       "cl.viewRelease": "Release ↗",
-      "cl.v134": "新增 33 款品牌方向盘分类图库（支持自定义上传）与游戏内增量热更新。",
+      "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
       "footer.issues": "问题反馈",
       "footer.credits": "参考致谢：CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group)。",
       "footer.colNav": "导航",
@@ -453,7 +453,7 @@
       "install.s3": "Open LEGEND Settings from the right app bar in-game.",
       "cl.title": "Changelog",
       "cl.viewRelease": "Release ↗",
-      "cl.v134": "Added 33-wheel brand gallery (with custom upload) and in-game incremental updates.",
+      "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
       "footer.issues": "Issues",
       "footer.credits": "Credits: CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group).",
       "footer.colNav": "Navigation",
@@ -463,13 +463,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.6",
-    date: "2026-12-31",
+    version: "1.3.7",
+    date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 新增 13 款透明方向盤（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek（Forte / Invicta / La Prima）、GSI（Hyper P1 / Formula Pro Elite V2）、Cube Controls GT Pro V2，並補齊 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「純淨白 (淺色)」選單主題，比照 Neverlose 淺色風格適配側欄、毛玻璃、開關、品牌標題、方向盤圖庫與預設預覽卡。\n3. 官網同步適配白色主題（點擊日月按鈕聯動切換展示窗配色）並更新至 46 款品牌方向盤圖庫。",
-      "zh-cn": "1. 新增 13 款透明方向盘（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek（Forte / Invicta / La Prima）、GSI（Hyper P1 / Formula Pro Elite V2）、Cube Controls GT Pro V2，并补齐 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「纯净白 (浅色)」菜单主题，仿照 Neverlose 浅色风格适配侧栏、毛玻璃、开关、品牌标题、方向盘图库与预设预览卡。\n3. 官网同步适配白色主题（点击日月按钮联动切换展示窗配色）并更新至 46 款品牌方向盘图库。",
-      en: "1. Added 13 transparent wheels (46 total): Conspit (300GT, 290 GP, MAX 01, H.AO DX320), Asetek (Forte, Invicta, La Prima), GSI (Hyper P1, Formula Pro Elite V2), Cube Controls GT Pro V2, plus Logitech G29, Fanatec ClubSport RS, and PXN W CS R2.\n2. Added Pure White (Light) menu theme inspired by Neverlose Light with full light-mode support across the entire UI.\n3. Synced the website light mode with the Pure White HUD preview and expanded the gallery to 46 wheels.",
+      "zh-tw": "1. 修復回放與快回放（2x/4x/-2x）卡頓：正常 1x 播放交還遊戲原生引擎消除每幀暴力 Seek，倍速與暫停改用原生介面或錨點節流平滑推進。\n2. 大幅降低回放預覽抓屏 GPU 開銷：快進/倒放/拖動期間暫停全屏抓屏，正常回放間隔放寬至 2.5s，單格縮略圖降至 160×90（頻寬降載約 61%）。\n3. 回放期間事件標點掃描改為 0.15s 節流，並將底部毛玻璃模糊刷新放寬至 0.18s，進一步穩固回放 1% Low 幀率。",
+      "zh-cn": "1. 修复回放与快回放（2x/4x/-2x）卡顿：正常 1x 播放交还游戏原生引擎消除每帧暴力 Seek，倍速与暂停改用原生接口或锚点节流平滑推进。\n2. 大幅降低回放预览抓屏 GPU 开销：快进/倒放/拖动期间暂停全屏抓屏，正常回放间隔放宽至 2.5s，单格缩略图降至 160×90（带宽降载约 61%）。\n3. 回放期间事件标点扫描改为 0.15s 节流，并将底部毛玻璃模糊刷新放宽至 0.18s，进一步稳固回放 1% Low 帧率。",
+      en: "1. Fixed stutter during normal and fast/reverse replay (2x/4x/-2x): hands 1x playback back to AC native engine with zero per-frame seeks, and throttles pause/speed fallback smoothly.\n2. Reduced replay thumbnail capture GPU overhead: pauses full-screen blits during scrubbing/fast playback, widens 1x capture to 2.5s, and shrinks atlas cells to 160x90 (~61% less bandwidth).\n3. Throttled replay marker scanning to 0.15s and relaxed replay acrylic blur refresh to 0.18s for steadier 1% Low frametimes.",
     },
   };
 
@@ -982,7 +982,7 @@
   }
 
   function renderChangelog() {
-    const ver = remoteVersion.version || "1.3.5";
+    const ver = remoteVersion.version || "1.3.7";
     const date = remoteVersion.date || "2026-12-31";
     const verTag = `V${ver}`;
 
