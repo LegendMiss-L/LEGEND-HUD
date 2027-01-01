@@ -469,13 +469,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.7",
+    version: "1.3.7.1",
     date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 修復回放暫停畫面抖動、點擊繼續播放無反應及拖曳進度條異常，倍速快進更順暢。\n2. 修復回放模式下排行榜、相對間距、小地圖、天氣條與回放列排名錯亂問題。\n3. 大幅降低回放縮略圖抓屏與毛玻璃 GPU 負載，穩固回放幀率。",
-      "zh-cn": "1. 修复回放暂停画面抖动、点击继续播放无反应及拖曳进度条异常，倍速快进更顺畅。\n2. 修复回放模式下排行榜、相对间距、小地图、天气条与回放列排名错乱问题。\n3. 大幅降低回放缩略图抓屏与毛玻璃 GPU 负载，稳固回放帧率。",
-      en: "1. Fixed replay pause jitter, stuck resume, and scrubber dragging; smoother fast-forward.\n2. Fixed inaccurate replay positions across leaderboard, relatives, map, weather bar, and replay bar.\n3. Lowered replay thumbnail capture and acrylic blur GPU load for steadier FPS.",
+      "zh-tw": "1. 修復回放快速拖曳後卡死、暫停/繼續無反應及原生播放停滯問題（開發中版本）。\n2. 修復回放第 1 圈、發車線及回拉時排名與完賽狀態錯亂問題。\n3. 支援所有 1.3.7 及更早版本直接一鍵熱更新。",
+      "zh-cn": "1. 修复回放快速拖曳后卡死、暂停/继续无反应及原生播放停滞问题（开发中版本）。\n2. 修复回放第 1 圈、发车线及回拉时排名与完赛状态错乱问题。\n3. 支持所有 1.3.7 及更早版本直接一键热更新。",
+      en: "1. Fixed replay fast-scrub freeze, unresponsive play/pause, and stalled native playback (Dev Build).\n2. Fixed lap-1, start-line, and rewind ranking / finished-state bugs in replays.\n3. All 1.3.7 and earlier installs can hot-update directly in-game.",
     },
   };
 
