@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest">
-    <img src="https://img.shields.io/badge/Version-V1.3.7-5282ff?style=flat-square&labelColor=0d1017" alt="V1.3.7" />
+    <img src="https://img.shields.io/badge/Version-V1.3.8-5282ff?style=flat-square&labelColor=0d1017" alt="V1.3.8" />
   </a>
   <img src="https://img.shields.io/badge/Assetto%20Corsa-CSP-1e2433?style=flat-square&labelColor=0d1017" alt="Assetto Corsa CSP" />
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases">
@@ -19,7 +19,7 @@
 <p>
   <a href="https://legendmiss-l.github.io/LEGEND-HUD/">官方頁面</a>
   &nbsp;/&nbsp;
-  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.7</a>
+  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.8</a>
   &nbsp;/&nbsp;
   <a href="./CHANGELOG.md">更新紀錄</a>
   &nbsp;/&nbsp;
@@ -30,8 +30,8 @@
 
 適用於 **Assetto Corsa (CSP)** 的自訂 HUD，由 **LEGEND** 製作與維護。所有視窗皆可獨立開關、縮放與拖曳排版。
 
-> [!WARNING]
-> **開發中版本**：目前為開發測試版本，可能存在未知 Bug，請自行斟酌使用，遇到問題歡迎透過 Issues 回報。
+> [!NOTE]
+> **開發預覽 · DEV PREVIEW**：目前處於開發預覽階段，偶發異常屬正常現象，歡迎透過 Issues 回報。
 
 ## 主要功能
 
@@ -73,11 +73,22 @@ V1.3.4 及以上版本可在遊戲內「更新日誌」直接檢查並更新，�
 
 ## 更新紀錄
 
-### V1.3.7 (2027-01-01)
+### V1.3.8 (2027-01-01)
+
+- 全面接入 AC 原生回放指令（暫停靜音無煙、`-4x / -2x / 0.5x / 1x / 2x / 4x` 絲滑不卡頓、聯動踏板方向盤）並徹底修復聯機/進站回放排名錯亂。
+- 新增獨立「局部小地圖」視窗（併入「地圖」子標籤統一管理），並徹底拆分「跟隨車輛」與「局部放大（支援 X/Y 偏移）」。
+- 踏板高度模組化：方向盤、油量、煞車平衡可獨立分離成浮動視窗，新增 3 套一鍵預設與背景開關。
+- 輪胎新增「方式 E：外側中心擴散載荷倉」；天氣列新增「豎向卡片」排版與一鍵分段切換。
+- 側欄重整為 4 大清晰分類，重製高級磨砂「開發預覽」標識，新增全 HUD 預設居中開啟與越界救援。
+
+<details>
+<summary>V1.3.7</summary>
 
 - 修復回放暫停畫面抖動、點擊繼續播放無反應及拖曳進度條異常，倍速快進更順暢。
 - 修復回放模式下排行榜、相對間距、小地圖、天氣條與回放列排名錯亂問題。
 - 大幅降低回放縮略圖抓屏與毛玻璃 GPU 負載，穩固回放幀率。
+
+</details>
 
 <details>
 <summary>V1.3.6</summary>

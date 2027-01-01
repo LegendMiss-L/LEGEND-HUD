@@ -1,15 +1,15 @@
 {
-  "version": "1.3.7.3",
-  "tag": "v1.3.7.3",
-  "hotfix": 3,
+  "version": "1.3.8",
+  "tag": "v1.3.8",
+  "hotfix": 0,
   "date": "2027-01-01",
   "manifest": "update_manifest.json",
-  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest",
+  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/tag/v1.3.8",
   "notes": {
-    "zh-cn": "1. 全面重制「开发预览」视觉：侧栏 DEV 微徽章 + 与卡片等宽的磨砂玻璃状态条。\n2. 包含回放进站车排名、虚假圈数差与倍速流畅度修复。\n3. 支持所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一键热更新。",
-    "zh-tw": "1. 全面重製「開發預覽」視覺：側欄 DEV 微徽章 + 與卡片等寬的磨砂玻璃狀態條。\n2. 包含回放進站車排名、虛假圈數差與倍速流暢度修復。\n3. 支援所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一鍵熱更新。",
-    "en": "1. Redesigned Dev Preview UI: sleek sidebar DEV micro-pill and flush frosted glass banner.\n2. Includes replay pit-car ranking, phantom lap-gap, and smooth per-frame speed fixes.\n3. Direct in-game hot-update for all 1.3.7 / 1.3.7.1 / 1.3.7.2 installs.",
-    "es": "1. Rediseño visual de Vista Previa: micro-etiqueta DEV lateral y barra de cristal esmerilado.\n2. Incluye correcciones de ranking en boxes, saltos falsos de vueltas y fluidez de velocidad.\n3. Hot-update directo para versiones 1.3.7 / 1.3.7.1 / 1.3.7.2.",
-    "pt-br": "1. Novo visual de Prévia Dev: micro-selo DEV lateral e barra de vidro fosco alinhada.\n2. Inclui correções de ranking no box, diferenças falsas de voltas e fluidez de velocidade.\n3. Hot-update direto para versões 1.3.7 / 1.3.7.1 / 1.3.7.2."
+    "zh-cn": "1. 全面接入 AC 原生回放指令（暂停静音无烟、-4x/-2x/0.5x/1x/2x/4x 丝滑切换、联动踏板方向盘）并彻底修复联机/进站回放排名错乱。\n2. 新增独立「局部小地图」窗口（并入「地图」子标签）与独立「跟随车辆 / 局部放大」开关；踏板新增独立方向盘/油量/刹车平衡浮窗与 3 套预设。\n3. 轮胎新增「方式 E：中心扩散载荷仓」；天气栏新增「竖向卡片」排版；侧栏重整为 4 大清晰分类，支持全 HUD 默认居中打开与越界救援。",
+    "zh-tw": "1. 全面接入 AC 原生回放指令（暫停靜音無煙、-4x/-2x/0.5x/1x/2x/4x 絲滑切換、連動踏板方向盤）並徹底修復聯機/進站回放排名錯亂。\n2. 新增獨立「局部小地圖」視窗（併入「地圖」子標籤）與獨立「跟隨車輛 / 局部放大」開關；踏板新增獨立方向盤/油量/煞車平衡浮窗與 3 套預設。\n3. 輪胎新增「方式 E：中心擴散載荷倉」；天氣列新增「豎向卡片」排版；側欄重整為 4 大清晰分類，支援全 HUD 預設居中開啟與越界救援。",
+    "en": "1. Native AC replay steering (silent/no-smoke pause, silky -4x/-2x/0.5x/1x/2x/4x, Pedals wheel sync) & full online/pit replay ranking fix.\n2. New independent Mini Map window (in Map sub-tabs) with decoupled Follow Car & Local Zoom; modular Pedals with floating Wheel / Fuel / Brake Bias & 3 presets.\n3. Tyres Style E center-expanding load bar, Weather Vertical Card, 4-group sidebar, and smart centered window opening with off-screen rescue.",
+    "es": "1. Control nativo de replay AC (pausa sin sonido/humo, -4x/-2x/0.5x/1x/2x/4x fluidos, volante sincronizado) y ranking corregido.\n2. Nueva ventana Minimapa (en pestañas de Mapa) con Seguir Auto y Zoom Local separados; Pedales modulares con 3 preajustes.\n3. Neumáticos Estilo E expansivo central, Clima vertical, barra lateral en 4 grupos y apertura centrada inteligente.",
+    "pt-br": "1. Controle nativo de replay AC (pausa sem som/fumaça, -4x/-2x/0.5x/1x/2x/4x fluidos, volante sincronizado) e ranking corrigido.\n2. Nova janela Minimapa (em abas de Mapa) com Seguir Carro e Zoom Local separados; Pedais modulares com 3 predefinições.\n3. Pneus Estilo E expansivo central, Clima vertical, barra lateral em 4 grupos e abertura centralizada inteligente."
   }
 }
