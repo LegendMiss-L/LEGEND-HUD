@@ -1219,16 +1219,30 @@
     els.forEach((el) => io.observe(el));
   }
 
+  function compareSemver(a, b) {
+    const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const da = pa[i] || 0;
+      const db = pb[i] || 0;
+      if (da !== db) return da > db ? 1 : -1;
+    }
+    return 0;
+  }
+
   async function fetchLiveVersion() {
     if (captureMode) return;
-    for (const url of [`${CDN_BASE}version.json`, `${RAW_BASE}version.json`]) {
+    for (const url of [`${RAW_BASE}version.json`, `${CDN_BASE}version.json`]) {
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) continue;
         const data = await res.json();
         if (data && data.version) {
-          remoteVersion = data;
-          renderChangelog();
+          if (compareSemver(data.version, remoteVersion.version) >= 0) {
+            remoteVersion = data;
+            renderChangelog();
+          }
           return;
         }
       } catch (_) {}
