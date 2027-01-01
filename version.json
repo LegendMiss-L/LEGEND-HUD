@@ -1,15 +1,15 @@
 {
-  "version": "1.3.8.1",
-  "tag": "v1.3.8.1",
+  "version": "1.3.8.2",
+  "tag": "v1.3.8.2",
   "hotfix": 0,
   "date": "2027-01-01",
   "manifest": "update_manifest.json",
-  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/tag/v1.3.8.1",
+  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/tag/v1.3.8.2",
   "notes": {
-    "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复切换「原生侧边栏」后无法恢复 AC 右侧应用栏的问题（动态释放/挂载独占 HUD 钩子，回放隐藏底栏时移至右边缘可呼出原生侧栏）。\n2. 修复浅色主题下侧边栏对比度问题；补全侧栏、缩放注册表对局部小地图与踏板分离浮窗的支持。\n3. 修复布局方案导入/加载 DPI 越界与自动居中覆盖；退出回放后自动同步分离浮窗，避免 1×1 幽灵窗；清理回放调试日志并优化天气竖向卡片标题防重叠。",
-    "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復切換「原生側邊列」後無法恢復 AC 右側應用列的問題（動態釋放/掛載獨佔 HUD 鉤子，回放隱藏底欄時移至右邊緣可呼出原生側欄）。\n2. 修復淺色主題下側邊列對比度問題；補全側欄、縮放註冊表對局部小地圖與踏板分離浮窗的支援。\n3. 修復佈局方案匯入/載入 DPI 越界與自動置中覆蓋；退出回放後自動同步分離浮窗，避免 1×1 幽靈窗；清理回放除錯日誌並最佳化天氣直向卡片標題防重疊。",
-    "en": "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed switching back to the native AC right-side app bar by dynamically releasing/attaching the exclusive HUD hook.\n2. Fixed light-theme contrast in the sidebar and registered Mini Map and detached pedal windows in sidebar labels & scale registry.\n3. Fixed profile DPI clamping & auto-center override, resynced detached pedal windows after replay, removed replay debug log spam, and fixed Weather vertical card title overlap.",
-    "es": "Consejo: Guarda o exporta tu diseño actual en General → Perfiles antes de actualizar.\n1. Corregido el retorno a la barra lateral nativa de AC liberando/montando dinámicamente el hook exclusivo del HUD.\n2. Corregido el contraste del tema claro en la barra lateral y soporte completo para Mini Mapa y pedales separados.\n3. Corregido DPI/centrado de perfiles, resincronización tras replay, logs de depuración y encabezado del clima vertical.",
-    "pt-br": "Dica: Salve ou exporte seu layout atual em Geral → Perfis antes de atualizar.\n1. Corrigido o retorno à barra lateral nativa do AC liberando/anexando dinamicamente o hook exclusivo do HUD.\n2. Corrigido o contraste do tema claro na barra lateral e suporte completo ao Mini Mapa e pedais separados.\n3. Corrigido DPI/centralização de perfis, ressincronização pós-replay, logs de depuração e título do clima vertical."
+    "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复「原生侧边栏 ↔ LEGEND 高级抽屉」双向切换失效：恢复常驻独占钩子并提前拦截右边缘，杜绝原版黑色长条抢先弹出。\n2. 全面修复纯白浅色主题低对比度：关闭提示横幅、布局确认警告条、更新日志徽章与冲突按钮均升级为深色高对比度配色。\n3. 大幅优化回放帧率与 CPU 占用：降低排行榜/相对间距/回放排名刷新频率、按需调用世界坐标样条投影，移除地图与毛玻璃每帧强刷。\n4. 回放控制条新增「保存」胶囊按钮（左键唤出/隐藏原生回放条以保存完整回放，右键快速保存近 30 秒片段）；设置页同步提供快捷按钮。",
+    "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復「原生側邊列 ↔ LEGEND 高級抽屜」雙向切換失效：恢復常駐獨佔鉤子並提前攔截右邊緣，杜絕原版黑色長條搶先彈出。\n2. 全面修復純白淺色主題低對比度：關閉提示橫幅、佈局確認警告條、更新日誌徽章與衝突按鈕皆升級為深色高對比度配色。\n3. 大幅最佳化回放幀率與 CPU 佔用：降低排行榜/相對間距/回放排名更新頻率、按需呼叫世界座標樣條投影，移除地圖與毛玻璃每幀強刷。\n4. 回放控制條新增「儲存」膠囊按鈕（左鍵喚出/隱藏原生回放條以儲存完整回放，右鍵快速儲存近 30 秒片段）；設定頁同步提供快捷按鈕。",
+    "en": "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed bidirectional switching between Native AC Taskbar and LEGEND Luxury Drawer by keeping the exclusive HUD hook active and intercepting the right edge early.\n2. Fixed light-theme contrast across the disabled-HUD banner, profile confirmation bars, changelog tags, and keybind conflict buttons.\n3. Major replay FPS & CPU optimization: throttled ranking/leaderboard/relative updates, on-demand world spline projection, and removed forced per-frame map & blur redraws.\n4. Added a Save Replay button right on the replay bar (LMB toggles AC native bar to save full replay; RMB saves last 30s CSP clip).",
+    "es": "Consejo: Guarda o exporta tu diseño actual en General → Perfiles antes de actualizar.\n1. Corregido el cambio bidireccional entre la barra nativa de AC y el panel LEGEND manteniendo activo el hook exclusivo.\n2. Corregido el contraste del tema claro en avisos, barras de confirmación, etiquetas de cambios y botones de conflicto.\n3. Gran optimización de FPS y CPU en repetición: menor frecuencia de actualización y proyección spline bajo demanda.\n4. Añadido botón Guardar en la barra de repetición (clic izq.: barra nativa; clic der.: últimos 30s).",
+    "pt-br": "Dica: Salve ou exporte seu layout atual em Geral → Perfis antes de atualizar.\n1. Corrigida a troca bidirecional entre a barra nativa do AC e a gaveta LEGEND mantendo o hook exclusivo ativo.\n2. Corrigido o contraste do tema claro em avisos, confirmações, tags do changelog e botões de conflito.\n3. Grande otimização de FPS e CPU no replay: menor frequência de atualização e projeção spline sob demanda.\n4. Adicionado botão Salvar na barra de replay (esq.: barra nativa; dir.: últimos 30s)."
   }
 }

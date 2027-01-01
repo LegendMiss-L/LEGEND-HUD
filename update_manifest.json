@@ -1,5 +1,5 @@
 {
-  "version": "1.3.8.1",
+  "version": "1.3.8.2",
   "generatedAt": "2027-01-01",
   "fileCount": 284,
   "files": [
@@ -580,8 +580,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/appsSidebar.lua",
-      "size": 90542,
-      "crc32": "363BC8E8"
+      "size": 90870,
+      "crc32": "942A93F2"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/cspCompat.lua",
@@ -610,8 +610,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/replayRanking.lua",
-      "size": 6720,
-      "crc32": "BF04600A"
+      "size": 7055,
+      "crc32": "3A254066"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/snap.lua",
@@ -636,7 +636,7 @@
     {
       "path": "apps/lua/LEGEND-HUD/common/updater.lua",
       "size": 16864,
-      "crc32": "ADA4991A"
+      "crc32": "73B6B455"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/utils.lua",
@@ -711,7 +711,7 @@
     {
       "path": "apps/lua/LEGEND-HUD/manifest.ini",
       "size": 6293,
-      "crc32": "F2787277"
+      "crc32": "4CBE5EDB"
     },
     {
       "path": "apps/lua/LEGEND-HUD/README.md",
@@ -775,8 +775,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/relative/relativeData.lua",
-      "size": 4425,
-      "crc32": "E863A6C6"
+      "size": 4494,
+      "crc32": "47696DCE"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/sessionFlags/sessionFlagsData.lua",
@@ -895,8 +895,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/leaderboard/leaderboard.lua",
-      "size": 16129,
-      "crc32": "6535F2D2"
+      "size": 16164,
+      "crc32": "9BECF84F"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/map/components/drs.lua",
@@ -925,13 +925,13 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/map/map.lua",
-      "size": 22743,
-      "crc32": "99981D62"
+      "size": 22779,
+      "crc32": "503112C3"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/map/miniMap.lua",
-      "size": 18969,
-      "crc32": "35D7B595"
+      "size": 18990,
+      "crc32": "432CC567"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/pedals/components/abs.lua",
@@ -1055,8 +1055,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/replayBar/replayBar.lua",
-      "size": 65205,
-      "crc32": "32B45335"
+      "size": 70517,
+      "crc32": "ECBB80E6"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/replayBar/replayTimeline.lua",
@@ -1145,13 +1145,13 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/settings.lua",
-      "size": 116338,
-      "crc32": "CB3D4D28"
+      "size": 117415,
+      "crc32": "ED3DC974"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/shellGlass.lua",
-      "size": 18925,
-      "crc32": "88CC2791"
+      "size": 18955,
+      "crc32": "C8F70BDF"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/steamAvatar.lua",
@@ -1160,8 +1160,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/changelogTab.lua",
-      "size": 29589,
-      "crc32": "6EC45621"
+      "size": 42329,
+      "crc32": "8D52680D"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/classAlertSettings.lua",
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/replaySettings.lua",
-      "size": 2843,
-      "crc32": "EF096648"
+      "size": 3204,
+      "crc32": "8295338F"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/sessionFlagsSettings.lua",
@@ -1310,8 +1310,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/ui/panels/formList.lua",
-      "size": 88223,
-      "crc32": "29A7B693"
+      "size": 88632,
+      "crc32": "A028275F"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/ui/panels/sectionPanel.lua",
