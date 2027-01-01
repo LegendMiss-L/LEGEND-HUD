@@ -823,5 +823,8 @@
   "MTHEME_SNOW": "Branco puro (Claro)",
   "CL_V136_01": "Adicionados 13 volantes transparentes (46 no total): Conspit, Asetek, GSI, Cube Controls GT Pro V2, além de Logitech G29, Fanatec ClubSport RS e PXN W CS R2.",
   "CL_V136_02": "Adicionado o tema claro Branco puro inspirado no Neverlose Light com suporte completo em barra lateral, botões, cabeçalho e galeria.",
-  "CL_V136_03": "Sincronizado o modo claro do site com a prévia do HUD e atualizado para 46 volantes."
+  "CL_V136_03": "Sincronizado o modo claro do site com a prévia do HUD e atualizado para 46 volantes.",
+  "CL_V137_01": "Corrigido travamento no replay normal e rápido/reverso (2x/4x/-2x): devolve a reprodução 1x ao motor nativo sem seek por quadro e suaviza velocidade/pausa.",
+  "CL_V137_02": "Reduzido o custo de GPU das miniaturas de replay: pausa capturas no avanço rápido/arraste, amplia intervalo 1x para 2.5s e reduz células para 160x90 (-61% de banda).",
+  "CL_V137_03": "Limitada a varredura de eventos de replay para 0.15s e relaxado o desfoque acrílico para 0.18s para 1% Low mais estável."
 }

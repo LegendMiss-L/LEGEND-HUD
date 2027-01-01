@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest">
-    <img src="https://img.shields.io/badge/Version-V1.3.6-5282ff?style=flat-square&labelColor=0d1017" alt="V1.3.6" />
+    <img src="https://img.shields.io/badge/Version-V1.3.7-5282ff?style=flat-square&labelColor=0d1017" alt="V1.3.7" />
   </a>
   <img src="https://img.shields.io/badge/Assetto%20Corsa-CSP-1e2433?style=flat-square&labelColor=0d1017" alt="Assetto Corsa CSP" />
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases">
@@ -19,7 +19,7 @@
 <p>
   <a href="https://legendmiss-l.github.io/LEGEND-HUD/">官方頁面</a>
   &nbsp;/&nbsp;
-  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.6</a>
+  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.7</a>
   &nbsp;/&nbsp;
   <a href="./CHANGELOG.md">更新紀錄</a>
   &nbsp;/&nbsp;
@@ -70,11 +70,20 @@ V1.3.4 及以上版本可在遊戲內「更新日誌」直接檢查並更新，�
 
 ## 更新紀錄
 
-### V1.3.6 (2026-12-31)
+### V1.3.7 (2027-01-01)
+
+- 修復回放與快回放（2x/4x/-2x）卡頓：正常 1x 播放交還遊戲原生引擎消除每幀暴力 Seek，倍速與暫停改用原生介面或錨點節流平滑推進。
+- 大幅降低回放預覽抓屏 GPU 開銷：快進/倒放/拖動期間暫停全屏抓屏，正常回放間隔放寬至 2.5s，單格縮略圖降至 160×90（頻寬降載約 61%）。
+- 回放事件標點掃描改為 0.15s 節流，並將底部毛玻璃模糊刷新放寬至 0.18s，進一步穩固回放 1% Low 幀率。
+
+<details>
+<summary>V1.3.6</summary>
 
 - 新增 13 款透明方向盤（總計 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek（Forte / Invicta / La Prima）、GSI（Hyper P1 / Formula Pro Elite V2）、Cube Controls GT Pro V2，並補齊 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。
 - 新增「純淨白 (淺色)」選單主題，適配側欄、毛玻璃、開關、品牌標題、方向盤圖庫與預設預覽卡。
 - 官網同步適配白色主題（點擊日月按鈕聯動切換展示窗配色）並更新至 46 款品牌方向盤圖庫。
+
+</details>
 
 <details>
 <summary>V1.3.5</summary>

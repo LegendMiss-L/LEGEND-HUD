@@ -1,14 +1,14 @@
 {
-  "version": "1.3.6",
-  "tag": "v1.3.6",
-  "date": "2026-12-31",
+  "version": "1.3.7",
+  "tag": "v1.3.7",
+  "date": "2027-01-01",
   "manifest": "update_manifest.json",
   "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest",
   "notes": {
-    "zh-cn": "1. 新增 13 款透明方向盘（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek、GSI、Cube Controls GT Pro V2，并补齐 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「纯净白 (浅色)」菜单主题，完整适配侧栏、毛玻璃、开关、品牌标题、方向盘图库与预设预览卡。\n3. 官网同步适配白色主题（点击日月按钮联动切换展示窗配色）并更新至 46 款品牌方向盘图库。",
-    "zh-tw": "1. 新增 13 款透明方向盤（共 46 款）：加入 Conspit 全系（300GT / 290 GP / MAX 01 / H.AO DX320）、Asetek、GSI、Cube Controls GT Pro V2，並補齊 Logitech G29、Fanatec ClubSport RS、PXN W CS R2。\n2. 新增「純淨白 (淺色)」選單主題，完整適配側欄、毛玻璃、開關、品牌標題、方向盤圖庫與預設預覽卡。\n3. 官網同步適配白色主題（點擊日月按鈕聯動切換展示窗配色）並更新至 46 款品牌方向盤圖庫。",
-    "en": "1. Added 13 transparent wheels (46 total): Conspit (300GT, 290 GP, MAX 01, H.AO DX320), Asetek, GSI, Cube Controls GT Pro V2, plus Logitech G29, Fanatec ClubSport RS, and PXN W CS R2.\n2. Added Pure White (Light) menu theme inspired by Neverlose Light with full light-mode support across the UI.\n3. Synced the website light mode with the Pure White HUD preview and expanded the gallery to 46 wheels.",
-    "es": "1. Añadidos 13 volantes transparentes (46 en total): Conspit, Asetek, GSI, Cube Controls GT Pro V2, Logitech G29, Fanatec ClubSport RS y PXN W CS R2.\n2. Añadido el tema claro Blanco puro con soporte completo en la interfaz.\n3. Sincronizado el modo claro del sitio web y actualizado a 46 volantes.",
-    "pt-br": "1. Adicionados 13 volantes transparentes (46 no total): Conspit, Asetek, GSI, Cube Controls GT Pro V2, Logitech G29, Fanatec ClubSport RS e PXN W CS R2.\n2. Adicionado o tema claro Branco puro com suporte completo na interface.\n3. Sincronizado o modo claro do site e atualizado para 46 volantes."
+    "zh-cn": "1. 修复回放与快回放（2x/4x/-2x）卡顿：正常 1x 播放交还游戏原生引擎消除每帧暴力 Seek，倍速与暂停改用原生接口或锚点节流平滑推进。\n2. 大幅降低回放预览抓屏 GPU 开销：快进/倒放/拖动期间暂停全屏抓屏，正常回放间隔放宽至 2.5s，单格缩略图降至 160×90（带宽降载约 61%）。\n3. 回放期间事件标点扫描改为 0.15s 节流，并将底部毛玻璃模糊刷新放宽至 0.18s，进一步稳固回放 1% Low 帧率。",
+    "zh-tw": "1. 修復回放與快回放（2x/4x/-2x）卡頓：正常 1x 播放交還遊戲原生引擎消除每幀暴力 Seek，倍速與暫停改用原生介面或錨點節流平滑推進。\n2. 大幅降低回放預覽抓屏 GPU 開銷：快進/倒放/拖動期間暫停全屏抓屏，正常回放間隔放寬至 2.5s，單格縮略圖降至 160×90（頻寬降載約 61%）。\n3. 回放期間事件標點掃描改為 0.15s 節流，並將底部毛玻璃模糊刷新放寬至 0.18s，進一步穩固回放 1% Low 幀率。",
+    "en": "1. Fixed stutter during normal and fast/reverse replay (2x/4x/-2x): hands 1x playback back to AC native engine with zero per-frame seeks, and throttles pause/speed fallback smoothly.\n2. Reduced replay thumbnail capture GPU overhead: pauses full-screen blits during scrubbing/fast playback, widens 1x capture to 2.5s, and shrinks atlas cells to 160x90 (~61% less bandwidth).\n3. Throttled replay marker scanning to 0.15s and relaxed replay acrylic blur refresh to 0.18s for steadier 1% Low frametimes.",
+    "es": "1. Corregidos tirones en repetición normal y rápida/inversa (2x/4x/-2x): devuelve la reproducción 1x al motor nativo sin seek por fotograma y suaviza velocidad/pausa.\n2. Reducida la carga de GPU en miniaturas de repetición: pausa capturas en avance rápido/arrastre, amplía intervalo 1x a 2.5s y baja celdas a 160x90 (-61%).\n3. Limitado el escaneo de eventos de repetición a 0.15s y relajado el desenfoque acrílico a 0.18s.",
+    "pt-br": "1. Corrigido travamento no replay normal e rápido/reverso (2x/4x/-2x): devolve a reprodução 1x ao motor nativo sem seek por quadro e suaviza velocidade/pausa.\n2. Reduzido o custo de GPU das miniaturas de replay: pausa capturas no avanço rápido/arraste, amplia intervalo 1x para 2.5s e reduz células para 160x90 (-61%).\n3. Limitada a varredura de eventos de replay para 0.15s e relaxado o desfoque acrílico para 0.18s."
   }
 }
