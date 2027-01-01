@@ -467,9 +467,9 @@
     date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 修復回放與快回放（2x/4x/-2x）卡頓：正常 1x 播放交還遊戲原生引擎消除每幀暴力 Seek，倍速與暫停改用原生介面或錨點節流平滑推進。\n2. 大幅降低回放預覽抓屏 GPU 開銷：快進/倒放/拖動期間暫停全屏抓屏，正常回放間隔放寬至 2.5s，單格縮略圖降至 160×90（頻寬降載約 61%）。\n3. 回放期間事件標點掃描改為 0.15s 節流，並將底部毛玻璃模糊刷新放寬至 0.18s，進一步穩固回放 1% Low 幀率。",
-      "zh-cn": "1. 修复回放与快回放（2x/4x/-2x）卡顿：正常 1x 播放交还游戏原生引擎消除每帧暴力 Seek，倍速与暂停改用原生接口或锚点节流平滑推进。\n2. 大幅降低回放预览抓屏 GPU 开销：快进/倒放/拖动期间暂停全屏抓屏，正常回放间隔放宽至 2.5s，单格缩略图降至 160×90（带宽降载约 61%）。\n3. 回放期间事件标点扫描改为 0.15s 节流，并将底部毛玻璃模糊刷新放宽至 0.18s，进一步稳固回放 1% Low 帧率。",
-      en: "1. Fixed stutter during normal and fast/reverse replay (2x/4x/-2x): hands 1x playback back to AC native engine with zero per-frame seeks, and throttles pause/speed fallback smoothly.\n2. Reduced replay thumbnail capture GPU overhead: pauses full-screen blits during scrubbing/fast playback, widens 1x capture to 2.5s, and shrinks atlas cells to 160x90 (~61% less bandwidth).\n3. Throttled replay marker scanning to 0.15s and relaxed replay acrylic blur refresh to 0.18s for steadier 1% Low frametimes.",
+      "zh-tw": "1. 修復回放與快回放（2x/4x/-2x）卡頓、點擊繼續播放失效及持續拖曳進度條異常：改用實測速率驗證杜絕卡死，拖動鎖定會話防斷拖與誤拖視窗，鬆手精準落位，正常 1x 交還原生引擎。\n2. 大幅降低回放預覽抓屏 GPU 開銷：快進/倒放/拖動期間暫停全屏抓屏，正常回放間隔放寬至 2.5s，單格縮略圖降至 160×90（頻寬降載約 61%）。\n3. 回放期間事件標點掃描改為 0.15s 節流，並將底部毛玻璃模糊刷新放寬至 0.18s，進一步穩固回放 1% Low 幀率。",
+      "zh-cn": "1. 修复回放与快回放（2x/4x/-2x）卡顿、点击继续播放失效及持续拖曳进度条异常：改用实测速率验证杜绝卡死，拖动锁定会话防断拖与误拖窗口，松手精准落位，正常 1x 交还原生引擎。\n2. 大幅降低回放预览抓屏 GPU 开销：快进/倒放/拖动期间暂停全屏抓屏，正常回放间隔放宽至 2.5s，单格缩略图降至 160×90（带宽降载约 61%）。\n3. 回放期间事件标点扫描改为 0.15s 节流，并将底部毛玻璃模糊刷新放宽至 0.18s，进一步稳固回放 1% Low 帧率。",
+      en: "1. Fixed replay stutter, stuck resume after pause, and continuous scrubber drag issues (2x/4x/-2x): verifies SIM.replayPlaybackRate to prevent deadlocks, locks drag session cleanly, snaps landing frame on release, and hands 1x back to native engine.\n2. Reduced replay thumbnail capture GPU overhead: pauses full-screen blits during scrubbing/fast playback, widens 1x capture to 2.5s, and shrinks atlas cells to 160x90 (~61% less bandwidth).\n3. Throttled replay marker scanning to 0.15s and relaxed replay acrylic blur refresh to 0.18s for steadier 1% Low frametimes.",
     },
   };
 
