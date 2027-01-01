@@ -109,8 +109,8 @@
       "nav.download": "下載",
       "hero.title": "更純粹的<br />賽道遙測",
       "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
-      "hero.devBadge": "開發中版本",
-      "hero.devNote": "目前為開發中測試版本，可能存在未知 Bug，請自行斟酌使用。",
+      "hero.devBadge": "開發預覽",
+      "hero.devNote": "目前處於開發預覽階段，偶發異常屬正常現象，感謝回饋。",
       "hero.ctaPrimary": "下載 {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "一般",
@@ -231,8 +231,8 @@
       "nav.download": "下载",
       "hero.title": "更纯粹的<br />赛道遥测",
       "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>46 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
-      "hero.devBadge": "开发中版本",
-      "hero.devNote": "当前为开发中测试版本，可能存在未知 Bug，请自行斟酌使用。",
+      "hero.devBadge": "开发预览",
+      "hero.devNote": "当前处于开发预览阶段，偶发异常属正常现象，感谢反馈。",
       "hero.ctaPrimary": "下载 {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "常规",
@@ -353,8 +353,8 @@
       "nav.download": "Download",
       "hero.title": "Clean telemetry,<br />every lap",
       "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>46 brand wheels</strong>, and <strong>in-game updates</strong>.",
-      "hero.devBadge": "DEV BUILD",
-      "hero.devNote": "Currently in active development — bugs may occur. Use at your own discretion.",
+      "hero.devBadge": "DEV PREVIEW",
+      "hero.devNote": "Active development preview — occasional bugs may occur.",
       "hero.ctaPrimary": "Download {ver}",
       "hero.ctaSecondary": "GitHub",
       "mock.navGeneral": "General",
@@ -469,13 +469,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.7.2",
+    version: "1.3.7.3",
     date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 修復進站/觀戰車輛（仲裁/OB/錄像）排到頂部及拖至後半段出現虛假圈數差問題。\n2. 全面優化 0.25x/0.5x/2x/4x/-2x 回放倍速流暢度（逐幀插值，不再卡頓）。\n3. 修復國內網路一鍵熱更新：切換 jsDelivr/Fastly 不可變標籤鏡像並輸出詳細錯誤日誌。",
-      "zh-cn": "1. 修复进站/观战车辆（仲裁/OB/录像）排到顶部及拖至后半段出现虚假圈数差问题。\n2. 全面优化 0.25x/0.5x/2x/4x/-2x 回放倍速流畅度（逐帧插值，不再卡顿）。\n3. 修复国内网络一键热更新：切换 jsDelivr/Fastly 不可变标签镜像并输出详细错误日志。",
-      en: "1. Fixed pit/spectator cars ranking at top and phantom lap gaps when scrubbing late into online replays.\n2. Made 0.25x/0.5x/2x/4x/-2x replay speeds silky smooth with per-frame interpolation.\n3. Fixed in-game hot-update with jsDelivr/Fastly immutable tag mirrors, timeouts, and error details.",
+      "zh-tw": "1. 全面重製「開發預覽」視覺：側欄 DEV 微徽章 + 與卡片等寬的磨砂玻璃狀態條（告別廉價黃框）。\n2. 修復進站/觀戰車輛排到頂部、虛假圈數差與倍速回放卡頓。\n3. 支援所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一鍵熱更新。",
+      "zh-cn": "1. 全面重制「开发预览」视觉：侧栏 DEV 微徽章 + 与卡片等宽的磨砂玻璃状态条（告别廉价黄框）。\n2. 修复进站/观战车辆排到顶部、虚假圈数差与倍速回放卡顿。\n3. 支持所有 1.3.7 / 1.3.7.1 / 1.3.7.2 直接一键热更新。",
+      en: "1. Redesigned Dev Preview UI: sleek sidebar DEV micro-pill and flush frosted glass banner.\n2. Includes replay pit-car ranking, phantom lap-gap, and smooth per-frame speed fixes.\n3. Direct in-game hot-update for all 1.3.7 / 1.3.7.1 / 1.3.7.2 installs.",
     },
   };
 

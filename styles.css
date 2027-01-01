@@ -896,42 +896,39 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
 .dev-badge {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   height: 20px;
-  padding: 0 8px;
+  padding: 0 8px 0 7px;
   border-radius: 999px;
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
-  color: #facc15;
-  background: rgba(250, 204, 21, 0.12);
-  border: 1px solid rgba(250, 204, 21, 0.34);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-strong);
 }
 
 html[data-theme="light"] .dev-badge {
-  color: #9a6700;
-  background: rgba(217, 119, 6, 0.12);
-  border-color: rgba(217, 119, 6, 0.36);
+  color: #4f586b;
+  background: rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+.dev-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
+  flex-shrink: 0;
 }
 
 .hero-dev-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  margin-top: 14px;
   font-size: 12px;
-  line-height: 1.45;
-  color: rgba(250, 204, 21, 0.88);
-  background: rgba(250, 204, 21, 0.08);
-  border: 1px solid rgba(250, 204, 21, 0.24);
-  border-radius: 8px;
-  padding: 6px 10px;
+  line-height: 1.5;
+  color: var(--text-dim);
   max-width: 376px;
-  margin: -14px 0 22px;
-}
-
-html[data-theme="light"] .hero-dev-note {
-  color: #9a6700;
-  background: rgba(217, 119, 6, 0.09);
-  border-color: rgba(217, 119, 6, 0.28);
 }
 
 .hero-title {
