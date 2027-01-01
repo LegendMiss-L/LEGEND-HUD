@@ -469,13 +469,13 @@
   };
 
   let remoteVersion = {
-    version: "1.3.7.1",
+    version: "1.3.7.2",
     date: "2027-01-01",
     releaseUrl: `https://github.com/${REPO}/releases/latest`,
     notes: {
-      "zh-tw": "1. 修復回放快速拖曳後卡死、暫停/繼續無反應及原生播放停滯問題（開發中版本）。\n2. 修復回放第 1 圈、發車線及回拉時排名與完賽狀態錯亂問題。\n3. 支援所有 1.3.7 及更早版本直接一鍵熱更新。",
-      "zh-cn": "1. 修复回放快速拖曳后卡死、暂停/继续无反应及原生播放停滞问题（开发中版本）。\n2. 修复回放第 1 圈、发车线及回拉时排名与完赛状态错乱问题。\n3. 支持所有 1.3.7 及更早版本直接一键热更新。",
-      en: "1. Fixed replay fast-scrub freeze, unresponsive play/pause, and stalled native playback (Dev Build).\n2. Fixed lap-1, start-line, and rewind ranking / finished-state bugs in replays.\n3. All 1.3.7 and earlier installs can hot-update directly in-game.",
+      "zh-tw": "1. 修復進站/觀戰車輛（仲裁/OB/錄像）排到頂部及拖至後半段出現虛假圈數差問題。\n2. 全面優化 0.25x/0.5x/2x/4x/-2x 回放倍速流暢度（逐幀插值，不再卡頓）。\n3. 修復國內網路一鍵熱更新：切換 jsDelivr/Fastly 不可變標籤鏡像並輸出詳細錯誤日誌。",
+      "zh-cn": "1. 修复进站/观战车辆（仲裁/OB/录像）排到顶部及拖至后半段出现虚假圈数差问题。\n2. 全面优化 0.25x/0.5x/2x/4x/-2x 回放倍速流畅度（逐帧插值，不再卡顿）。\n3. 修复国内网络一键热更新：切换 jsDelivr/Fastly 不可变标签镜像并输出详细错误日志。",
+      en: "1. Fixed pit/spectator cars ranking at top and phantom lap gaps when scrubbing late into online replays.\n2. Made 0.25x/0.5x/2x/4x/-2x replay speeds silky smooth with per-frame interpolation.\n3. Fixed in-game hot-update with jsDelivr/Fastly immutable tag mirrors, timeouts, and error details.",
     },
   };
 
