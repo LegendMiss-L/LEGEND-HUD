@@ -1,5 +1,5 @@
 {
-  "version": "1.3.8.3",
+  "version": "1.3.8.4",
   "generatedAt": "2027-01-01",
   "fileCount": 284,
   "files": [
@@ -580,8 +580,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/appsSidebar.lua",
-      "size": 93725,
-      "crc32": "E4927673"
+      "size": 90797,
+      "crc32": "EAD43D72"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/cspCompat.lua",
@@ -636,7 +636,7 @@
     {
       "path": "apps/lua/LEGEND-HUD/common/updater.lua",
       "size": 16864,
-      "crc32": "A703E9C3"
+      "crc32": "01AD0938"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/utils.lua",
@@ -711,7 +711,7 @@
     {
       "path": "apps/lua/LEGEND-HUD/manifest.ini",
       "size": 6293,
-      "crc32": "902CB880"
+      "crc32": "EA4301C2"
     },
     {
       "path": "apps/lua/LEGEND-HUD/README.md",
@@ -1160,8 +1160,8 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/changelogTab.lua",
-      "size": 47878,
-      "crc32": "518D4240"
+      "size": 48994,
+      "crc32": "FC8522EC"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/classAlertSettings.lua",

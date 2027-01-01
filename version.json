@@ -1,15 +1,15 @@
 {
-  "version": "1.3.8.3",
-  "tag": "v1.3.8.3",
+  "version": "1.3.8.4",
+  "tag": "v1.3.8.4",
   "hotfix": 0,
   "date": "2027-01-01",
   "manifest": "update_manifest.json",
-  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/tag/v1.3.8.3",
+  "releaseUrl": "https://github.com/LegendMiss-L/LEGEND-HUD/releases/tag/v1.3.8.4",
   "notes": {
-    "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底根治右侧黑条侧边栏切换失效：改为直接无损读写 CSP gui.ini 的 [HIDE] HIDE_TASKBAR，实时真正隐藏/恢复 CSP New Taskbar。\n2. LEGEND 高级抽屉移至 ui.onUIFinale 最顶层绘制，确保在驾驶与回放模式下均不被任何窗口遮挡。",
-    "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底根治右側黑條側邊列切換失效：改為直接無損讀寫 CSP gui.ini 的 [HIDE] HIDE_TASKBAR，即時真正隱藏/恢復 CSP New Taskbar。\n2. LEGEND 高級抽屜移至 ui.onUIFinale 最頂層繪製，確保在駕駛與回放模式下皆不被任何視窗遮擋。",
-    "en": "Tip: Save or export your current layout under General → Profiles before updating.\n1. Root-fixed right-edge sidebar switching by losslessly toggling [HIDE] HIDE_TASKBAR in CSP gui.ini to genuinely hide/restore CSP New Taskbar.\n2. Moved LEGEND Luxury Drawer rendering to ui.onUIFinale so it always renders cleanly on top in both driving and replay.",
-    "es": "Consejo: Guarda o exporta tu diseño actual en General → Perfiles antes de actualizar.\n1. Corregido de raíz el cambio de barra lateral alternando [HIDE] HIDE_TASKBAR en gui.ini para ocultar/restaurar CSP New Taskbar.\n2. LEGEND Luxury Drawer ahora se renderiza en ui.onUIFinale siempre encima.",
-    "pt-br": "Dica: Salve ou exporte seu layout atual em Geral → Perfis antes de atualizar.\n1. Corrigida na raiz a troca da barra lateral alternando [HIDE] HIDE_TASKBAR no gui.ini para ocultar/restaurar o CSP New Taskbar.\n2. LEGEND Luxury Drawer agora é renderizado em ui.onUIFinale sempre por cima."
+    "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复「LEGEND 高级抽屉 ↔ 原生侧边栏」切换崩溃问题（修复 syncThemeColors() 前向引用 nil 崩溃），并移除 gui.ini 写盘副作用避免触发 CSP 反复重载。\n2. LEGEND 高级抽屉在 ui.onUIFinale 最顶层绘制并增加同帧防重绘保护；ui.onExclusiveHUD 干净接管原生侧栏与回放底栏拦截。\n3. 含 V1.3.8.1~1.3.8.2 全部修复：纯白浅色主题高对比度、回放帧率与 CPU 大幅优化、回放控制条新增「保存」按钮。",
+    "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復「LEGEND 高級抽屜 ↔ 原生側邊列」切換崩潰問題（修復 syncThemeColors() 前向引用 nil 崩潰），並移除 gui.ini 寫盤副作用避免觸發 CSP 反覆重載。\n2. LEGEND 高級抽屜在 ui.onUIFinale 最頂層繪製並增加同幀防重繪保護；ui.onExclusiveHUD 乾淨接管原生側欄與回放底欄攔截。\n3. 含 V1.3.8.1~1.3.8.2 全部修復：純白淺色主題高對比度、回放幀率與 CPU 大幅最佳化、回放控制條新增「儲存」按鈕。",
+    "en": "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed the crash breaking LEGEND Luxury Drawer (forward-reference nil in syncThemeColors()) and removed gui.ini write side effects to prevent CSP reloads.\n2. Drawer renders on top via ui.onUIFinale with same-frame deduplication while ui.onExclusiveHUD cleanly handles native taskbar and replay bar toggling.\n3. Includes all V1.3.8.1-1.3.8.2 fixes: light-theme contrast, major replay FPS/CPU optimization, and Save Replay button.",
+    "es": "Consejo: Guarda o exporta tu diseño actual en General → Perfiles antes de actualizar.\n1. Corregido el fallo del panel LEGEND (referencia adelantada nil en syncThemeColors()) y eliminado el guardado en gui.ini.\n2. El panel se renderiza encima vía ui.onUIFinale con protección anti-redibujado.\n3. Incluye las mejoras de V1.3.8.1-1.3.8.2: contraste claro, optimización de replay y botón Guardar.",
+    "pt-br": "Dica: Salve ou exporte seu layout atual em Geral → Perfis antes de atualizar.\n1. Corrigido o travamento da gaveta LEGEND (referência adiantada nil em syncThemeColors()) e removida a gravação em gui.ini.\n2. A gaveta é renderizada acima via ui.onUIFinale com proteção contra redesenho.\n3. Inclui as melhorias da V1.3.8.1-1.3.8.2: contraste claro, otimização de replay e botão Salvar."
   }
 }
