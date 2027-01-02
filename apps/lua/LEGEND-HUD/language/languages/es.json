@@ -868,5 +868,11 @@
   "REPLAY_NATIVE_HINT": "Pulsa \"Guardar\" abajo → luego pulsa \"Ok\" a la derecha",
   "REPLAY_RETURN_BAR": "Volver a barra LEGEND",
   "REPLAY_APPLY_PRESET": "Aplicar diseño Replay",
-  "REPLAY_OPEN_FOLDER": "Abrir carpeta Replay"
+  "REPLAY_OPEN_FOLDER": "Abrir carpeta Replay",
+  "RADAR_SHOW_DIST": "Distancia de aparición (m)",
+  "RADAR_OPACITY": "Opacidad del radar",
+  "RADAR_MIN_SPEED": "Velocidad mínima",
+  "RADAR_HIDE_IN_PIT": "Ocultar en boxes",
+  "RADAR_WARN_DIST": "Distancia de alerta (m)",
+  "RADAR_REAR_SIDE_ONLY": "Solo laterales y trasera"
 }

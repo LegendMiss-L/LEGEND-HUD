@@ -868,5 +868,11 @@
   "REPLAY_NATIVE_HINT": "Нажмите «Сохранить повтор» ниже → затем «Ok» справа",
   "REPLAY_RETURN_BAR": "Вернуть панель LEGEND",
   "REPLAY_APPLY_PRESET": "Применить пресет повтора",
-  "REPLAY_OPEN_FOLDER": "Открыть папку повторов"
+  "REPLAY_OPEN_FOLDER": "Открыть папку повторов",
+  "RADAR_SHOW_DIST": "Дистанция появления (м)",
+  "RADAR_OPACITY": "Прозрачность радара",
+  "RADAR_MIN_SPEED": "Мин. скорость активации",
+  "RADAR_HIDE_IN_PIT": "Скрывать на пит-лейне",
+  "RADAR_WARN_DIST": "Дистанция предупреждения (м)",
+  "RADAR_REAR_SIDE_ONLY": "Только сбоку и сзади"
 }

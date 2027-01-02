@@ -868,5 +868,11 @@
   "REPLAY_NATIVE_HINT": "点下方「保存回放」→ 再点最右侧「Ok」确认存盘",
   "REPLAY_RETURN_BAR": "返回 LEGEND 回放条",
   "REPLAY_APPLY_PRESET": "套用回放演示布局",
-  "REPLAY_OPEN_FOLDER": "打开回放文件夹"
+  "REPLAY_OPEN_FOLDER": "打开回放文件夹",
+  "RADAR_SHOW_DIST": "自动显示距离 (m)",
+  "RADAR_OPACITY": "整体透明度",
+  "RADAR_MIN_SPEED": "最低启用车速",
+  "RADAR_HIDE_IN_PIT": "维修区自动隐藏",
+  "RADAR_WARN_DIST": "贴近预警灵敏距离 (m)",
+  "RADAR_REAR_SIDE_ONLY": "仅显示两侧与后方"
 }

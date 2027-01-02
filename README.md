@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest">
-    <img src="https://img.shields.io/badge/Version-V1.4.0-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.4.0" />
+    <img src="https://img.shields.io/badge/Version-V1.4.1-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.4.1" />
   </a>
   <img src="https://img.shields.io/badge/Assetto%20Corsa-CSP%200.2%2B-171b26?style=flat-square&labelColor=0a0b0f" alt="Assetto Corsa CSP" />
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases">
@@ -21,7 +21,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://space.bilibili.com/589112310">Bilibili</a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.4.0</a>
+  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.4.1</a>
   &nbsp;&middot;&nbsp;
   <a href="./CHANGELOG.md">更新紀錄</a>
   &nbsp;&middot;&nbsp;
@@ -86,12 +86,22 @@
 
 ## 近期版本
 
-### V1.4.0 · `2027-01-02`
+### V1.4.1 · `2027-01-03`
+
+- **長耐力賽排行榜與相對間距全面適配**：重構大差距演算法告別假 `+0.0` 與 `∞`、超過 60s 自動切為 `+1:22` 格式、高對比度清晰配色與多語言緊湊套圈縮寫，並修復進站策略套圈車誤算掉名次。
+- **盲區雷達多元化自訂升級**：新增自動顯示距離、整體透明度、最低啟用車速、維修區自動隱藏、僅顯示兩側與後方及貼近預警靈敏度調節，消除空雷達誤彈出並補齊立交橋垂直高度過濾。
+- **回放與耐力賽實戰 Bug 全面清理**：徹底隔離回放/觀戰對時間差 PB、賽事提示、快車提醒、圈速分段、賽旗、車損與限速牌的干擾，紐北時間差採樣精度翻倍至 6000 桶，修復耐力計時發車倒數偷跑與 mod 車後輪胎壓兜底。
+- **方案改名與交互細節修復**：徹底修復個人佈局存檔改名失效及二次點擊變小模糊問題，統一方案儲存顯式讀寫並屏蔽側欄/分段輸入時的快捷鍵誤觸。
+
+<details>
+<summary><strong>V1.4.0</strong> · 2027-01-02 — 燃油計算重構、免 VPN 熱更新與 CSP 0.3.x 加固</summary>
 
 - **燃油計算系統全面重構**：僅採納完整有效飛行圈（跑滿 85% 里程、無進站/加油/瞬移，支援發車首圈），鎖定玩家自身車輛防止觀戰清空紀錄，修復限時賽向上取整與小油箱誤報警。
 - **國內外免 VPN 7 路競速熱更新**：內建 `gh-proxy` / `Gcore` / `Fastly` / `Cloudflare` 多路節點與最快鏡像記憶，支援清單撕裂自動回退 `@main` 自癒與單檔案自動重試。
 - **CSP 0.3.x 相容性加固**：補齊根目錄 `icon.png` 與 `[CORE] LAZY=NONE`，加固啟動判空與鉤子註冊防護，杜絕新版 CSP 安裝後無圖示或未啟用。
 - **永久固定應用名 `LEGEND HUD`**：從本版起後續升級不再改變視窗前綴，徹底告別升級後 26 個視窗佈局重置。
+
+</details>
 
 <details>
 <summary><strong>V1.3.9</strong> · 2027-01-02 — 6 語言俄語支援、選單質感與微動效升級</summary>

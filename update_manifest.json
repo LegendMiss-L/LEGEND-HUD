@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "generatedAt": "2027-01-02",
+  "version": "1.4.1",
+  "generatedAt": "2027-01-03",
   "fileCount": 290,
   "files": [
     {
@@ -707,9 +707,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/appsSidebar.lua",
-      "size": 93731,
-      "crc": "d78a1fd1",
-      "crc32": "D78A1FD1"
+      "size": 93796,
+      "crc": "ffcb4ef0",
+      "crc32": "FFCB4EF0"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/cspCompat.lua",
@@ -725,9 +725,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/keybinds.lua",
-      "size": 17890,
-      "crc": "afde54cc",
-      "crc32": "AFDE54CC"
+      "size": 18167,
+      "crc": "bd2ad676",
+      "crc32": "BD2AD676"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/menuTheme.lua",
@@ -737,9 +737,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/profiles.lua",
-      "size": 7375,
-      "crc": "02002eb0",
-      "crc32": "02002EB0"
+      "size": 7665,
+      "crc": "af3cde64",
+      "crc32": "AF3CDE64"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/replayRanking.lua",
@@ -774,8 +774,8 @@
     {
       "path": "apps/lua/LEGEND-HUD/common/updater.lua",
       "size": 23635,
-      "crc": "6ce7cb07",
-      "crc32": "6CE7CB07"
+      "crc": "a81ee150",
+      "crc32": "A81EE150"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/utils.lua",
@@ -857,63 +857,63 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/en.json",
-      "size": 42650,
-      "crc": "67348afe",
-      "crc32": "67348AFE"
+      "size": 42917,
+      "crc": "56a1c24b",
+      "crc32": "56A1C24B"
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/es.json",
-      "size": 44032,
-      "crc": "2a4f7801",
-      "crc32": "2A4F7801"
+      "size": 44313,
+      "crc": "70200b46",
+      "crc32": "70200B46"
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/pt-br.json",
-      "size": 43461,
-      "crc": "dee58bf5",
-      "crc32": "DEE58BF5"
+      "size": 43749,
+      "crc": "d3e57c2a",
+      "crc32": "D3E57C2A"
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/ru.json",
-      "size": 51952,
-      "crc": "8b34f39d",
-      "crc32": "8B34F39D"
+      "size": 52357,
+      "crc": "85cf5558",
+      "crc32": "85CF5558"
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/zh-cn.json",
-      "size": 45227,
-      "crc": "a32ccda5",
-      "crc32": "A32CCDA5"
+      "size": 45511,
+      "crc": "ac2ffdaa",
+      "crc32": "AC2FFDAA"
     },
     {
       "path": "apps/lua/LEGEND-HUD/language/languages/zh-tw.json",
-      "size": 45182,
-      "crc": "3f80d55f",
-      "crc32": "3F80D55F"
+      "size": 45466,
+      "crc": "f5cf5a9a",
+      "crc32": "F5CF5A9A"
     },
     {
       "path": "apps/lua/LEGEND-HUD/manifest.ini",
       "size": 6311,
-      "crc": "70dc71d8",
-      "crc32": "70DC71D8"
+      "crc": "8bc8766a",
+      "crc32": "8BC8766A"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/classAlert/classAlertData.lua",
-      "size": 4404,
-      "crc": "22cc8f58",
-      "crc32": "22CC8F58"
+      "size": 4644,
+      "crc": "e89c71b6",
+      "crc32": "E89C71B6"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/deltaBar/deltaBarData.lua",
-      "size": 5952,
-      "crc": "dd906a9a",
-      "crc32": "DD906A9A"
+      "size": 6819,
+      "crc": "2e744628",
+      "crc32": "2E744628"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/fuelCalculator/fuelCalculatorData.lua",
-      "size": 7062,
-      "crc": "9c34bf57",
-      "crc32": "9C34BF57"
+      "size": 7355,
+      "crc": "fda87075",
+      "crc32": "FDA87075"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/leaderboard/carClasses.lua",
@@ -929,9 +929,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/map/mapData.lua",
-      "size": 4988,
-      "crc": "a84fa52f",
-      "crc32": "A84FA52F"
+      "size": 5045,
+      "crc": "85291d5b",
+      "crc32": "85291D5B"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/pedals/pedalsData.lua",
@@ -947,15 +947,15 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/pitStrategy/pitStrategyData.lua",
-      "size": 3558,
-      "crc": "33fac8e0",
-      "crc32": "33FAC8E0"
+      "size": 3825,
+      "crc": "d4e08129",
+      "crc32": "D4E08129"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/radar/radarData.lua",
-      "size": 4788,
-      "crc": "4c48d206",
-      "crc32": "4C48D206"
+      "size": 5518,
+      "crc": "97fdfd42",
+      "crc32": "97FDFD42"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/relative/pitstopMfdData.lua",
@@ -965,9 +965,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/relative/relativeData.lua",
-      "size": 4494,
-      "crc": "47696dce",
-      "crc32": "47696DCE"
+      "size": 4796,
+      "crc": "9ca09078",
+      "crc32": "9CA09078"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/sessionFlags/sessionFlagsData.lua",
@@ -977,15 +977,15 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/sessionLaps/sessionLapsData.lua",
-      "size": 4931,
-      "crc": "18a6444c",
-      "crc32": "18A6444C"
+      "size": 5130,
+      "crc": "b3e0584e",
+      "crc32": "B3E0584E"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/sessionToast/sessionToastData.lua",
-      "size": 8708,
-      "crc": "64778c51",
-      "crc32": "64778C51"
+      "size": 9014,
+      "crc": "2cd10e2e",
+      "crc32": "2CD10E2E"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/startingLights/startingLightsData.lua",
@@ -1001,9 +1001,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/stint/stintData.lua",
-      "size": 10745,
-      "crc": "637b0d07",
-      "crc32": "637B0D07"
+      "size": 10842,
+      "crc": "4f4ec52f",
+      "crc32": "4F4EC52F"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/trackTurn/cornerTranslations.lua",
@@ -1019,9 +1019,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/tyres/tyresData.lua",
-      "size": 1857,
-      "crc": "833c9a50",
-      "crc32": "833C9A50"
+      "size": 2216,
+      "crc": "270d924f",
+      "crc32": "270D924F"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/data/tyres/utils/pressureProcessing.lua",
@@ -1037,9 +1037,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/carDamage/carDamage.lua",
-      "size": 17959,
-      "crc": "10f8f7b3",
-      "crc32": "10F8F7B3"
+      "size": 18060,
+      "crc": "435dda57",
+      "crc32": "435DDA57"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/classAlert/classAlert.lua",
@@ -1049,9 +1049,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/deltaBar/deltaBar.lua",
-      "size": 7535,
-      "crc": "428e549a",
-      "crc32": "428E549A"
+      "size": 7683,
+      "crc": "c750d362",
+      "crc32": "C750D362"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/fuelCalculator/fuelCalculator.lua",
@@ -1109,9 +1109,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/leaderboard/leaderboard.lua",
-      "size": 16164,
-      "crc": "9becf84f",
-      "crc32": "9BECF84F"
+      "size": 17755,
+      "crc": "01ba6bb7",
+      "crc32": "01BA6BB7"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/map/components/drs.lua",
@@ -1223,9 +1223,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/pedals/components/telemetry.lua",
-      "size": 4535,
-      "crc": "9ccc24a2",
-      "crc32": "9CCC24A2"
+      "size": 4917,
+      "crc": "b131310c",
+      "crc32": "B131310C"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/pedals/components/wheel.lua",
@@ -1259,9 +1259,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/pitLane/pitLane.lua",
-      "size": 3408,
-      "crc": "4fe0be51",
-      "crc32": "4FE0BE51"
+      "size": 3514,
+      "crc": "d83d83aa",
+      "crc32": "D83D83AA"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/pitStrategy/pitStrategy.lua",
@@ -1277,9 +1277,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/radar/radar.lua",
-      "size": 11484,
-      "crc": "b2683651",
-      "crc32": "B2683651"
+      "size": 12140,
+      "crc": "fc38b7c4",
+      "crc32": "FC38B7C4"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/relative/pitstopMfdView.lua",
@@ -1319,9 +1319,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/sessionFlags/sessionFlags.lua",
-      "size": 5553,
-      "crc": "69d57a10",
-      "crc32": "69D57A10"
+      "size": 5600,
+      "crc": "77f4a243",
+      "crc32": "77F4A243"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/sessionLaps/components/laps.lua",
@@ -1373,9 +1373,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/startingLights/startingLights.lua",
-      "size": 4671,
-      "crc": "1537a8ac",
-      "crc32": "1537A8AC"
+      "size": 4700,
+      "crc": "1146b6fd",
+      "crc32": "1146B6FD"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/statusBar/statusBar.lua",
@@ -1403,15 +1403,15 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/hud/weather/weather.lua",
-      "size": 20003,
-      "crc": "96e0fa8c",
-      "crc32": "96E0FA8C"
+      "size": 20034,
+      "crc": "e6159fdc",
+      "crc32": "E6159FDC"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/settings.lua",
-      "size": 146150,
-      "crc": "3c7dc9d7",
-      "crc32": "3C7DC9D7"
+      "size": 146310,
+      "crc": "82ae414c",
+      "crc32": "82AE414C"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/shellGlass.lua",
@@ -1427,9 +1427,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/changelogTab.lua",
-      "size": 59848,
-      "crc": "1e4c74b3",
-      "crc32": "1E4C74B3"
+      "size": 83057,
+      "crc": "94d4fb97",
+      "crc32": "94D4FB97"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/classAlertSettings.lua",
@@ -1499,9 +1499,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/radarSettings.lua",
-      "size": 2913,
-      "crc": "485a0dbf",
-      "crc32": "485A0DBF"
+      "size": 4995,
+      "crc": "84b48198",
+      "crc32": "84B48198"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/relativeSettings.lua",
@@ -1601,9 +1601,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/ui/forms/formText.lua",
-      "size": 787,
-      "crc": "844f0ff5",
-      "crc32": "844F0FF5"
+      "size": 969,
+      "crc": "a0394fef",
+      "crc32": "A0394FEF"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/ui/panels/formList.lua",

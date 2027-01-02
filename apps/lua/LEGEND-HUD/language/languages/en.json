@@ -868,5 +868,11 @@
   "REPLAY_NATIVE_HINT": "Click \"Save Replay\" below → then click \"Ok\" on the far right",
   "REPLAY_RETURN_BAR": "Return to LEGEND Bar",
   "REPLAY_APPLY_PRESET": "Apply Replay Preset",
-  "REPLAY_OPEN_FOLDER": "Open Replay Folder"
+  "REPLAY_OPEN_FOLDER": "Open Replay Folder",
+  "RADAR_SHOW_DIST": "Auto-Show Distance (m)",
+  "RADAR_OPACITY": "Radar Opacity",
+  "RADAR_MIN_SPEED": "Min Active Speed",
+  "RADAR_HIDE_IN_PIT": "Auto-Hide in Pitlane",
+  "RADAR_WARN_DIST": "Proximity Warn Range (m)",
+  "RADAR_REAR_SIDE_ONLY": "Side & Rear Only"
 }
