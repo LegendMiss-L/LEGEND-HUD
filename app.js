@@ -752,14 +752,14 @@
   };
 
   let remoteVersion = {
-    version: "1.3.8.4",
-    date: "2027-01-01",
-    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.8.4`,
+    version: "1.3.9",
+    date: "2027-01-02",
+    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.9`,
     notes: {
-      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復「LEGEND 高級抽屜 ↔ 原生側邊列」切換崩潰問題（修復 syncThemeColors() 前向引用 nil 崩潰），並移除 gui.ini 寫盤副作用避免觸發 CSP 反覆重載。\n2. LEGEND 高級抽屜在 ui.onUIFinale 最頂層繪製並增加同幀防重繪保護；ui.onExclusiveHUD 乾淨接管原生側欄與回放底欄攔截。\n3. 含 V1.3.8.1~1.3.8.2 全部修復：純白淺色主題高對比度、回放幀率與 CPU 大幅最佳化、回放控制條新增「儲存」按鈕。",
-      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复「LEGEND 高级抽屉 ↔ 原生侧边栏」切换崩溃问题（修复 syncThemeColors() 前向引用 nil 崩溃），并移除 gui.ini 写盘副作用避免触发 CSP 反复重载。\n2. LEGEND 高级抽屉在 ui.onUIFinale 最顶层绘制并增加同帧防重绘保护；ui.onExclusiveHUD 干净接管原生侧栏与回放底栏拦截。\n3. 含 V1.3.8.1~1.3.8.2 全部修复：纯白浅色主题高对比度、回放帧率与 CPU 大幅优化、回放控制条新增「保存」按钮。",
-      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed the crash breaking LEGEND Luxury Drawer (forward-reference nil in syncThemeColors()) and removed gui.ini write side effects to prevent CSP reloads.\n2. Drawer renders on top via ui.onUIFinale with same-frame deduplication while ui.onExclusiveHUD cleanly handles native taskbar and replay bar toggling.\n3. Includes all V1.3.8.1-1.3.8.2 fixes: light-theme contrast, major replay FPS/CPU optimization, and Save Replay button.",
-      ru: "Совет: сохраните или экспортируйте текущую раскладку в Общие → Профили перед обновлением.\n1. Исправлен сбой при переключении между панелью LEGEND и стандартной панелью AC, а также убраны лишние записи в gui.ini.\n2. Панель LEGEND стабильно рисуется поверх через ui.onUIFinale, а ui.onExclusiveHUD чисто управляет стандартными панелями.\n3. Включает улучшения V1.3.8.1-1.3.8.2: контраст светлой темы, оптимизация FPS/CPU в повторах и кнопка сохранения.",
+      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 全面支援俄語（6 語言完整覆蓋）：新增全套俄語譯文、設定搜尋關鍵詞及 55 個 AC 常用應用俄語名稱。\n2. 設定選單材質與微動效全面升級：重製玻璃高光邊緣、雙層陰影、Montserrat 品牌標題、quart-out 緩動及無縫行內方案重新命名。\n3. 純白淺色主題全鏈路精修：修復轉速燈預覽、側欄與取色器對比度，全域消除異常紅色輸入選區。\n4. 回放控制條體驗與效能升級：新增防誤觸鎖定鍵與一鍵儲存鍵，修復拖曳回放條誤拽踏板並大幅降低回放佔用。\n5. 右側欄與視窗交互全面修復：徹底解決零視窗側欄死鎖與原生側欄切換異常，補全小地圖與分離踏板浮窗同步。",
+      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 全面支持俄语（6 语言完整覆盖）：新增全套俄语译文、设置搜索关键词及 55 个 AC 常用应用俄语名称。\n2. 设置菜单材质与微动效全面升级：重制玻璃高光边缘、双层投影、Montserrat 品牌标题、quart-out 缓动及无缝行内方案重命名。\n3. 纯白浅色主题全链路精修：修复转速灯预览、侧栏与取色器对比度，全局消除异常红色输入选区。\n4. 回放控制条体验与性能升级：新增防误触锁定键与一键保存键，修复拖曳回放条误拽踏板并大幅降低回放占用。\n5. 右侧栏与窗口交互全面修复：彻底解决零窗口侧栏死锁与原生侧栏切换异常，补全小地图与分离踏板浮窗同步。",
+      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Full Russian support (6 languages): Complete ru.json translation, settings search keywords, and 55 AC/CSP app names in Russian.\n2. Upgraded menu craft & micro-animations: Specular glass rim, dual-layer shadows, Montserrat brand wordmark, quart-out easing, and seamless inline profile rename.\n3. Refined light theme across the UI: Fixed RPM preview housing, sidebar/color-picker contrast, and eliminated stray red text selection highlights.\n4. Replay bar polish & performance: Added lock toggle and one-click Save button, stopped accidental pedal drag while scrubbing, and cut replay CPU/GPU load.\n5. Sidebar & window interaction fixes: Eliminated zero-window sidebar deadlock, stabilized native taskbar switching, and synced Mini Map & detached pedal widgets.",
+      ru: "Совет: сохраните или экспортируйте текущую раскладку в Общие → Профили перед обновлением.\n1. Полная поддержка русского языка (6 языков): Полный перевод ru.json, поиск по настройкам и 55 названий приложений AC/CSP на русском.\n2. Обновлённый стиль меню и анимации: Стеклянный блик по краю, двойные тени, логотип Montserrat, плавность quart-out и переименование профилей на месте.\n3. Доработка светлой темы: Исправлен контраст боковой панели, превью RPM, палитры и убрано красное выделение текста.\n4. Панель повтора и производительность: Добавлены блокировка и кнопка сохранения, исправлено перетаскивание педалей при перемотке, снижена нагрузка CPU/GPU.\n5. Исправления боковой панели и окон: Устранена блокировка при скрытых окнах, стабилизировано переключение панелей и синхронизация мини-карты и виджетов педалей.",
     },
   };
 
@@ -1493,17 +1493,19 @@
   }
 
   function formatChangelogLine(text) {
-    const escaped = escapeHtml(text);
-    const withCode = escaped.replace(
-      /(syncThemeColors\(\)|gui\.ini|ui\.onUIFinale|ui\.onExclusiveHUD|version\.json|update_manifest\.json|LEGEND-HUD-CN\.zip|V\d+\.\d+\.\d+(?:\.\d+)?(?:[~-]\d+\.\d+\.\d+(?:\.\d+)?)?)/g,
+    let html = escapeHtml(text);
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="cl-em">$1</strong>');
+    html = html.replace(/^([^：:]{2,36}[：:])/, '<strong class="cl-em">$1</strong>');
+    html = html.replace(
+      /(ru\.json|quart-out|syncThemeColors\(\)|gui\.ini|ui\.onUIFinale|ui\.onExclusiveHUD|version\.json|update_manifest\.json|LEGEND-HUD-CN\.zip|V\d+\.\d+\.\d+(?:\.\d+)?(?:[~-]\d+\.\d+\.\d+(?:\.\d+)?)?)/g,
       '<code class="cl-code">$1</code>'
     );
-    return withCode.replace(/「([^」]{1,28})」/g, '「<strong class="cl-em">$1</strong>」');
+    return html.replace(/「([^」]{1,28})」/g, '「<strong class="cl-em">$1</strong>」');
   }
 
   function renderChangelog() {
-    const ver = remoteVersion.version || "1.3.8.4";
-    const date = remoteVersion.date || "2027-01-01";
+    const ver = remoteVersion.version || "1.3.9";
+    const date = remoteVersion.date || "2027-01-02";
     const verTag = `V${ver}`;
 
     const heroPill = document.getElementById("hero-version-pill");
