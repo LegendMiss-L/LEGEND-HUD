@@ -1398,7 +1398,6 @@
     const navWrap = document.getElementById("nav-pills");
     const pills = Array.from(document.querySelectorAll(".nav-pill"));
     const indicator = document.getElementById("nav-pill-indicator");
-    const logo = document.querySelector(".nav-logo");
     if (!pills.length || !indicator) return;
 
     const sectionIds = pills.map((p) => (p.getAttribute("href") || "").replace(/^#/, "")).filter(Boolean);
@@ -1456,13 +1455,6 @@
           hoveredEl = null;
           syncIndicator();
         }
-      });
-    }
-
-    if (logo) {
-      logo.addEventListener("click", () => {
-        lockUntil = Date.now() + 750;
-        setActiveNav("hero");
       });
     }
 
