@@ -206,6 +206,7 @@
       "mock.themeTip": "點擊切換 7 套主題",
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
+      "stats.liveTip": "即時同步自 GitHub · 點擊刷新",
       "faq.title": "常見問題",
       "faq.sub": "安裝、更新與自訂說明",
       "faq.q1": "最低需要什麼版本的 CSP？",
@@ -357,6 +358,7 @@
       "mock.themeTip": "点击切换 7 套主题",
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
+      "stats.liveTip": "实时同步自 GitHub · 点击刷新",
       "faq.title": "常见问题",
       "faq.sub": "安装、更新与自定义说明",
       "faq.q1": "最低需要什么版本的 CSP？",
@@ -508,6 +510,7 @@
       "mock.themeTip": "Click to cycle 7 presets",
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
+      "stats.liveTip": "Live from GitHub · Click to refresh",
       "faq.title": "FAQ",
       "faq.sub": "Setup, updates & customization",
       "faq.q1": "What is the minimum CSP version required?",
@@ -1401,6 +1404,7 @@
     renderWheels();
     renderModules();
     renderChangelog();
+    if (window.__refreshStatsLabels) window.__refreshStatsLabels();
     if (window.__syncNavIndicator) requestAnimationFrame(window.__syncNavIndicator);
     if (window.__applyHudScale) requestAnimationFrame(window.__applyHudScale);
   }
@@ -1814,51 +1818,163 @@
     });
   }
 
-  // ===== Optional GitHub Community Stats (Cached, Silent Fallback) =====
-  async function fetchCommunityStats() {
+  // ===== Live GitHub Community Stats (Instant Refresh + Polling + Animated Delta) =====
+  function initCommunityStats() {
     const host = document.getElementById("hero-stats");
     if (!host || captureMode) return;
 
-    function formatNum(n) {
-      if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-      return String(n);
+    const CACHE_KEY = "legend_gh_stats_v2";
+    const POLL_MS = 120 * 1000;
+    const VIS_MIN_AGE_MS = 30 * 1000;
+    const MANUAL_THROTTLE_MS = 5 * 1000;
+
+    let currentStars = 0;
+    let currentDownloads = 0;
+    let lastFetchTs = 0;
+    let inFlight = false;
+
+    function formatExact(n) {
+      return Number(n || 0).toLocaleString("en-US");
     }
 
-    function renderStats(stars, downloads) {
+    function animateCount(el, from, to) {
+      if (!el || from === to) return;
+      const start = performance.now();
+      const dur = 450;
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(from + (to - from) * eased);
+        el.textContent = formatExact(val);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderStats(stars, downloads, animate = false) {
       if (!stars && !downloads) return;
-      const parts = [];
-      if (stars > 0) parts.push(`<span class="hero-stat-pill">★ <strong>${formatNum(stars)}</strong> ${I18N[currentLang]["stats.stars"] || "Stars"}</span>`);
-      if (downloads > 0) parts.push(`<span class="hero-stat-pill">↓ <strong>${formatNum(downloads)}</strong> ${I18N[currentLang]["stats.downloads"] || "Downloads"}</span>`);
-      if (!parts.length) return;
-      host.innerHTML = parts.join("");
-      host.hidden = false;
-      requestAnimationFrame(() => host.classList.add("is-loaded"));
-    }
+      const prevStars = currentStars;
+      const prevDl = currentDownloads;
+      currentStars = stars;
+      currentDownloads = downloads;
 
-    try {
-      const cacheKey = "legend_gh_stats_v1";
-      const cachedRaw = sessionStorage.getItem(cacheKey);
-      if (cachedRaw) {
-        const cached = JSON.parse(cachedRaw);
-        if (cached && Date.now() - cached.ts < 30 * 60 * 1000) {
-          renderStats(cached.stars, cached.downloads);
-          return;
+      const tip = I18N[currentLang]["stats.liveTip"] || "Live from GitHub · Click to refresh";
+      const starsLbl = I18N[currentLang]["stats.stars"] || "Stars";
+      const dlLbl = I18N[currentLang]["stats.downloads"] || "Downloads";
+
+      let starValEl = host.querySelector("[data-stat='stars']");
+      let dlValEl = host.querySelector("[data-stat='downloads']");
+
+      if (!starValEl || !dlValEl) {
+        const parts = [];
+        if (stars > 0) {
+          parts.push(`<button type="button" class="hero-stat-pill" data-stat-pill="stars" title="${tip}">★ <strong data-stat="stars">${formatExact(stars)}</strong> <span data-stat-lbl="stars">${starsLbl}</span></button>`);
+        }
+        if (downloads > 0) {
+          parts.push(`<button type="button" class="hero-stat-pill" data-stat-pill="downloads" title="${tip}"><i class="stat-live-dot" aria-hidden="true"></i>↓ <strong data-stat="downloads">${formatExact(downloads)}</strong> <span data-stat-lbl="downloads">${dlLbl}</span></button>`);
+        }
+        if (!parts.length) return;
+        host.innerHTML = parts.join("");
+        host.hidden = false;
+        requestAnimationFrame(() => host.classList.add("is-loaded"));
+        return;
+      }
+
+      if (stars > 0) {
+        const pill = host.querySelector("[data-stat-pill='stars']");
+        if (pill) pill.title = tip;
+        if (animate && stars > prevStars) {
+          animateCount(starValEl, prevStars, stars);
+          if (pill) { pill.classList.remove("is-updated"); void pill.offsetWidth; pill.classList.add("is-updated"); }
+        } else {
+          starValEl.textContent = formatExact(stars);
         }
       }
-      const [repoRes, relRes] = await Promise.all([
-        fetch(`https://api.github.com/repos/${REPO}`),
-        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`),
-      ]);
-      if (!repoRes.ok || !relRes.ok) return;
-      const repoData = await repoRes.json();
-      const relData = await relRes.json();
-      const stars = Number(repoData.stargazers_count) || 0;
-      const downloads = Array.isArray(relData)
-        ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
-        : 0;
-      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), stars, downloads }));
-      renderStats(stars, downloads);
+      if (downloads > 0) {
+        const pill = host.querySelector("[data-stat-pill='downloads']");
+        if (pill) pill.title = tip;
+        if (animate && downloads > prevDl) {
+          animateCount(dlValEl, prevDl, downloads);
+          if (pill) { pill.classList.remove("is-updated"); void pill.offsetWidth; pill.classList.add("is-updated"); }
+        } else {
+          dlValEl.textContent = formatExact(downloads);
+        }
+      }
+    }
+
+    function refreshLabels() {
+      const tip = I18N[currentLang]["stats.liveTip"] || "Live from GitHub · Click to refresh";
+      const sLbl = host.querySelector("[data-stat-lbl='stars']");
+      const dLbl = host.querySelector("[data-stat-lbl='downloads']");
+      if (sLbl) sLbl.textContent = I18N[currentLang]["stats.stars"] || "Stars";
+      if (dLbl) dLbl.textContent = I18N[currentLang]["stats.downloads"] || "Downloads";
+      host.querySelectorAll(".hero-stat-pill").forEach((p) => { p.title = tip; });
+    }
+    window.__refreshStatsLabels = refreshLabels;
+
+    async function fetchLive(force = false) {
+      if (inFlight) return;
+      if (force && Date.now() - lastFetchTs < MANUAL_THROTTLE_MS) return;
+      inFlight = true;
+      try {
+        const [repoRes, relRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-store" }),
+          fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { cache: "no-store" }),
+        ]);
+        if (!repoRes.ok || !relRes.ok) return;
+        const repoData = await repoRes.json();
+        const relData = await relRes.json();
+        const stars = Number(repoData.stargazers_count) || 0;
+        const downloads = Array.isArray(relData)
+          ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
+          : 0;
+        lastFetchTs = Date.now();
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: lastFetchTs, stars, downloads }));
+        renderStats(stars, downloads, true);
+      } catch (_) {
+        // Keep last cached values silently on rate limit or offline
+      } finally {
+        inFlight = false;
+      }
+    }
+
+    // Show cached real values immediately for zero-flicker paint, then live fetch right away
+    try {
+      const cachedRaw = localStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && (cached.stars > 0 || cached.downloads > 0)) {
+          renderStats(Number(cached.stars) || 0, Number(cached.downloads) || 0, false);
+        }
+      }
     } catch (_) {}
+
+    fetchLive(false);
+
+    // Click pill to manually refresh (throttled)
+    host.addEventListener("click", (e) => {
+      if (e.target.closest(".hero-stat-pill")) fetchLive(true);
+    });
+
+    // Periodic silent polling while tab is visible
+    setInterval(() => {
+      if (document.visibilityState === "visible") fetchLive(false);
+    }, POLL_MS);
+
+    // Sync when returning to the tab
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastFetchTs > VIS_MIN_AGE_MS) {
+        fetchLive(false);
+      }
+    });
+
+    // Re-check right after clicking any release zip download link
+    document.querySelectorAll('a[href*="LEGEND-HUD-CN.zip"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        setTimeout(() => fetchLive(false), 4000);
+        setTimeout(() => fetchLive(false), 10000);
+      });
+    });
   }
 
   // ===== Subtle Bento Switch Toggles & Cursor Spotlight =====
@@ -1903,5 +2019,5 @@
   initMicroInteractions();
   applyLanguage(currentLang);
   fetchLiveVersion();
-  fetchCommunityStats();
+  initCommunityStats();
 })();
