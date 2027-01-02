@@ -711,8 +711,9 @@
             ],
           },
           {
-            duration: 560,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 1050,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            fill: "both",
             pseudoElement: "::view-transition-new(root)",
           }
         );
