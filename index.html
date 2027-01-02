@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEGEND HUD — Assetto Corsa 自訂 HUD</title>
-  <meta name="description" content="適用於 Assetto Corsa (CSP) 的自訂 HUD，內建 22 個獨立模組、33 款透明品牌方向盤圖庫與遊戲內增量熱更新。" />
+  <meta name="description" content="適用於 Assetto Corsa (CSP) 的自訂 HUD，內建 26 個獨立視窗、46 款透明品牌方向盤圖庫與遊戲內增量熱更新。" />
   <meta name="theme-color" content="#08090c" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LEGEND HUD — Assetto Corsa 自訂 HUD" />
-  <meta property="og:description" content="22 個獨立模組、33 款品牌方向盤圖庫、遊戲內直接更新。" />
+  <meta property="og:description" content="26 個獨立視窗、46 款透明品牌方向盤圖庫、遊戲內直接更新。" />
   <meta property="og:image" content="https://cdn.jsdelivr.net/gh/LegendMiss-L/LEGEND-HUD@main/.github/assets/hero-banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -97,7 +97,7 @@
           </h1>
 
           <p class="hero-desc" data-i18n-html="hero.desc">
-            適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。
+            適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>26 個獨立視窗</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。
           </p>
 
           <div class="hero-actions">
@@ -250,7 +250,7 @@
                             </div>
                             <div class="hud-wg-meta">
                               <strong id="mock-wheel-name">FSR2</strong>
-                              <span id="mock-wheel-sub">Moza · 33</span>
+                              <span id="mock-wheel-sub">Moza · 46</span>
                             </div>
                             <span class="hud-wg-upload" data-i18n="mock.uploadWheel">上傳方向盤</span>
                           </div>
@@ -399,7 +399,7 @@
               <div class="nl-preview-fade"></div>
             </div>
             <div class="nl-card-body">
-              <h3 data-i18n="bento.c1Title">一個選單，掌控 22 個模組</h3>
+              <h3 data-i18n="bento.c1Title">一個選單，掌控 26 個視窗</h3>
               <p data-i18n="bento.c1Desc">涵蓋駕駛遙測、賽況戰術與賽道地圖，全部支援獨立開關、縮放與拖曳排版。</p>
               <a href="#changelog" class="nl-link" data-i18n="bento.c1Link">查看模組清單 →</a>
             </div>
@@ -410,7 +410,12 @@
             <!-- Top Wide Card: Code Preview (Updater) -->
             <article class="nl-card nl-card-code reveal">
               <div class="nl-preview nl-preview-code">
-                <pre class="nl-code"><code><span class="c-key">"version"</span>: <span class="c-str" id="bento-code-ver">"1.3.7"</span>,
+                <div class="nl-code-bar">
+                  <div class="nl-code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="nl-code-file">version.json</span>
+                  <span class="nl-code-badge">CRC32 · Verified</span>
+                </div>
+                <pre class="nl-code"><code><span class="c-key">"version"</span>: <span class="c-str" id="bento-code-ver">"1.3.8.4"</span>,
 <span class="c-key">"mirrors"</span>: [<span class="c-str">"cdn.jsdelivr.net"</span>, <span class="c-str">"raw.githubusercontent.com"</span>],
 <span class="c-key">"verify"</span>: <span class="c-str">"crc32"</span>,
 <span class="c-kw">exclude</span> = {
@@ -445,12 +450,13 @@
                     <span class="pkg-icon"><img src="assets/legend_mark.png" alt="LG" /></span>
                     <div class="pkg-info">
                       <strong>LEGEND-HUD-CN.zip</strong>
-                      <span id="bento-pkg-ver">V1.3.7 · CSP</span>
+                      <span id="bento-pkg-ver">V1.3.8.4 · CSP</span>
                     </div>
                   </div>
                   <div class="pkg-chips">
                     <span class="pkg-chip">Content Manager</span>
                     <span class="pkg-chip" data-i18n="bento.langChip">5 種語言</span>
+                    <span class="pkg-chip">CSP 0.2+</span>
                   </div>
                 </div>
                 <div class="nl-card-body">
@@ -489,6 +495,7 @@
               <span class="video-time-badge">04:23</span>
             </div>
             <div class="video-meta">
+              <span class="video-ep">01</span>
               <strong data-i18n="video.c1">LEGEND HUD V1.3.6 完整演示</strong>
             </div>
           </button>
@@ -502,6 +509,7 @@
               <span class="video-time-badge">00:40</span>
             </div>
             <div class="video-meta">
+              <span class="video-ep">02</span>
               <strong data-i18n="video.c2">起跑燈與 F1 實機遙測</strong>
             </div>
           </button>
@@ -515,6 +523,7 @@
               <span class="video-time-badge">01:17</span>
             </div>
             <div class="video-meta">
+              <span class="video-ep">03</span>
               <strong data-i18n="video.c3">重製側邊欄與 46 款方向盤</strong>
             </div>
           </button>
@@ -528,6 +537,7 @@
               <span class="video-time-badge">03:04</span>
             </div>
             <div class="video-meta">
+              <span class="video-ep">04</span>
               <strong data-i18n="video.c4">Spa 陣型與一體化回放列</strong>
             </div>
           </button>
@@ -546,6 +556,9 @@
           <div class="brand-filters" id="brand-filters" role="tablist" aria-label="Steering Wheel Brands"></div>
         </div>
         <div class="wheel-grid reveal" id="wheel-grid"></div>
+        <div class="wheel-more-wrap" id="wheel-more-wrap" hidden>
+          <button type="button" class="wheel-more-btn" id="wheel-more-btn">展開全部 46 款方向盤</button>
+        </div>
       </div>
     </section>
 
@@ -564,21 +577,33 @@
               <span class="info-meta-pill" data-i18n="mod.meta">4 大分類 · 獨立拖曳</span>
             </div>
 
-            <div class="mod-groups-grid">
-              <div class="mod-group-box">
-                <div class="mod-group-label" data-i18n="mod.g1">駕駛與遙測</div>
+            <div class="mod-groups-list">
+              <div class="mod-group-row">
+                <div class="mod-group-head">
+                  <span class="mod-group-label" data-i18n="mod.g1">駕駛與遙測</span>
+                  <span class="mod-group-count">10</span>
+                </div>
                 <div class="mod-tags" id="chips-driving"></div>
               </div>
-              <div class="mod-group-box">
-                <div class="mod-group-label" data-i18n="mod.g2">賽況與策略</div>
+              <div class="mod-group-row">
+                <div class="mod-group-head">
+                  <span class="mod-group-label" data-i18n="mod.g2">賽況與策略</span>
+                  <span class="mod-group-count">07</span>
+                </div>
                 <div class="mod-tags" id="chips-race"></div>
               </div>
-              <div class="mod-group-box">
-                <div class="mod-group-label" data-i18n="mod.g3">地圖與警示</div>
+              <div class="mod-group-row">
+                <div class="mod-group-head">
+                  <span class="mod-group-label" data-i18n="mod.g3">地圖與警示</span>
+                  <span class="mod-group-count">06</span>
+                </div>
                 <div class="mod-tags" id="chips-awareness"></div>
               </div>
-              <div class="mod-group-box">
-                <div class="mod-group-label" data-i18n="mod.g4">環境與輔助</div>
+              <div class="mod-group-row">
+                <div class="mod-group-head">
+                  <span class="mod-group-label" data-i18n="mod.g4">環境與輔助</span>
+                  <span class="mod-group-count">03</span>
+                </div>
                 <div class="mod-tags" id="chips-utility"></div>
               </div>
             </div>
@@ -586,31 +611,25 @@
             <div class="install-inline">
               <h4 data-i18n="install.title">安裝方式</h4>
               <ol class="install-steps">
-                <li><span class="step-num">01</span><span data-i18n-html="install.s1">下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。</span></li>
+                <li><span class="step-num">01</span><span data-i18n-html="install.s1">下載最新版 <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip" class="install-zip-link">LEGEND-HUD-CN.zip</a>（需安裝 CSP）。</span></li>
                 <li><span class="step-num">02</span><span data-i18n="install.s2">拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。</span></li>
                 <li><span class="step-num">03</span><span data-i18n="install.s3">進賽道後於右側應用欄開啟 LEGEND Settings。</span></li>
               </ol>
-              <div class="install-tip">
-                <i class="install-tip-dot" aria-hidden="true"></i>
-                <span data-i18n="install.s4">更新前建議先至「一般 → 佈局方案」儲存或匯出目前佈局。</span>
-              </div>
             </div>
           </div>
 
           <div class="nl-card info-panel info-changelog reveal">
             <div class="cl-head-row">
               <h3 class="info-title" data-i18n="cl.title">更新紀錄</h3>
-              <span class="cl-live-badge" id="cl-live-badge">
-                <i class="cl-live-dot" aria-hidden="true"></i>
-                <span id="cl-live-badge-txt">V1.3.8.4 · 2027-01-01</span>
-              </span>
+              <a href="https://github.com/LegendMiss-L/LEGEND-HUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="cl-all-link" data-i18n="cl.fullLog">完整日誌 ↗</a>
             </div>
 
             <div class="cl-release-box">
               <div class="cl-latest-bar">
                 <div class="cl-title-wrap">
-                  <strong id="cl-latest-title">LEGEND HUD V1.3.8.4</strong>
+                  <strong id="cl-latest-title">V1.3.8.4</strong>
                   <span class="cl-latest-pill">LATEST</span>
+                  <span class="cl-latest-date" id="cl-latest-date">2027-01-01</span>
                 </div>
                 <a id="cl-release-link" href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest" target="_blank" rel="noopener" class="cl-rel-btn" data-i18n="cl.viewRelease">Release ↗</a>
               </div>
@@ -619,6 +638,13 @@
             </div>
 
             <div class="cl-timeline">
+              <div class="cl-prev-card">
+                <div class="cl-prev-head">
+                  <strong>V1.3.8</strong>
+                  <span>2027-01-01</span>
+                </div>
+                <p data-i18n="cl.v138">接入 AC 原生回放控制、新增獨立局部小地圖、踏板高度模組化與 4 大分類側欄重整。</p>
+              </div>
               <div class="cl-prev-card">
                 <div class="cl-prev-head">
                   <strong>V1.3.7</strong>
@@ -680,6 +706,7 @@
 
         <div class="footer-bottom">
           <span>LEGEND HUD · Assetto Corsa (CSP)</span>
+          <span class="footer-ver" id="footer-ver">V1.3.8.4</span>
         </div>
       </div>
     </div>
@@ -702,6 +729,35 @@
     </div>
   </div>
 
-  <script src="app.js?v=27"></script>
+  <!-- Steering Wheel Preview Lightbox -->
+  <div class="wheel-modal" id="wheel-modal" aria-hidden="true">
+    <div class="wheel-modal-backdrop" id="wheel-modal-backdrop"></div>
+    <div class="wheel-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-modal-name">
+      <div class="wheel-modal-head">
+        <div class="wheel-modal-meta">
+          <span class="wheel-modal-brand" id="wheel-modal-brand">MOZA</span>
+          <strong class="wheel-modal-name" id="wheel-modal-name">FSR2</strong>
+        </div>
+        <button type="button" class="video-modal-close" id="wheel-modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="wheel-modal-stage">
+        <div class="wheel-modal-halo" aria-hidden="true"></div>
+        <div class="wheel-modal-visual" id="wheel-modal-visual"></div>
+      </div>
+      <div class="wheel-modal-controls">
+        <div class="wheel-angle-row">
+          <span data-i18n="wheels.angle">模擬轉向</span>
+          <input type="range" min="-180" max="180" value="0" step="1" class="wheel-angle-slider" id="wheel-angle-slider" />
+          <span class="wheel-angle-val" id="wheel-angle-val">0°</span>
+          <button type="button" class="wheel-angle-reset" id="wheel-angle-reset" data-i18n="wheels.resetAngle">歸零</button>
+        </div>
+        <div class="wheel-modal-footer">
+          <button type="button" class="wheel-apply-btn" id="wheel-apply-btn" data-i18n="wheels.applyHero">套用至頁首預覽</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=28"></script>
 </body>
 </html>

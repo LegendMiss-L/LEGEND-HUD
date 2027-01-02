@@ -113,7 +113,7 @@
       "nav.changelog": "更新",
       "nav.download": "下載",
       "hero.title": "更純粹的<br />賽道遙測",
-      "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>22 個獨立模組</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
+      "hero.desc": "適用於 Assetto Corsa (CSP) 的自訂 HUD。內建 <strong>26 個獨立視窗</strong>與 <strong>46 款品牌方向盤</strong>，支援<strong>遊戲內直接更新</strong>。",
       "hero.devBadge": "開發預覽",
       "hero.devNote": "目前處於開發預覽階段，偶發異常屬正常現象，感謝回饋。",
       "hero.ctaPrimary": "下載 {ver}",
@@ -187,7 +187,7 @@
       "bento.r9": "配置存檔",
       "bento.r10": "賽道地圖",
       "bento.r11": "回放控制條",
-      "bento.c1Title": "一個選單，掌控 22 個模組",
+      "bento.c1Title": "一個選單，掌控 26 個視窗",
       "bento.c1Desc": "涵蓋駕駛遙測、賽況戰術與賽道地圖，全部支援獨立開關、縮放與拖曳排版。",
       "bento.c1Link": "查看模組清單 →",
       "bento.c2Title": "遊戲內熱更新",
@@ -210,6 +210,12 @@
       "video.openBili": "前往 Bilibili 觀看 2K60 ↗",
       "wheels.title": "方向盤圖庫",
       "wheels.subtitle": "內建 46 款透明去背方向盤，也可放入 Custom 資料夾自行擴充。",
+      "wheels.showAll": "展開全部 {n} 款方向盤",
+      "wheels.collapse": "收起列表",
+      "wheels.angle": "模擬轉向",
+      "wheels.resetAngle": "歸零",
+      "wheels.applyHero": "套用至頁首預覽",
+      "wheels.applied": "已套用至頁首預覽",
       "info.heading": "模組與更新",
       "info.sub": "26 個獨立視窗自由組合，支援遊戲內一鍵增量熱更新。",
       "mod.heading": "26 個獨立視窗",
@@ -219,12 +225,14 @@
       "mod.g3": "地圖與警示",
       "mod.g4": "環境與輔助",
       "install.title": "安裝方式",
-      "install.s1": "下載最新版 <code>LEGEND-HUD-CN.zip</code>（需安裝 CSP）。",
+      "install.s1": "下載最新版 <a href=\"https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip\" class=\"install-zip-link\">LEGEND-HUD-CN.zip</a>（需安裝 CSP）。",
       "install.s2": "拖入 Content Manager 安裝，或解壓覆蓋至 AC 根目錄。",
       "install.s3": "進賽道後於右側應用欄開啟 LEGEND Settings。",
       "install.s4": "更新前建議先至「一般 → 佈局方案」儲存或匯出目前佈局。",
       "cl.title": "更新紀錄",
+      "cl.fullLog": "完整日誌 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v138": "接入 AC 原生回放控制、新增獨立局部小地圖、踏板高度模組化與 4 大分類側欄重整。",
       "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
       "cl.v137": "修復回放暫停畫面抖動、回放排名錯亂並降低回放縮略圖與毛玻璃 GPU 負載。",
       "footer.issues": "問題回報",
@@ -241,7 +249,7 @@
       "nav.changelog": "更新",
       "nav.download": "下载",
       "hero.title": "更纯粹的<br />赛道遥测",
-      "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>22 个独立模块</strong>与 <strong>46 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
+      "hero.desc": "适用于 Assetto Corsa (CSP) 的自定义 HUD。内置 <strong>26 个独立窗口</strong>与 <strong>46 款品牌方向盘</strong>，支持<strong>游戏内直接更新</strong>。",
       "hero.devBadge": "开发预览",
       "hero.devNote": "当前处于开发预览阶段，偶发异常属正常现象，感谢反馈。",
       "hero.ctaPrimary": "下载 {ver}",
@@ -315,7 +323,7 @@
       "bento.r9": "配置存档",
       "bento.r10": "赛道地图",
       "bento.r11": "回放控制条",
-      "bento.c1Title": "一个菜单，掌控 22 个模块",
+      "bento.c1Title": "一个菜单，掌控 26 个窗口",
       "bento.c1Desc": "涵盖驾驶遥测、赛况战术与赛道地图，全部支持独立开关、缩放与拖拽排版。",
       "bento.c1Link": "查看模块清单 →",
       "bento.c2Title": "游戏内热更新",
@@ -338,6 +346,12 @@
       "video.openBili": "前往 Bilibili 观看 2K60 ↗",
       "wheels.title": "方向盘图库",
       "wheels.subtitle": "内置 46 款透明去背方向盘，也可放入 Custom 文件夹自行扩充。",
+      "wheels.showAll": "展开全部 {n} 款方向盘",
+      "wheels.collapse": "收起列表",
+      "wheels.angle": "模拟转向",
+      "wheels.resetAngle": "归零",
+      "wheels.applyHero": "应用到页首预览",
+      "wheels.applied": "已应用到页首预览",
       "info.heading": "模块与更新",
       "info.sub": "26 个独立窗口自由组合，支持游戏内一键增量热更新。",
       "mod.heading": "26 个独立窗口",
@@ -347,12 +361,14 @@
       "mod.g3": "地图与警示",
       "mod.g4": "环境与辅助",
       "install.title": "安装方式",
-      "install.s1": "下载最新版 <code>LEGEND-HUD-CN.zip</code>（需安装 CSP）。",
+      "install.s1": "下载最新版 <a href=\"https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip\" class=\"install-zip-link\">LEGEND-HUD-CN.zip</a>（需安装 CSP）。",
       "install.s2": "拖入 Content Manager 安装，或解压覆盖至 AC 根目录。",
       "install.s3": "进赛道后在右侧应用栏打开 LEGEND Settings。",
       "install.s4": "更新前建议先在「常规 → 布局方案」保存或导出当前布局。",
       "cl.title": "更新记录",
+      "cl.fullLog": "完整日志 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v138": "接入 AC 原生回放控制、新增独立局部小地图、踏板高度模块化与 4 大分类侧栏重整。",
       "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
       "cl.v137": "修复回放暂停画面抖动、回放排名错乱并降低回放缩略图与毛玻璃 GPU 负载。",
       "footer.issues": "问题反馈",
@@ -369,7 +385,7 @@
       "nav.changelog": "Updates",
       "nav.download": "Download",
       "hero.title": "Clean telemetry,<br />every lap",
-      "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>22 independent modules</strong>, <strong>46 brand wheels</strong>, and <strong>in-game updates</strong>.",
+      "hero.desc": "Custom HUD for Assetto Corsa (CSP) with <strong>26 independent windows</strong>, <strong>46 brand wheels</strong>, and <strong>in-game updates</strong>.",
       "hero.devBadge": "DEV PREVIEW",
       "hero.devNote": "Active development preview — occasional bugs may occur.",
       "hero.ctaPrimary": "Download {ver}",
@@ -443,7 +459,7 @@
       "bento.r9": "Layout Profile",
       "bento.r10": "Track Map",
       "bento.r11": "Replay Bar",
-      "bento.c1Title": "22 modules in one menu",
+      "bento.c1Title": "26 windows in one menu",
       "bento.c1Desc": "Toggle, scale, and drag every telemetry, race, and map widget independently.",
       "bento.c1Link": "View module list →",
       "bento.c2Title": "In-game updates",
@@ -466,6 +482,12 @@
       "video.openBili": "Watch 2K60 on Bilibili ↗",
       "wheels.title": "Steering Wheels",
       "wheels.subtitle": "46 transparent PNG wheels included, plus Custom folder support.",
+      "wheels.showAll": "Show all {n} wheels",
+      "wheels.collapse": "Collapse",
+      "wheels.angle": "Steering Angle",
+      "wheels.resetAngle": "Center",
+      "wheels.applyHero": "Preview in Hero HUD",
+      "wheels.applied": "Applied to Hero HUD",
       "info.heading": "Modules & Updates",
       "info.sub": "26 independent windows with one-click in-game hot updates.",
       "mod.heading": "26 Independent Windows",
@@ -475,12 +497,14 @@
       "mod.g3": "Map & Alerts",
       "mod.g4": "Environment & Assist",
       "install.title": "Installation",
-      "install.s1": "Download the latest <code>LEGEND-HUD-CN.zip</code> (requires CSP).",
+      "install.s1": "Download the latest <a href=\"https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip\" class=\"install-zip-link\">LEGEND-HUD-CN.zip</a> (requires CSP).",
       "install.s2": "Drop into Content Manager or extract into your AC directory.",
       "install.s3": "Open LEGEND Settings from the right app bar in-game.",
       "install.s4": "Tip: Save or export your layout under General → Profiles before updating.",
       "cl.title": "Changelog",
+      "cl.fullLog": "Full Log ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v138": "Native AC replay controls, standalone mini map, modular pedal widgets, and 4-group sidebar.",
       "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
       "cl.v137": "Fixed replay pause jitter, replay ranking bugs, and reduced replay thumbnail & blur GPU load.",
       "footer.issues": "Issues",
@@ -505,6 +529,7 @@
   const savedLang = captureMode ? "zh-TW" : localStorage.getItem("legend_lang");
   let currentLang = savedLang && I18N[savedLang] ? savedLang : "zh-TW";
   let currentBrand = "all";
+  let wheelsExpanded = false;
 
   const savedTheme = params.get("theme") || (captureMode ? "dark" : localStorage.getItem("legend_theme"));
   let currentTheme = savedTheme === "light" ? "light" : "dark";
@@ -813,6 +838,12 @@
     updateMockPreview(WHEELS.find((w) => w.file === mockWheelFile) || WHEELS[2]);
     renderMiniGallery();
     window.__renderMiniGallery = renderMiniGallery;
+    window.__applyWheelToHero = (w) => {
+      if (!w || w.isSimple || !w.file) return false;
+      updateMockPreview(w);
+      renderMiniGallery();
+      return true;
+    };
 
     // Flat Minimal Silver RPM Blocks
     const rpmBars = document.getElementById("mock-rpm-bars");
@@ -949,11 +980,38 @@
 
   function renderWheels() {
     const grid = document.getElementById("wheel-grid");
+    const moreWrap = document.getElementById("wheel-more-wrap");
+    const moreBtn = document.getElementById("wheel-more-btn");
     if (!grid) return;
     grid.innerHTML = "";
-    const list = captureMode === "wheels"
-      ? WHEELS.filter((w) => w.featured).slice(0, 12)
-      : (currentBrand === "all" ? WHEELS : WHEELS.filter((w) => w.brand === currentBrand));
+
+    const baseList = currentBrand === "all" ? WHEELS : WHEELS.filter((w) => w.brand === currentBrand);
+    let list;
+    let canToggleMore = false;
+    if (captureMode === "wheels") {
+      list = WHEELS.filter((w) => w.featured).slice(0, 12);
+    } else if (currentBrand === "all" && !wheelsExpanded && baseList.length > 12) {
+      const featured = baseList.filter((w) => w.featured);
+      const rest = baseList.filter((w) => !w.featured && !w.isSimple);
+      list = featured.concat(rest).slice(0, 12);
+      canToggleMore = true;
+    } else {
+      list = baseList;
+      canToggleMore = currentBrand === "all" && baseList.length > 12;
+    }
+
+    if (moreWrap && moreBtn) {
+      if (captureMode || !canToggleMore) {
+        moreWrap.hidden = true;
+      } else {
+        moreWrap.hidden = false;
+        const tpl = wheelsExpanded
+          ? (I18N[currentLang]["wheels.collapse"] || "Collapse")
+          : (I18N[currentLang]["wheels.showAll"] || "Show all {n} wheels");
+        moreBtn.textContent = tpl.replace("{n}", String(WHEELS.length));
+        moreBtn.classList.toggle("expanded", wheelsExpanded);
+      }
+    }
 
     const brandLabelMap = {};
     BRANDS.forEach((b) => {
@@ -961,7 +1019,8 @@
     });
 
     list.forEach((w) => {
-      const card = document.createElement("div");
+      const card = document.createElement("button");
+      card.type = "button";
       card.className = "wheel-card";
       const displayName = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
 
@@ -992,6 +1051,9 @@
       nameEl.textContent = displayName;
 
       card.append(wrap, tag, nameEl);
+      card.addEventListener("click", () => {
+        if (window.__openWheelModal) window.__openWheelModal(w, brandLabelMap[w.brand], displayName);
+      });
       grid.appendChild(card);
     });
   }
@@ -1011,9 +1073,27 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatChangelogLine(text) {
+    const escaped = escapeHtml(text);
+    const withCode = escaped.replace(
+      /(syncThemeColors\(\)|gui\.ini|ui\.onUIFinale|ui\.onExclusiveHUD|version\.json|update_manifest\.json|LEGEND-HUD-CN\.zip|V\d+\.\d+\.\d+(?:\.\d+)?(?:[~-]\d+\.\d+\.\d+(?:\.\d+)?)?)/g,
+      '<code class="cl-code">$1</code>'
+    );
+    return withCode.replace(/「([^」]{1,28})」/g, '「<strong class="cl-em">$1</strong>」');
+  }
+
   function renderChangelog() {
-    const ver = remoteVersion.version || "1.3.7";
-    const date = remoteVersion.date || "2026-12-31";
+    const ver = remoteVersion.version || "1.3.8.4";
+    const date = remoteVersion.date || "2027-01-01";
     const verTag = `V${ver}`;
 
     const heroPill = document.getElementById("hero-version-pill");
@@ -1028,17 +1108,20 @@
     const pkgVer = document.getElementById("bento-pkg-ver");
     if (pkgVer) pkgVer.textContent = `${verTag} · CSP`;
 
+    const footerVer = document.getElementById("footer-ver");
+    if (footerVer) footerVer.textContent = verTag;
+
     const ctaText = document.getElementById("hero-cta-text");
     if (ctaText) {
       const tpl = I18N[currentLang]["hero.ctaPrimary"] || "Download {ver}";
       ctaText.textContent = tpl.replace("{ver}", verTag);
     }
 
-    const badgeTxt = document.getElementById("cl-live-badge-txt");
-    if (badgeTxt) badgeTxt.textContent = `${verTag} · ${date}`;
-
     const title = document.getElementById("cl-latest-title");
-    if (title) title.textContent = `LEGEND HUD ${verTag}`;
+    if (title) title.textContent = verTag;
+
+    const dateEl = document.getElementById("cl-latest-date");
+    if (dateEl) dateEl.textContent = date;
 
     const link = document.getElementById("cl-release-link");
     if (link && remoteVersion.releaseUrl) link.href = remoteVersion.releaseUrl;
@@ -1052,14 +1135,17 @@
       const tipLine = allLines.find((s) => /^(【提醒】|Tip:|Consejo:|Dica:)/i.test(s)) || "";
       const bullets = allLines.filter((s) => s !== tipLine).map((s) => s.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
       if (tipEl) {
-        if (tipLine) {
-          tipEl.textContent = tipLine.replace(/^【提醒】\s*/, "").replace(/^Tip:\s*/i, "");
+        const displayTip = tipLine
+          ? tipLine.replace(/^【提醒】\s*/, "").replace(/^Tip:\s*/i, "")
+          : (I18N[currentLang]["install.s4"] || "");
+        if (displayTip) {
+          tipEl.textContent = displayTip;
           tipEl.hidden = false;
         } else {
           tipEl.hidden = true;
         }
       }
-      listEl.innerHTML = bullets.map((line) => `<li>${line}</li>`).join("");
+      listEl.innerHTML = bullets.map((line) => `<li>${formatChangelogLine(line)}</li>`).join("");
     }
   }
 
@@ -1336,6 +1422,130 @@
     });
   }
 
+  // ===== Steering Wheel Lightbox & Interactive Angle Tester =====
+  function initWheelModal() {
+    const moreBtn = document.getElementById("wheel-more-btn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => {
+        wheelsExpanded = !wheelsExpanded;
+        renderWheels();
+      });
+    }
+
+    const modal = document.getElementById("wheel-modal");
+    const backdrop = document.getElementById("wheel-modal-backdrop");
+    const closeBtn = document.getElementById("wheel-modal-close");
+    const brandEl = document.getElementById("wheel-modal-brand");
+    const nameEl = document.getElementById("wheel-modal-name");
+    const visual = document.getElementById("wheel-modal-visual");
+    const slider = document.getElementById("wheel-angle-slider");
+    const valEl = document.getElementById("wheel-angle-val");
+    const resetBtn = document.getElementById("wheel-angle-reset");
+    const applyBtn = document.getElementById("wheel-apply-btn");
+    if (!modal || !visual) return;
+
+    let activeWheel = null;
+
+    function setAngle(deg) {
+      const a = Math.max(-180, Math.min(180, Number(deg) || 0));
+      if (slider) slider.value = String(a);
+      if (valEl) valEl.textContent = `${a}°`;
+      visual.style.transform = `rotate(${a}deg)`;
+    }
+
+    function openWheelModal(w, brandLabel, displayName) {
+      activeWheel = w;
+      if (brandEl) brandEl.textContent = brandLabel || w.brand;
+      if (nameEl) nameEl.textContent = displayName || "";
+      visual.innerHTML = "";
+      if (w.isSimple) {
+        visual.innerHTML = simpleWheelSvg();
+      } else {
+        const img = document.createElement("img");
+        img.alt = `${brandLabel} ${displayName}`;
+        img.src = `${WHEEL_CDN}${w.file}`;
+        img.onerror = () => {
+          if (!img.dataset.fallback) {
+            img.dataset.fallback = "1";
+            img.src = `${WHEEL_RAW}${w.file}`;
+          }
+        };
+        visual.appendChild(img);
+      }
+      if (applyBtn) {
+        applyBtn.hidden = !!w.isSimple;
+        applyBtn.disabled = false;
+        applyBtn.classList.remove("applied");
+        applyBtn.textContent = I18N[currentLang]["wheels.applyHero"] || "Preview in Hero HUD";
+      }
+      setAngle(0);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeWheelModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (slider) slider.addEventListener("input", () => setAngle(slider.value));
+    if (resetBtn) resetBtn.addEventListener("click", () => setAngle(0));
+    if (applyBtn) {
+      applyBtn.addEventListener("click", () => {
+        if (!activeWheel || activeWheel.isSimple) return;
+        if (window.__applyWheelToHero && window.__applyWheelToHero(activeWheel)) {
+          applyBtn.classList.add("applied");
+          applyBtn.textContent = I18N[currentLang]["wheels.applied"] || "Applied";
+          setTimeout(() => {
+            if (!modal.classList.contains("open")) return;
+            applyBtn.classList.remove("applied");
+            applyBtn.textContent = I18N[currentLang]["wheels.applyHero"] || "Preview in Hero HUD";
+          }, 1600);
+        }
+      });
+    }
+    if (backdrop) backdrop.addEventListener("click", closeWheelModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeWheelModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeWheelModal();
+      }
+    });
+
+    window.__openWheelModal = openWheelModal;
+  }
+
+  // ===== Subtle Bento Switch Toggles & Cursor Spotlight =====
+  function initMicroInteractions() {
+    document.querySelectorAll(".mini-sw").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        sw.classList.toggle("on");
+      });
+    });
+
+    if (captureMode || !window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+
+    function updateSpot(el, e) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+      el.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+    }
+
+    document.querySelectorAll(".nl-card, .video-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => updateSpot(card, e), { passive: true });
+    });
+
+    const wheelGrid = document.getElementById("wheel-grid");
+    if (wheelGrid) {
+      wheelGrid.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".wheel-card");
+        if (card) updateSpot(card, e);
+      }, { passive: true });
+    }
+  }
+
   initStarfield();
   initThemeToggle();
   initHudScale();
@@ -1344,6 +1554,8 @@
   initNavPills();
   initReveal();
   initVideoModal();
+  initWheelModal();
+  initMicroInteractions();
   applyLanguage(currentLang);
   fetchLiveVersion();
 })();
