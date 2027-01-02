@@ -211,6 +211,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "即時同步自 GitHub · 點擊刷新",
+      "stats.starTip": "點亮星標並前往 GitHub 同步你的 Star",
+      "stats.starredTip": "已點亮星標 · 點擊管理或刷新",
+      "stats.dlTip": "GitHub 即時下載總數 · 點擊立即同步",
+      "toast.starOpen": "已點亮星標 · 正在開啟 GitHub 同步你的 Star",
+      "toast.starRemoved": "已取消本機星標狀態",
+      "toast.synced": "已與 GitHub 同步最新數據",
       "toast.download": "已開始下載 · 拖入 Content Manager 即可安裝，更新前建議先儲存佈局",
       "faq.title": "常見問題",
       "faq.sub": "安裝、更新與自訂說明",
@@ -364,6 +370,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "实时同步自 GitHub · 点击刷新",
+      "stats.starTip": "点亮星标并前往 GitHub 同步你的 Star",
+      "stats.starredTip": "已点亮星标 · 点击管理或刷新",
+      "stats.dlTip": "GitHub 实时下载总数 · 点击立即同步",
+      "toast.starOpen": "已点亮星标 · 正在打开 GitHub 同步你的 Star",
+      "toast.starRemoved": "已取消本机星标状态",
+      "toast.synced": "已与 GitHub 同步最新数据",
       "toast.download": "已开始下载 · 拖入 Content Manager 即可安装，更新前建议先保存布局",
       "faq.title": "常见问题",
       "faq.sub": "安装、更新与自定义说明",
@@ -517,6 +529,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "Live from GitHub · Click to refresh",
+      "stats.starTip": "Light up the star and sync it on GitHub",
+      "stats.starredTip": "Starred · Click to manage or sync",
+      "stats.dlTip": "Live GitHub downloads · Click to sync now",
+      "toast.starOpen": "Starred · Opening GitHub to sync your Star",
+      "toast.starRemoved": "Removed local star state",
+      "toast.synced": "Synced latest stats from GitHub",
       "toast.download": "Download started · Drop into Content Manager to install (save your layout first)",
       "faq.title": "FAQ",
       "faq.sub": "Setup, updates & customization",
@@ -670,6 +688,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Скачиваний",
       "stats.liveTip": "Данные GitHub в реальном времени · Нажмите для обновления",
+      "stats.starTip": "Зажгите звезду и подтвердите Star на GitHub",
+      "stats.starredTip": "Звезда отмечена · Нажмите для управления или обновления",
+      "stats.dlTip": "Загрузки с GitHub в реальном времени · Нажмите для синхронизации",
+      "toast.starOpen": "Звезда зажжена · Открываем GitHub для синхронизации Star",
+      "toast.starRemoved": "Локальная отметка звезды снята",
+      "toast.synced": "Данные синхронизированы с GitHub",
       "toast.download": "Загрузка началась · Перетащите архив в Content Manager (сохраните раскладку перед обновлением)",
       "faq.title": "Частые вопросы",
       "faq.sub": "Установка, обновления и настройка",
@@ -1980,101 +2004,246 @@
     });
   }
 
-  // ===== Live GitHub Community Stats (Instant Refresh + Polling + Animated Delta) =====
+  // ===== Live GitHub Community Stats (Animated Star + Rolling Downloads + Auto Sync) =====
   function initCommunityStats() {
     const host = document.getElementById("hero-stats");
     if (!host || captureMode) return;
 
     const CACHE_KEY = "legend_gh_stats_v2";
-    const POLL_MS = 120 * 1000;
-    const VIS_MIN_AGE_MS = 30 * 1000;
-    const MANUAL_THROTTLE_MS = 5 * 1000;
+    const STAR_KEY = "legend_gh_starred_v1";
+    const DL_OPT_KEY = "legend_gh_dl_opt_v1";
+    const POLL_MS = 60 * 1000;
+    const VIS_MIN_AGE_MS = 15 * 1000;
+    const MANUAL_THROTTLE_MS = 3 * 1000;
+    const OPT_TTL_MS = 5 * 60 * 1000;
+    const REPO_URL = `https://github.com/${REPO}`;
 
-    let currentStars = 0;
-    let currentDownloads = 0;
+    const SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
+    const SPARK_DIST = [17, 16, 18, 17, 16, 18];
+    const STAR_ICON_HTML = `<span class="stat-star-wrap" aria-hidden="true"><svg class="stat-star-svg" viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>${SPARK_ANGLES.map((a, i) => `<i class="star-spark" style="--a:${a}deg;--d:${SPARK_DIST[i]}px"></i>`).join("")}</span>`;
+    const DL_ICON_HTML = `<span class="stat-dl-icon" aria-hidden="true"><svg class="stat-dl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span>`;
+
+    let rawStars = 0;
+    let rawDownloads = 0;
+    let shownStars = 0;
+    let shownDownloads = 0;
     let lastFetchTs = 0;
     let inFlight = false;
+    let pendingReturnSync = false;
+
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeJson(key, val) {
+      try {
+        if (val == null) localStorage.removeItem(key);
+        else localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function getStarState() {
+      const s = readJson(STAR_KEY);
+      if (s && s.starred === true) return { starred: true, baseStars: Number(s.baseStars) || 0, ts: Number(s.ts) || 0 };
+      return { starred: false, baseStars: 0, ts: 0 };
+    }
+
+    function getDlOpt() {
+      const o = readJson(DL_OPT_KEY);
+      if (o && Date.now() - (Number(o.ts) || 0) < OPT_TTL_MS && (Number(o.delta) || 0) > 0) {
+        return { delta: Number(o.delta) || 0, baseDl: Number(o.baseDl) || 0, ts: Number(o.ts) || 0 };
+      }
+      return null;
+    }
 
     function formatExact(n) {
       return Number(n || 0).toLocaleString("en-US");
     }
 
-    function animateCount(el, from, to) {
-      if (!el || from === to) return;
-      const start = performance.now();
-      const dur = 450;
-      function step(now) {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const val = Math.round(from + (to - from) * eased);
-        el.textContent = formatExact(val);
-        if (t < 1) requestAnimationFrame(step);
+    function computeDisplay(rStars, rDl) {
+      const st = getStarState();
+      let dStars = rStars;
+      if (st.starred && rStars <= st.baseStars) {
+        dStars = st.baseStars + 1;
       }
-      requestAnimationFrame(step);
+
+      const dlOpt = getDlOpt();
+      let dDl = rDl;
+      if (dlOpt) {
+        if (rDl >= dlOpt.baseDl + dlOpt.delta) {
+          writeJson(DL_OPT_KEY, null);
+        } else {
+          dDl = dlOpt.baseDl + dlOpt.delta;
+        }
+      }
+      return { stars: dStars, downloads: dDl, starred: st.starred };
     }
 
-    function renderStats(stars, downloads, animate = false) {
-      if (!stars && !downloads) return;
-      const prevStars = currentStars;
-      const prevDl = currentDownloads;
-      currentStars = stars;
-      currentDownloads = downloads;
+    function triggerBurst(pill, cls) {
+      if (!pill) return;
+      pill.classList.remove(cls);
+      void pill.offsetWidth;
+      pill.classList.add(cls);
+      clearTimeout(pill._burstTimer);
+      pill._burstTimer = setTimeout(() => pill.classList.remove(cls), 920);
+    }
 
-      const tip = I18N[currentLang]["stats.liveTip"] || "Live from GitHub · Click to refresh";
-      const starsLbl = I18N[currentLang]["stats.stars"] || "Stars";
-      const dlLbl = I18N[currentLang]["stats.downloads"] || "Downloads";
+    function rollNumber(wrapEl, from, to) {
+      if (!wrapEl || from === to) return;
+      const dir = to > from ? "up" : "down";
+      const cur = wrapEl.querySelector(".stat-num-val:not(.is-exit-up):not(.is-exit-down)");
+      if (!cur) return;
 
-      let starValEl = host.querySelector("[data-stat='stars']");
-      let dlValEl = host.querySelector("[data-stat='downloads']");
+      wrapEl.querySelectorAll(".is-exit-up, .is-exit-down").forEach((n) => n.remove());
+      cur.textContent = formatExact(from);
+      const next = document.createElement("strong");
+      next.className = `stat-num-val ${dir === "up" ? "is-enter-up" : "is-enter-down"}`;
+      next.setAttribute("data-stat", cur.getAttribute("data-stat") || "");
+      next.textContent = formatExact(to);
+      cur.classList.add(dir === "up" ? "is-exit-up" : "is-exit-down");
+      wrapEl.appendChild(next);
 
-      if (!starValEl || !dlValEl) {
+      setTimeout(() => {
+        cur.remove();
+        next.classList.remove("is-enter-up", "is-enter-down");
+      }, 480);
+    }
+
+    function getTips(starred) {
+      const dict = I18N[currentLang] || I18N["zh-tw"];
+      return {
+        starTip: starred ? (dict["stats.starredTip"] || dict["stats.liveTip"]) : (dict["stats.starTip"] || dict["stats.liveTip"]),
+        dlTip: dict["stats.dlTip"] || dict["stats.liveTip"],
+        starsLbl: dict["stats.stars"] || "Stars",
+        dlLbl: dict["stats.downloads"] || "Downloads",
+      };
+    }
+
+    function renderStats(rStars, rDl, animate = false) {
+      if (!rStars && !rDl) return;
+      rawStars = rStars;
+      rawDownloads = rDl;
+      const view = computeDisplay(rStars, rDl);
+      const prevS = shownStars;
+      const prevD = shownDownloads;
+      shownStars = view.stars;
+      shownDownloads = view.downloads;
+      const t = getTips(view.starred);
+
+      let starWrap = host.querySelector("[data-stat-wrap='stars']");
+      let dlWrap = host.querySelector("[data-stat-wrap='downloads']");
+
+      if (!starWrap || !dlWrap) {
         const parts = [];
-        if (stars > 0) {
-          parts.push(`<button type="button" class="hero-stat-pill" data-stat-pill="stars" title="${tip}">★ <strong data-stat="stars">${formatExact(stars)}</strong> <span data-stat-lbl="stars">${starsLbl}</span></button>`);
-        }
-        if (downloads > 0) {
-          parts.push(`<button type="button" class="hero-stat-pill" data-stat-pill="downloads" title="${tip}"><i class="stat-live-dot" aria-hidden="true"></i>↓ <strong data-stat="downloads">${formatExact(downloads)}</strong> <span data-stat-lbl="downloads">${dlLbl}</span></button>`);
-        }
-        if (!parts.length) return;
+        parts.push(`<button type="button" class="hero-stat-pill${view.starred ? " is-starred" : ""}" data-stat-pill="stars" aria-pressed="${view.starred ? "true" : "false"}" title="${t.starTip}"><span class="stat-pill-sheen" aria-hidden="true"></span>${STAR_ICON_HTML}<span class="stat-num-wrap" data-stat-wrap="stars"><strong class="stat-num-val" data-stat="stars">${formatExact(view.stars)}</strong></span> <span data-stat-lbl="stars">${t.starsLbl}</span></button>`);
+        parts.push(`<button type="button" class="hero-stat-pill" data-stat-pill="downloads" title="${t.dlTip}"><span class="stat-pill-sheen" aria-hidden="true"></span><i class="stat-live-dot" aria-hidden="true"></i>${DL_ICON_HTML}<span class="stat-num-wrap" data-stat-wrap="downloads"><strong class="stat-num-val" data-stat="downloads">${formatExact(view.downloads)}</strong></span> <span data-stat-lbl="downloads">${t.dlLbl}</span></button>`);
         host.innerHTML = parts.join("");
         host.hidden = false;
         requestAnimationFrame(() => host.classList.add("is-loaded"));
         return;
       }
 
-      if (stars > 0) {
-        const pill = host.querySelector("[data-stat-pill='stars']");
-        if (pill) pill.title = tip;
-        if (animate && stars > prevStars) {
-          animateCount(starValEl, prevStars, stars);
-          if (pill) { pill.classList.remove("is-updated"); void pill.offsetWidth; pill.classList.add("is-updated"); }
+      const starPill = host.querySelector("[data-stat-pill='stars']");
+      const dlPill = host.querySelector("[data-stat-pill='downloads']");
+      if (starPill) {
+        starPill.title = t.starTip;
+        starPill.classList.toggle("is-starred", view.starred);
+        starPill.setAttribute("aria-pressed", view.starred ? "true" : "false");
+        if (animate && view.stars !== prevS) {
+          rollNumber(starWrap, prevS, view.stars);
+          if (view.stars > prevS) triggerBurst(starPill, "is-star-burst");
         } else {
-          starValEl.textContent = formatExact(stars);
+          const el = starWrap.querySelector(".stat-num-val:not(.is-exit-up):not(.is-exit-down)");
+          if (el) el.textContent = formatExact(view.stars);
         }
       }
-      if (downloads > 0) {
-        const pill = host.querySelector("[data-stat-pill='downloads']");
-        if (pill) pill.title = tip;
-        if (animate && downloads > prevDl) {
-          animateCount(dlValEl, prevDl, downloads);
-          if (pill) { pill.classList.remove("is-updated"); void pill.offsetWidth; pill.classList.add("is-updated"); }
+      if (dlPill) {
+        dlPill.title = t.dlTip;
+        if (animate && view.downloads !== prevD) {
+          rollNumber(dlWrap, prevD, view.downloads);
+          if (view.downloads > prevD) triggerBurst(dlPill, "is-dl-burst");
         } else {
-          dlValEl.textContent = formatExact(downloads);
+          const el = dlWrap.querySelector(".stat-num-val:not(.is-exit-up):not(.is-exit-down)");
+          if (el) el.textContent = formatExact(view.downloads);
         }
       }
     }
 
     function refreshLabels() {
-      const tip = I18N[currentLang]["stats.liveTip"] || "Live from GitHub · Click to refresh";
+      const st = getStarState();
+      const t = getTips(st.starred);
       const sLbl = host.querySelector("[data-stat-lbl='stars']");
       const dLbl = host.querySelector("[data-stat-lbl='downloads']");
-      if (sLbl) sLbl.textContent = I18N[currentLang]["stats.stars"] || "Stars";
-      if (dLbl) dLbl.textContent = I18N[currentLang]["stats.downloads"] || "Downloads";
-      host.querySelectorAll(".hero-stat-pill").forEach((p) => { p.title = tip; });
+      const starPill = host.querySelector("[data-stat-pill='stars']");
+      const dlPill = host.querySelector("[data-stat-pill='downloads']");
+      if (sLbl) sLbl.textContent = t.starsLbl;
+      if (dLbl) dLbl.textContent = t.dlLbl;
+      if (starPill) starPill.title = t.starTip;
+      if (dlPill) dlPill.title = t.dlTip;
     }
     window.__refreshStatsLabels = refreshLabels;
 
-    async function fetchLive(force = false) {
+    function handleStarClick() {
+      const dict = I18N[currentLang] || I18N["zh-tw"];
+      const st = getStarState();
+      const starPill = host.querySelector("[data-stat-pill='stars']");
+      const starWrap = host.querySelector("[data-stat-wrap='stars']");
+
+      if (!st.starred) {
+        const base = rawStars;
+        writeJson(STAR_KEY, { starred: true, baseStars: base, ts: Date.now() });
+        const prev = shownStars;
+        shownStars = base + 1;
+        if (starPill) {
+          starPill.classList.add("is-starred");
+          starPill.setAttribute("aria-pressed", "true");
+          starPill.title = getTips(true).starTip;
+          triggerBurst(starPill, "is-star-burst");
+        }
+        rollNumber(starWrap, prev, shownStars);
+        if (window.__showSiteToast) window.__showSiteToast(dict["toast.starOpen"] || "Starred · Opening GitHub", "gold");
+        pendingReturnSync = true;
+        setTimeout(() => {
+          window.open(REPO_URL, "_blank", "noopener,noreferrer");
+        }, 520);
+      } else if (rawStars <= st.baseStars) {
+        writeJson(STAR_KEY, null);
+        const prev = shownStars;
+        shownStars = rawStars;
+        if (starPill) {
+          starPill.classList.remove("is-starred");
+          starPill.setAttribute("aria-pressed", "false");
+          starPill.title = getTips(false).starTip;
+        }
+        rollNumber(starWrap, prev, shownStars);
+        if (window.__showSiteToast) window.__showSiteToast(dict["toast.starRemoved"] || "Removed star state");
+      } else {
+        if (starPill) triggerBurst(starPill, "is-star-burst");
+        pendingReturnSync = true;
+        fetchLive(true);
+        window.open(REPO_URL, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function bumpDownload() {
+      const opt = getDlOpt();
+      const nextDelta = (opt ? opt.delta : 0) + 1;
+      const base = opt ? opt.baseDl : rawDownloads;
+      writeJson(DL_OPT_KEY, { delta: nextDelta, baseDl: base, ts: Date.now() });
+      const prev = shownDownloads;
+      shownDownloads = base + nextDelta;
+      const dlPill = host.querySelector("[data-stat-pill='downloads']");
+      const dlWrap = host.querySelector("[data-stat-wrap='downloads']");
+      if (dlPill) triggerBurst(dlPill, "is-dl-burst");
+      rollNumber(dlWrap, prev, shownDownloads);
+    }
+
+    async function fetchLive(force = false, notify = false) {
       if (inFlight) return;
       if (force && Date.now() - lastFetchTs < MANUAL_THROTTLE_MS) return;
       inFlight = true;
@@ -2091,8 +2260,12 @@
           ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
           : 0;
         lastFetchTs = Date.now();
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: lastFetchTs, stars, downloads }));
+        writeJson(CACHE_KEY, { ts: lastFetchTs, stars, downloads });
         renderStats(stars, downloads, true);
+        if (notify && window.__showSiteToast) {
+          const dict = I18N[currentLang] || I18N["zh-tw"];
+          window.__showSiteToast(dict["toast.synced"] || "Synced with GitHub");
+        }
       } catch (_) {
         // Keep last cached values silently on rate limit or offline
       } finally {
@@ -2100,41 +2273,51 @@
       }
     }
 
-    // Show cached real values immediately for zero-flicker paint, then live fetch right away
-    try {
-      const cachedRaw = localStorage.getItem(CACHE_KEY);
-      if (cachedRaw) {
-        const cached = JSON.parse(cachedRaw);
-        if (cached && (cached.stars > 0 || cached.downloads > 0)) {
-          renderStats(Number(cached.stars) || 0, Number(cached.downloads) || 0, false);
-        }
-      }
-    } catch (_) {}
-
+    // Immediate zero-flicker paint from cache, then fresh live sync
+    const cached = readJson(CACHE_KEY);
+    if (cached && (cached.stars > 0 || cached.downloads > 0)) {
+      renderStats(Number(cached.stars) || 0, Number(cached.downloads) || 0, false);
+    }
     fetchLive(false);
 
-    // Click pill to manually refresh (throttled)
     host.addEventListener("click", (e) => {
-      if (e.target.closest(".hero-stat-pill")) fetchLive(true);
+      const starPill = e.target.closest("[data-stat-pill='stars']");
+      if (starPill) {
+        handleStarClick();
+        return;
+      }
+      const dlPill = e.target.closest("[data-stat-pill='downloads']");
+      if (dlPill) {
+        triggerBurst(dlPill, "is-dl-burst");
+        fetchLive(true, true);
+      }
     });
 
-    // Periodic silent polling while tab is visible
+    // Silent auto-polling every 60s while tab is visible
     setInterval(() => {
       if (document.visibilityState === "visible") fetchLive(false);
     }, POLL_MS);
 
-    // Sync when returning to the tab
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Date.now() - lastFetchTs > VIS_MIN_AGE_MS) {
+    // Sync promptly when returning from GitHub or switching back to tab
+    function onReturn() {
+      if (document.visibilityState !== "visible") return;
+      if (pendingReturnSync) {
+        pendingReturnSync = false;
+        fetchLive(false);
+      } else if (Date.now() - lastFetchTs > VIS_MIN_AGE_MS) {
         fetchLive(false);
       }
-    });
+    }
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
 
-    // Re-check right after clicking any release zip download link
+    // Instant rolling feedback + staged live reconciliation when clicking any download link
     document.querySelectorAll('a[href*="LEGEND-HUD-CN.zip"]').forEach((link) => {
       link.addEventListener("click", () => {
+        bumpDownload();
         setTimeout(() => fetchLive(false), 4000);
-        setTimeout(() => fetchLive(false), 10000);
+        setTimeout(() => fetchLive(false), 12000);
+        setTimeout(() => fetchLive(false), 25000);
       });
     });
   }
@@ -2192,19 +2375,21 @@
       }
     }
 
-    function showToast() {
-      if (txtEl && I18N[currentLang]["toast.download"]) {
-        txtEl.textContent = I18N[currentLang]["toast.download"];
+    function showToast(msg, variant) {
+      if (txtEl) {
+        txtEl.textContent = msg || I18N[currentLang]["toast.download"] || "";
       }
+      toast.classList.toggle("is-gold", variant === "gold");
       toast.classList.add("open");
       toast.setAttribute("aria-hidden", "false");
       if (timer) clearTimeout(timer);
-      timer = setTimeout(hideToast, 4500);
+      timer = setTimeout(hideToast, 4200);
     }
 
+    window.__showSiteToast = showToast;
     toast.addEventListener("click", hideToast);
     document.querySelectorAll('a[href*="LEGEND-HUD-CN.zip"]').forEach((link) => {
-      link.addEventListener("click", showToast);
+      link.addEventListener("click", () => showToast(I18N[currentLang]["toast.download"]));
     });
   }
 
