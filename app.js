@@ -16,7 +16,7 @@
 
   // ===== Exact 33 Built-in Wheels from wheelCatalog.lua =====
   const BRANDS = [
-    { id: "all", label: { "zh-TW": "全部", "zh-CN": "全部", en: "All" } },
+    { id: "all", label: { "zh-TW": "全部", "zh-CN": "全部", en: "All", ru: "Все" } },
     { id: "moza", label: "Moza" },
     { id: "simagic", label: "Simagic" },
     { id: "conspit", label: "Conspit" },
@@ -27,11 +27,11 @@
     { id: "asetek", label: "Asetek" },
     { id: "cubecontrols", label: "Cube Controls" },
     { id: "gsi", label: "GSI" },
-    { id: "classic", label: { "zh-TW": "經典", "zh-CN": "经典", en: "Classic" } },
+    { id: "classic", label: { "zh-TW": "經典", "zh-CN": "经典", en: "Classic", ru: "Классика" } },
   ];
 
   const WHEELS = [
-    { file: "", name: { "zh-TW": "簡約向量", "zh-CN": "简约矢量", en: "Simple Vector" }, brand: "classic", isSimple: true },
+    { file: "", name: { "zh-TW": "簡約向量", "zh-CN": "简约矢量", en: "Simple Vector", ru: "Векторный" }, brand: "classic", isSimple: true },
     { file: "Iracing.png", name: "iRacing", brand: "classic" },
     { file: "Moza/MOZA_FSR2.png", name: "FSR2", brand: "moza", featured: true },
     { file: "Moza/MOZA_KS_Pro.png", name: "KS Pro", brand: "moza" },
@@ -84,25 +84,29 @@
       "zh-TW": ["踏板遙測", "獨立轉速燈", "獨立方向盤", "獨立油量", "獨立煞車比", "圈速計時", "即時時間差", "輪胎狀態", "車損示意圖", "燃油計算"],
       "zh-CN": ["踏板遥测", "独立转速灯", "独立方向盘", "独立油量", "独立刹车比", "圈速计时", "实时时间差", "轮胎状态", "车损示意图", "燃油计算"],
       en: ["Pedals", "RPM Lights", "Wheel", "Fuel Pill", "Brake Bias", "Lap Timing", "Delta Bar", "Tyres", "Damage", "Fuel Calc"],
+      ru: ["Педали", "Лампы оборотов", "Отдельный руль", "Топливо", "Баланс тормозов", "Время круга", "Дельта", "Шины", "Повреждения", "Расчёт топлива"],
     },
     race: {
       "zh-TW": ["排行榜", "相對間距", "進站 MFD", "進站策略", "維修區限速", "賽事提示", "發車燈"],
       "zh-CN": ["排行榜", "相对间距", "进站 MFD", "进站策略", "维修区限速", "赛事提示", "发车灯"],
       en: ["Leaderboard", "Relatives", "Pit MFD", "Pit Strategy", "Pit Limiter", "Race Toast", "Start Lights"],
+      ru: ["Таблица лидеров", "Интервалы", "MFD пит-стопа", "Стратегия пита", "Пит-лейн", "События сессии", "Стартовые огни"],
     },
     awareness: {
       "zh-TW": ["賽道地圖", "局部小地圖", "盲區雷達", "快車提醒", "賽旗提示", "彎道提示"],
       "zh-CN": ["赛道地图", "局部小地图", "盲区雷达", "快车提醒", "赛旗提示", "弯道提示"],
       en: ["Track Map", "Mini Map", "Radar", "Fast Car Alert", "Race Flags", "Corner Hints"],
+      ru: ["Карта трассы", "Мини-карта", "Радар", "Быстрые машины", "Флаги", "Повороты"],
     },
     utility: {
       "zh-TW": ["天氣與耐力", "狀態膠囊條", "回放控制條"],
       "zh-CN": ["天气与耐力", "状态胶囊条", "回放控制条"],
       en: ["Weather & Stint", "Status Capsule", "Replay Bar"],
+      ru: ["Погода и стинт", "Статус-бар", "Панель повтора"],
     },
   };
 
-  const LANG_SHORT = { "zh-TW": "繁中", "zh-CN": "简中", en: "EN" };
+  const LANG_SHORT = { "zh-TW": "繁中", "zh-CN": "简中", en: "EN", ru: "RU" };
 
   const I18N = {
     "zh-TW": {
@@ -200,7 +204,7 @@
       "bento.c4Title": "開箱即用",
       "bento.c4Desc": "拖入 Content Manager 安裝，支援配置匯入匯出。",
       "bento.c4Link": "下載最新版 →",
-      "bento.langChip": "5 種語言",
+      "bento.langChip": "6 種語言",
       "bento.langVal": "繁體中文",
       "bento.builtin": "內建",
       "mock.themeTip": "點擊切換 7 套主題",
@@ -353,7 +357,7 @@
       "bento.c4Title": "开箱即用",
       "bento.c4Desc": "拖入 Content Manager 安装，支持配置导入导出。",
       "bento.c4Link": "下载最新版 →",
-      "bento.langChip": "5 种语言",
+      "bento.langChip": "6 种语言",
       "bento.langVal": "简体中文",
       "bento.builtin": "内置",
       "mock.themeTip": "点击切换 7 套主题",
@@ -506,7 +510,7 @@
       "bento.c4Title": "Ready to install",
       "bento.c4Desc": "Drop into Content Manager with clipboard profile sharing.",
       "bento.c4Link": "Download latest →",
-      "bento.langChip": "5 languages",
+      "bento.langChip": "6 languages",
       "bento.langVal": "English",
       "bento.builtin": "Built-in",
       "mock.themeTip": "Click to cycle 7 presets",
@@ -564,6 +568,159 @@
       "footer.colProject": "Project",
       "footer.colCredits": "Credits",
     },
+    ru: {
+      "meta.title": "LEGEND HUD — Кастомный HUD для Assetto Corsa",
+      "nav.home": "Главная",
+      "nav.features": "Функции",
+      "nav.video": "Видео",
+      "nav.wheels": "Рули",
+      "nav.changelog": "Обновления",
+      "nav.download": "Скачать",
+      "hero.title": "Чистая телеметрия<br />на каждом круге",
+      "hero.desc": "Кастомный HUD для Assetto Corsa (CSP): <strong>26 независимых окон</strong>, <strong>46 рулей</strong> и <strong>обновления прямо в игре</strong>.",
+      "hero.devBadge": "ПРЕВЬЮ",
+      "hero.devNote": "Ранняя версия в разработке — возможны редкие баги, спасибо за обратную связь.",
+      "hero.ctaPrimary": "Скачать {ver}",
+      "hero.ctaSecondary": "GitHub",
+      "mock.navGeneral": "Общие",
+      "mock.navTheme": "Темы и события",
+      "mock.navChangelog": "Список изменений",
+      "mock.grpDriving": "Пилотаж",
+      "mock.grpRace": "Гонка",
+      "mock.navPedals": "Педали",
+      "mock.navLaps": "Круги",
+      "mock.navDelta": "Дельта",
+      "mock.navTyres": "Шины",
+      "mock.navDamage": "Повреждения",
+      "mock.navFuel": "Топливо",
+      "mock.navLB": "Лидеры",
+      "mock.navRel": "Интервалы",
+      "mock.navFlags": "Флаги",
+      "mock.navLights": "Огни старта",
+      "mock.navToast": "События",
+      "mock.navAlert": "Быстрые авто",
+      "mock.navPit": "Стратегия",
+      "mock.navPitLane": "Пит-лейн",
+      "mock.navReplay": "Повтор",
+      "mock.layoutEdit": "Режим раскладки",
+      "mock.profile": "Профиль 1",
+      "mock.recenter": "По центру",
+      "mock.resetDefault": "Сброс",
+      "mock.enableWin": "Включить окно",
+      "mock.scale": "Масштаб",
+      "mock.secSteering": "Руль и приборы",
+      "mock.gear": "Передача",
+      "mock.speed": "Скорость",
+      "mock.noAbs": "У машины нет ABS",
+      "mock.wheel": "Руль",
+      "mock.uploadWheel": "Загрузить руль",
+      "mock.secOthers": "Прочее",
+      "mock.fuel": "Топливо",
+      "mock.posBR": "Снизу справа",
+      "mock.posBL": "Снизу слева",
+      "mock.bb": "Баланс тормозов",
+      "mock.tc": "Трекшн-контроль",
+      "mock.noTc": "У машины нет TC",
+      "mock.noDrs": "У машины нет DRS",
+      "mock.throttle": "Газ",
+      "mock.brake": "Тормоз",
+      "mock.clutch": "Сцепление",
+      "mock.handbrake": "Ручник",
+      "mock.pct": "Проценты на педалях",
+      "mock.limits": "Линии лимитов",
+      "mock.ffb": "Полоса клиппинга FFB",
+      "mock.assist": "Подсветка ABS/TC",
+      "mock.rpmPos": "Позиция",
+      "mock.rpmPosVal": "Сверху во всю ширину",
+      "mock.rpmType": "Стиль",
+      "mock.rpmTypeVal": "Наклонные блоки",
+      "mock.rpmPreset": "Цветовая схема",
+      "mock.rpmPresetVal": "Минимал серебро",
+      "bento.heading": "Обзор",
+      "bento.colMain": "ОСНОВНОЕ",
+      "bento.colRace": "ГОНКА",
+      "bento.r1": "Телеметрия педалей",
+      "bento.r2": "Отдельные лампы RPM",
+      "bento.r3": "Нагрузка на шины",
+      "bento.r4": "Таблица лидеров",
+      "bento.r4b": "Интервалы",
+      "bento.r5": "Радар слепых зон",
+      "bento.r6": "MFD пит-стопа",
+      "bento.r7": "Общий масштаб",
+      "bento.r8": "Язык",
+      "bento.r9": "Профиль раскладки",
+      "bento.r10": "Карта трассы",
+      "bento.r11": "Панель повтора",
+      "bento.c1Title": "26 окон в одном меню",
+      "bento.c1Desc": "Включайте, масштабируйте и свободно двигайте каждый виджет телеметрии, стратегии и карты.",
+      "bento.c1Link": "Список модулей →",
+      "bento.c2Title": "Обновления прямо в игре",
+      "bento.c2Desc": "Автоматическая проверка версий с выбором обновить или пропустить. Ваши файлы не затираются.",
+      "bento.c2Link": "Открыть version.json ↗",
+      "bento.c3Title": "Галерея рулей",
+      "bento.c3Desc": "46 прозрачных PNG-рулей и поддержка своей папки Custom.",
+      "bento.c3Link": "Смотреть все →",
+      "bento.c4Title": "Готово к установке",
+      "bento.c4Desc": "Перетащите архив в Content Manager — настройка занимает минуту.",
+      "bento.c4Link": "Скачать последнюю →",
+      "bento.langChip": "6 языков",
+      "bento.langVal": "Русский",
+      "bento.builtin": "Встроен",
+      "mock.themeTip": "Нажмите для смены 7 тем",
+      "stats.stars": "Stars",
+      "stats.downloads": "Скачиваний",
+      "stats.liveTip": "Данные GitHub в реальном времени · Нажмите для обновления",
+      "toast.download": "Загрузка началась · Перетащите архив в Content Manager (сохраните раскладку перед обновлением)",
+      "faq.title": "Частые вопросы",
+      "faq.sub": "Установка, обновления и настройка",
+      "faq.q1": "Какая минимальная версия CSP нужна?",
+      "faq.a1": "Рекомендуется <strong>CSP 0.2.0 или новее</strong> для поддержки Lua-приложений и размытия. Если окна не появляются, проверьте, что в Content Manager включены Lua Apps.",
+      "faq.q2": "Обновление в игре сотрёт мои рули или раскладку?",
+      "faq.a2": "Нет. Инкрементальное обновление автоматически пропускает <code>Custom/</code> и <code>trackSections/</code>. Перед обновлением всё равно советуем сохранить профиль.",
+      "faq.q3": "Как добавить свой руль в галерею?",
+      "faq.a3": "Нажмите «Загрузить руль» в настройках педалей или поместите прозрачный PNG в папку <code>assets/pedals/wheels/Custom/</code>.",
+      "faq.q4": "Что делать, если окно ушло за экран?",
+      "faq.a4": "Нажмите «По центру» в правом верхнем углу нужной вкладки или включите «Режим раскладки», чтобы вернуть виджет.",
+      "video.title": "Видеообзор",
+      "video.subtitle": "Полный геймплей и обзор интерфейса LEGEND HUD V1.3.6 · 2K 60FPS",
+      "video.c1": "Полный обзор LEGEND HUD V1.3.6",
+      "video.c2": "Стартовые огни и телеметрия F1",
+      "video.c3": "Новая боковая панель и 46 рулей",
+      "video.c4": "Решётка Spa и панель повтора",
+      "video.openBili": "Смотреть 2K60 на Bilibili ↗",
+      "wheels.title": "Галерея рулей",
+      "wheels.subtitle": "46 прозрачных PNG-рулей в комплекте и поддержка папки Custom.",
+      "wheels.showAll": "Показать все {n} рулей",
+      "wheels.collapse": "Свернуть",
+      "wheels.angle": "Угол поворота",
+      "wheels.resetAngle": "В центр",
+      "wheels.applyHero": "Примерить в превью",
+      "wheels.applied": "Применено",
+      "info.heading": "Модули и обновления",
+      "info.sub": "26 независимых окон и инкрементальные обновления в один клик.",
+      "mod.heading": "26 независимых окон",
+      "mod.meta": "4 группы · Свободная раскладка",
+      "mod.g1": "Пилотаж и телеметрия",
+      "mod.g2": "Гонка и стратегия",
+      "mod.g3": "Карта и оповещения",
+      "mod.g4": "Среда и ассистенты",
+      "install.title": "Установка",
+      "install.s1": "Скачайте свежий <a href=\"https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip\" class=\"install-zip-link\">LEGEND-HUD-CN.zip</a> (нужен CSP).",
+      "install.s2": "Перетащите в Content Manager или распакуйте в корневую папку AC.",
+      "install.s3": "На трассе откройте LEGEND Settings на правой панели приложений.",
+      "install.s4": "Совет: сохраните или экспортируйте раскладку в Общие → Профили перед обновлением.",
+      "cl.title": "Обновления",
+      "cl.fullLog": "Весь список ↗",
+      "cl.viewRelease": "Release ↗",
+      "cl.v138": "Нативное управление повтором AC, отдельная мини-карта, модульные педали и меню из 4 групп.",
+      "cl.v136": "Добавлена светлая тема «Чистый белый» и расширена галерея до 46 рулей.",
+      "cl.v137": "Исправлена тряска на паузе и порядок позиций в повторе, снижена нагрузка на GPU.",
+      "footer.issues": "Баг-репорт",
+      "footer.credits": "Благодарности: CHN HUD (CH & CN) · CMRT Essential / Complete HUD (CMRT Group).",
+      "footer.colNav": "Навигация",
+      "footer.colProject": "Проект",
+      "footer.colCredits": "Благодарности",
+    },
   };
 
   let remoteVersion = {
@@ -574,6 +731,7 @@
       "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 徹底修復「LEGEND 高級抽屜 ↔ 原生側邊列」切換崩潰問題（修復 syncThemeColors() 前向引用 nil 崩潰），並移除 gui.ini 寫盤副作用避免觸發 CSP 反覆重載。\n2. LEGEND 高級抽屜在 ui.onUIFinale 最頂層繪製並增加同幀防重繪保護；ui.onExclusiveHUD 乾淨接管原生側欄與回放底欄攔截。\n3. 含 V1.3.8.1~1.3.8.2 全部修復：純白淺色主題高對比度、回放幀率與 CPU 大幅最佳化、回放控制條新增「儲存」按鈕。",
       "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 彻底修复「LEGEND 高级抽屉 ↔ 原生侧边栏」切换崩溃问题（修复 syncThemeColors() 前向引用 nil 崩溃），并移除 gui.ini 写盘副作用避免触发 CSP 反复重载。\n2. LEGEND 高级抽屉在 ui.onUIFinale 最顶层绘制并增加同帧防重绘保护；ui.onExclusiveHUD 干净接管原生侧栏与回放底栏拦截。\n3. 含 V1.3.8.1~1.3.8.2 全部修复：纯白浅色主题高对比度、回放帧率与 CPU 大幅优化、回放控制条新增「保存」按钮。",
       en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Fixed the crash breaking LEGEND Luxury Drawer (forward-reference nil in syncThemeColors()) and removed gui.ini write side effects to prevent CSP reloads.\n2. Drawer renders on top via ui.onUIFinale with same-frame deduplication while ui.onExclusiveHUD cleanly handles native taskbar and replay bar toggling.\n3. Includes all V1.3.8.1-1.3.8.2 fixes: light-theme contrast, major replay FPS/CPU optimization, and Save Replay button.",
+      ru: "Совет: сохраните или экспортируйте текущую раскладку в Общие → Профили перед обновлением.\n1. Исправлен сбой при переключении между панелью LEGEND и стандартной панелью AC, а также убраны лишние записи в gui.ini.\n2. Панель LEGEND стабильно рисуется поверх через ui.onUIFinale, а ui.onExclusiveHUD чисто управляет стандартными панелями.\n3. Включает улучшения V1.3.8.1-1.3.8.2: контраст светлой темы, оптимизация FPS/CPU в повторах и кнопка сохранения.",
     },
   };
 
@@ -949,13 +1107,13 @@
 
     // All 7 Real Theme Presets from menuTheme.lua (including Neverlose White "snow")
     const THEMES = [
-      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#090c14", sb: "#0d121c", cd: "#10141e", ct: "#161b26", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian" } },
-      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#f4f6fb", sb: "#ebeef5", cd: "#ffffff", ct: "#eef1f7", label: { "zh-TW": "純淨白", "zh-CN": "纯净白", en: "Pure White" } },
-      { ac: "#e5484d", rgb: "229, 72, 77", bg: "#0c0d10", sb: "#090a0d", cd: "#131419", ct: "#191a21", label: { "zh-TW": "碳黑緋紅", "zh-CN": "碳黑绯红", en: "Crimson" } },
-      { ac: "#2ad89e", rgb: "42, 216, 158", bg: "#090f11", sb: "#070c0e", cd: "#0e171a", ct: "#131e22", label: { "zh-TW": "暗夜翡翠", "zh-CN": "暗夜翡翠", en: "Emerald" } },
-      { ac: "#38bdf8", rgb: "56, 189, 248", bg: "#12151d", sb: "#0e1118", cd: "#191d28", ct: "#1f2432", label: { "zh-TW": "極地岩灰", "zh-CN": "极地岩灰", en: "Arctic" } },
-      { ac: "#9b6bff", rgb: "155, 107, 255", bg: "#0c0a13", sb: "#09080f", cd: "#13101e", ct: "#191528", label: { "zh-TW": "星雲幻紫", "zh-CN": "星云幻紫", en: "Violet" } },
-      { ac: "#f59e0b", rgb: "245, 158, 11", bg: "#0e0d0b", sb: "#0b0a09", cd: "#161411", ct: "#1d1a16", label: { "zh-TW": "黑金琥珀", "zh-CN": "黑金琥珀", en: "Amber" } },
+      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#090c14", sb: "#0d121c", cd: "#10141e", ct: "#161b26", label: { "zh-TW": "深曜藍", "zh-CN": "深曜蓝", en: "Obsidian", ru: "Обсидиан" } },
+      { ac: "#4c76f5", rgb: "76, 118, 245", bg: "#f4f6fb", sb: "#ebeef5", cd: "#ffffff", ct: "#eef1f7", label: { "zh-TW": "純淨白", "zh-CN": "纯净白", en: "Pure White", ru: "Чистый белый" } },
+      { ac: "#e5484d", rgb: "229, 72, 77", bg: "#0c0d10", sb: "#090a0d", cd: "#131419", ct: "#191a21", label: { "zh-TW": "碳黑緋紅", "zh-CN": "碳黑绯红", en: "Crimson", ru: "Карбон-красный" } },
+      { ac: "#2ad89e", rgb: "42, 216, 158", bg: "#090f11", sb: "#070c0e", cd: "#0e171a", ct: "#131e22", label: { "zh-TW": "暗夜翡翠", "zh-CN": "暗夜翡翠", en: "Emerald", ru: "Изумруд" } },
+      { ac: "#38bdf8", rgb: "56, 189, 248", bg: "#12151d", sb: "#0e1118", cd: "#191d28", ct: "#1f2432", label: { "zh-TW": "極地岩灰", "zh-CN": "极地岩灰", en: "Arctic", ru: "Арктик" } },
+      { ac: "#9b6bff", rgb: "155, 107, 255", bg: "#0c0a13", sb: "#09080f", cd: "#13101e", ct: "#191528", label: { "zh-TW": "星雲幻紫", "zh-CN": "星云幻紫", en: "Violet", ru: "Фиолет" } },
+      { ac: "#f59e0b", rgb: "245, 158, 11", bg: "#0e0d0b", sb: "#0b0a09", cd: "#161411", ct: "#1d1a16", label: { "zh-TW": "黑金琥珀", "zh-CN": "黑金琥珀", en: "Amber", ru: "Янтарь" } },
     ];
     let themeIdx = currentTheme === "light" ? 1 : 0;
     const tiltEl = document.getElementById("hud-tilt");
@@ -1353,14 +1511,14 @@
     const tipEl = document.getElementById("cl-tip-bar");
     const listEl = document.getElementById("cl-notes-list");
     if (listEl) {
-      const key = currentLang === "zh-TW" ? "zh-tw" : (currentLang === "zh-CN" ? "zh-cn" : "en");
-      const raw = (remoteVersion.notes && (remoteVersion.notes[key] || remoteVersion.notes["zh-tw"] || remoteVersion.notes.en)) || "";
+      const key = currentLang === "zh-TW" ? "zh-tw" : (currentLang === "zh-CN" ? "zh-cn" : (currentLang === "ru" ? "ru" : "en"));
+      const raw = (remoteVersion.notes && (remoteVersion.notes[key] || remoteVersion.notes.en || remoteVersion.notes["zh-tw"])) || "";
       const allLines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-      const tipLine = allLines.find((s) => /^(【提醒】|Tip:|Consejo:|Dica:)/i.test(s)) || "";
+      const tipLine = allLines.find((s) => /^(【提醒】|Tip:|Consejo:|Dica:|Совет:)/i.test(s)) || "";
       const bullets = allLines.filter((s) => s !== tipLine).map((s) => s.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
       if (tipEl) {
         const displayTip = tipLine
-          ? tipLine.replace(/^【提醒】\s*/, "").replace(/^Tip:\s*/i, "")
+          ? tipLine.replace(/^【提醒】\s*/, "").replace(/^(Tip|Совет):\s*/i, "")
           : (I18N[currentLang]["install.s4"] || "");
         if (displayTip) {
           tipEl.textContent = displayTip;
@@ -1376,9 +1534,10 @@
   function applyLanguage(lang) {
     currentLang = I18N[lang] ? lang : "zh-TW";
     if (!captureMode) localStorage.setItem("legend_lang", currentLang);
-    document.documentElement.lang = currentLang === "zh-TW" ? "zh-Hant" : (currentLang === "zh-CN" ? "zh-Hans" : "en");
+    document.documentElement.lang = currentLang === "zh-TW" ? "zh-Hant" : (currentLang === "zh-CN" ? "zh-Hans" : (currentLang === "ru" ? "ru" : "en"));
     document.body.classList.toggle("lang-zh-CN", currentLang === "zh-CN");
     document.body.classList.toggle("lang-zh-TW", currentLang === "zh-TW");
+    document.body.classList.toggle("lang-ru", currentLang === "ru");
 
     const curLbl = document.getElementById("lang-current");
     if (curLbl) curLbl.textContent = LANG_SHORT[currentLang] || "繁中";
