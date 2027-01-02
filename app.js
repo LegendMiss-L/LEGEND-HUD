@@ -1393,8 +1393,9 @@
     });
   }
 
-  // ===== Sliding Navbar Active Pill & Scroll Spy =====
+  // ===== Sliding Navbar Active Pill (Hover Tracking + Scroll Spy) =====
   function initNavPills() {
+    const navWrap = document.getElementById("nav-pills");
     const pills = Array.from(document.querySelectorAll(".nav-pill"));
     const indicator = document.getElementById("nav-pill-indicator");
     const logo = document.querySelector(".nav-logo");
@@ -1402,13 +1403,20 @@
 
     const sectionIds = pills.map((p) => (p.getAttribute("href") || "").replace(/^#/, "")).filter(Boolean);
     let activeNavId = sectionIds[0] || "hero";
+    let hoveredEl = null;
     let lockUntil = 0;
 
+    function moveIndicatorTo(el) {
+      if (!el) return;
+      indicator.style.width = `${el.offsetWidth}px`;
+      indicator.style.transform = `translateX(${el.offsetLeft}px)`;
+    }
+
     function syncIndicator() {
-      const activeEl = pills.find((p) => p.dataset.navId === activeNavId || p.getAttribute("href") === `#${activeNavId}`) || pills[0];
-      if (!activeEl) return;
-      indicator.style.width = `${activeEl.offsetWidth}px`;
-      indicator.style.transform = `translateX(${activeEl.offsetLeft}px)`;
+      const target = hoveredEl
+        || pills.find((p) => p.dataset.navId === activeNavId || p.getAttribute("href") === `#${activeNavId}`)
+        || pills[0];
+      moveIndicatorTo(target);
     }
 
     function setActiveNav(id) {
@@ -1424,11 +1432,32 @@
     pills.forEach((p) => {
       const pid = (p.getAttribute("href") || "").replace(/^#/, "");
       p.dataset.navId = pid;
+      p.addEventListener("mouseenter", () => {
+        hoveredEl = p;
+        moveIndicatorTo(p);
+      });
+      p.addEventListener("focus", () => {
+        hoveredEl = p;
+        moveIndicatorTo(p);
+      });
       p.addEventListener("click", () => {
         lockUntil = Date.now() + 750;
         setActiveNav(pid);
       });
     });
+
+    if (navWrap) {
+      navWrap.addEventListener("mouseleave", () => {
+        hoveredEl = null;
+        syncIndicator();
+      });
+      navWrap.addEventListener("focusout", (e) => {
+        if (!navWrap.contains(e.relatedTarget)) {
+          hoveredEl = null;
+          syncIndicator();
+        }
+      });
+    }
 
     if (logo) {
       logo.addEventListener("click", () => {
