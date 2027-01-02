@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest">
-    <img src="https://img.shields.io/badge/Version-V1.3.9-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.3.9" />
+    <img src="https://img.shields.io/badge/Version-V1.4.0-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.4.0" />
   </a>
   <img src="https://img.shields.io/badge/Assetto%20Corsa-CSP%200.2%2B-171b26?style=flat-square&labelColor=0a0b0f" alt="Assetto Corsa CSP" />
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases">
@@ -21,7 +21,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://space.bilibili.com/589112310">Bilibili</a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.9</a>
+  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.4.0</a>
   &nbsp;&middot;&nbsp;
   <a href="./CHANGELOG.md">更新紀錄</a>
   &nbsp;&middot;&nbsp;
@@ -86,13 +86,23 @@
 
 ## 近期版本
 
-### V1.3.9 · `2027-01-02`
+### V1.4.0 · `2027-01-02`
+
+- **燃油計算系統全面重構**：僅採納完整有效飛行圈（跑滿 85% 里程、無進站/加油/瞬移，支援發車首圈），鎖定玩家自身車輛防止觀戰清空紀錄，修復限時賽向上取整與小油箱誤報警。
+- **國內外免 VPN 7 路競速熱更新**：內建 `gh-proxy` / `Gcore` / `Fastly` / `Cloudflare` 多路節點與最快鏡像記憶，支援清單撕裂自動回退 `@main` 自癒與單檔案自動重試。
+- **CSP 0.3.x 相容性加固**：補齊根目錄 `icon.png` 與 `[CORE] LAZY=NONE`，加固啟動判空與鉤子註冊防護，杜絕新版 CSP 安裝後無圖示或未啟用。
+- **永久固定應用名 `LEGEND HUD`**：從本版起後續升級不再改變視窗前綴，徹底告別升級後 26 個視窗佈局重置。
+
+<details>
+<summary><strong>V1.3.9</strong> · 2027-01-02 — 6 語言俄語支援、選單質感與微動效升級</summary>
 
 - **全面支援俄語（6 語言完整覆蓋）**：新增全套俄語譯文、設定搜尋關鍵詞及 55 個 AC 常用應用俄語名稱。
 - **設定選單材質與微動效全面升級**：重製玻璃高光邊緣、雙層陰影、Montserrat 品牌標題、`quart-out` 緩動及無縫行內方案重新命名。
 - **純白淺色主題全鏈路精修**：修復轉速燈預覽、側欄與取色器對比度，全域消除異常紅色輸入選區。
 - **回放控制條體驗與效能升級**：新增防誤觸鎖定鍵與一鍵儲存鍵，修復拖曳回放條誤拽踏板並大幅降低回放佔用。
 - **右側欄與視窗交互全面修復**：徹底解決零視窗側欄死鎖與原生側欄切換異常，補全小地圖與分離踏板浮窗同步。
+
+</details>
 
 <details>
 <summary><strong>V1.3.8</strong> · 2027-01-01 — 原生回放控制、局部小地圖與踏板模組化</summary>
