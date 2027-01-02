@@ -106,6 +106,7 @@
 
   const I18N = {
     "zh-TW": {
+      "meta.title": "LEGEND HUD — Assetto Corsa 自訂 HUD",
       "nav.home": "首頁",
       "nav.features": "功能",
       "nav.video": "影片",
@@ -200,7 +201,21 @@
       "bento.c4Desc": "拖入 Content Manager 安裝，支援配置匯入匯出。",
       "bento.c4Link": "下載最新版 →",
       "bento.langChip": "5 種語言",
+      "bento.langVal": "繁體中文",
       "bento.builtin": "內建",
+      "mock.themeTip": "點擊切換 7 套主題",
+      "stats.stars": "Stars",
+      "stats.downloads": "Downloads",
+      "faq.title": "常見問題",
+      "faq.sub": "安裝、更新與自訂說明",
+      "faq.q1": "最低需要什麼版本的 CSP？",
+      "faq.a1": "建議使用 <strong>CSP 0.2.0 或以上</strong>（支援 Lua App 與毛玻璃繪製）。若遊戲內找不到視窗，請確認 Content Manager 中已啟用 Lua Apps。",
+      "faq.q2": "遊戲內更新會覆蓋我的佈局或方向盤嗎？",
+      "faq.a2": "不會。增量熱更新會自動略過 <code>Custom/</code> 方向盤與 <code>trackSections/</code> 路段資料；仍建議更新前在「一般 → 佈局方案」先儲存備份。",
+      "faq.q3": "如何加入自己的方向盤貼圖？",
+      "faq.a3": "在踏板設定中點擊「上傳方向盤」，或直接將透明去背 PNG 放入 <code>assets/pedals/wheels/Custom/</code> 資料夾即可在圖庫內即時選用。",
+      "faq.q4": "打開設定後找不到部分視窗怎麼辦？",
+      "faq.a4": "點擊該分頁右上角的「居中找回」即可把視窗拉回畫面中央；若切換過多螢幕解析度，也可開啟左下角「佈局編輯模式」重新拖曳對齊。",
       "video.title": "演示影片",
       "video.subtitle": "LEGEND HUD V1.3.6 完整實機與介面演示 · 2K 60FPS",
       "video.c1": "LEGEND HUD V1.3.6 完整演示",
@@ -242,6 +257,7 @@
       "footer.colCredits": "致謝",
     },
     "zh-CN": {
+      "meta.title": "LEGEND HUD — Assetto Corsa 自定义 HUD",
       "nav.home": "首页",
       "nav.features": "功能",
       "nav.video": "视频",
@@ -336,7 +352,21 @@
       "bento.c4Desc": "拖入 Content Manager 安装，支持配置导入导出。",
       "bento.c4Link": "下载最新版 →",
       "bento.langChip": "5 种语言",
+      "bento.langVal": "简体中文",
       "bento.builtin": "内置",
+      "mock.themeTip": "点击切换 7 套主题",
+      "stats.stars": "Stars",
+      "stats.downloads": "Downloads",
+      "faq.title": "常见问题",
+      "faq.sub": "安装、更新与自定义说明",
+      "faq.q1": "最低需要什么版本的 CSP？",
+      "faq.a1": "建议使用 <strong>CSP 0.2.0 或以上</strong>（支持 Lua App 与毛玻璃绘制）。若游戏内找不到窗口，请确认 Content Manager 中已启用 Lua Apps。",
+      "faq.q2": "游戏内更新会覆盖我的布局或方向盘吗？",
+      "faq.a2": "不会。增量热更新会自动跳过 <code>Custom/</code> 方向盘与 <code>trackSections/</code> 路段数据；仍建议更新前在「常规 → 布局方案」先保存备份。",
+      "faq.q3": "如何加入自己的方向盘贴图？",
+      "faq.a3": "在踏板设置中点击「上传方向盘」，或直接将透明去背 PNG 放入 <code>assets/pedals/wheels/Custom/</code> 文件夹即可在图库内实时选用。",
+      "faq.q4": "打开设置后找不到部分窗口怎么办？",
+      "faq.a4": "点击该分页右上角的「居中找回」即可把窗口拉回画面中央；若切换过多屏分辨率，也可开启左下角「布局编辑模式」重新拖拽对齐。",
       "video.title": "演示视频",
       "video.subtitle": "LEGEND HUD V1.3.6 完整实机与界面演示 · 2K 60FPS",
       "video.c1": "LEGEND HUD V1.3.6 完整演示",
@@ -378,6 +408,7 @@
       "footer.colCredits": "致谢",
     },
     en: {
+      "meta.title": "LEGEND HUD — Custom HUD for Assetto Corsa",
       "nav.home": "Home",
       "nav.features": "Features",
       "nav.video": "Video",
@@ -472,7 +503,21 @@
       "bento.c4Desc": "Drop into Content Manager with clipboard profile sharing.",
       "bento.c4Link": "Download latest →",
       "bento.langChip": "5 languages",
+      "bento.langVal": "English",
       "bento.builtin": "Built-in",
+      "mock.themeTip": "Click to cycle 7 presets",
+      "stats.stars": "Stars",
+      "stats.downloads": "Downloads",
+      "faq.title": "FAQ",
+      "faq.sub": "Setup, updates & customization",
+      "faq.q1": "What is the minimum CSP version required?",
+      "faq.a1": "<strong>CSP 0.2.0 or newer</strong> is recommended for Lua Apps and blur effects. If windows do not appear in-game, ensure Lua Apps are enabled in Content Manager.",
+      "faq.q2": "Will in-game updates overwrite my custom wheels or layouts?",
+      "faq.a2": "No. Incremental hot updates automatically skip <code>Custom/</code> wheels and <code>trackSections/</code>. Saving a backup under General → Profiles is still recommended.",
+      "faq.q3": "How do I add custom steering wheel PNGs?",
+      "faq.a3": "Click Upload Wheel in Pedals settings, or drop transparent PNGs directly into <code>assets/pedals/wheels/Custom/</code> to pick them immediately in the gallery.",
+      "faq.q4": "What if a window is off-screen after changing resolution?",
+      "faq.a4": "Click Recenter in the top-right corner of that tab to pull the window back to the center, or toggle Layout Edit Mode to reposition freely.",
       "video.title": "Showcase",
       "video.subtitle": "Full LEGEND HUD V1.3.6 live gameplay & UI demo · 2K 60FPS",
       "video.c1": "LEGEND HUD V1.3.6 Full Showcase",
@@ -531,7 +576,8 @@
   let currentBrand = "all";
   let wheelsExpanded = false;
 
-  const savedTheme = params.get("theme") || (captureMode ? "dark" : localStorage.getItem("legend_theme"));
+  const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  const savedTheme = params.get("theme") || (captureMode ? "dark" : (localStorage.getItem("legend_theme") || (sysLight ? "light" : "dark")));
   let currentTheme = savedTheme === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = currentTheme;
 
@@ -846,8 +892,11 @@
       return true;
     };
 
-    // Flat Minimal Silver RPM Blocks
+    // Flat Minimal Silver RPM Blocks + Live Subtle Breathing / Hover Scrub
     const rpmBars = document.getElementById("mock-rpm-bars");
+    const rpmBox = rpmBars ? rpmBars.closest(".hud-rpm-box") : null;
+    const rpmValEl = rpmBox ? rpmBox.querySelector(".hud-rpm-readout strong") : null;
+    const rpmSegs = [];
     if (rpmBars) {
       for (let i = 0; i < 18; i++) {
         const el = document.createElement("span");
@@ -855,7 +904,41 @@
         if (i < 11) el.classList.add("lit");
         if (i >= 14) el.classList.add("red-zone");
         rpmBars.appendChild(el);
+        rpmSegs.push(el);
       }
+    }
+
+    function setRpmRatio(ratio) {
+      const clamped = Math.max(0.05, Math.min(1, ratio));
+      const litCount = Math.round(clamped * rpmSegs.length);
+      for (let i = 0; i < rpmSegs.length; i++) {
+        rpmSegs[i].classList.toggle("lit", i < litCount);
+      }
+      if (rpmValEl) {
+        const rpm = Math.round((1400 + clamped * 7200) / 50) * 50;
+        rpmValEl.textContent = String(rpm);
+      }
+    }
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (rpmBox && rpmSegs.length && !captureMode && !reduceMotion) {
+      let hoveringRpm = false;
+      rpmBox.addEventListener("pointermove", (e) => {
+        hoveringRpm = true;
+        const r = rpmBox.getBoundingClientRect();
+        setRpmRatio((e.clientX - r.left) / Math.max(1, r.width));
+      });
+      rpmBox.addEventListener("pointerleave", () => {
+        hoveringRpm = false;
+      });
+      function tickRpm(ts) {
+        if (!hoveringRpm) {
+          const wave = 0.56 + 0.19 * Math.sin(ts * 0.00145) + 0.06 * Math.sin(ts * 0.0031);
+          setRpmRatio(wave);
+        }
+        requestAnimationFrame(tickRpm);
+      }
+      requestAnimationFrame(tickRpm);
     }
 
     // All 7 Real Theme Presets from menuTheme.lua (including Neverlose White "snow")
@@ -1299,6 +1382,9 @@
     });
 
     const dict = I18N[currentLang];
+    if (dict["meta.title"]) document.title = dict["meta.title"];
+    const themeCycleBtn = document.getElementById("theme-cycle-btn");
+    if (themeCycleBtn && dict["mock.themeTip"]) themeCycleBtn.title = dict["mock.themeTip"];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
       if (dict[k] !== undefined) el.textContent = dict[k].replace("{ver}", `V${remoteVersion.version}`);
@@ -1583,11 +1669,27 @@
     const moreBtn = document.getElementById("wheel-more-btn");
     if (moreBtn) {
       moreBtn.addEventListener("click", toggleWheelsExpand);
+      let preloaded = false;
+      const preloadNextWheels = () => {
+        if (preloaded || wheelsExpanded || captureMode) return;
+        preloaded = true;
+        getOrderedAllWheels().slice(12, 30).forEach((w) => {
+          if (!w.file || w.isSimple) return;
+          const img = new Image();
+          img.src = `${WHEEL_CDN}${w.file}`;
+        });
+      };
+      moreBtn.addEventListener("mouseenter", preloadNextWheels, { passive: true });
+      moreBtn.addEventListener("focus", preloadNextWheels, { passive: true });
     }
 
     const modal = document.getElementById("wheel-modal");
     const backdrop = document.getElementById("wheel-modal-backdrop");
     const closeBtn = document.getElementById("wheel-modal-close");
+    const prevBtn = document.getElementById("wheel-modal-prev");
+    const nextBtn = document.getElementById("wheel-modal-next");
+    const stageEl = document.getElementById("wheel-modal-stage");
+    const indexEl = document.getElementById("wheel-modal-index");
     const brandEl = document.getElementById("wheel-modal-brand");
     const nameEl = document.getElementById("wheel-modal-name");
     const visual = document.getElementById("wheel-modal-visual");
@@ -1598,6 +1700,8 @@
     if (!modal || !visual) return;
 
     let activeWheel = null;
+    let activeList = [];
+    let activeIdx = 0;
 
     function setAngle(deg) {
       const a = Math.max(-180, Math.min(180, Number(deg) || 0));
@@ -1606,10 +1710,17 @@
       visual.style.transform = `rotate(${a}deg)`;
     }
 
-    function openWheelModal(w, brandLabel, displayName) {
+    function showWheelAt(idx) {
+      if (!activeList.length) return;
+      activeIdx = (idx + activeList.length) % activeList.length;
+      const w = activeList[activeIdx];
       activeWheel = w;
-      if (brandEl) brandEl.textContent = brandLabel || w.brand;
-      if (nameEl) nameEl.textContent = displayName || "";
+      const brandLabelMap = getBrandLabelMap();
+      const brandLabel = brandLabelMap[w.brand] || w.brand;
+      const displayName = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
+      if (brandEl) brandEl.textContent = brandLabel;
+      if (nameEl) nameEl.textContent = displayName;
+      if (indexEl) indexEl.textContent = `${activeIdx + 1} / ${activeList.length}`;
       visual.innerHTML = "";
       if (w.isSimple) {
         visual.innerHTML = simpleWheelSvg();
@@ -1632,6 +1743,12 @@
         applyBtn.textContent = I18N[currentLang]["wheels.applyHero"] || "Preview in Hero HUD";
       }
       setAngle(0);
+    }
+
+    function openWheelModal(w) {
+      activeList = currentBrand === "all" ? getOrderedAllWheels() : WHEELS.filter((x) => x.brand === currentBrand);
+      const found = activeList.findIndex((x) => x.file === w.file && x.isSimple === w.isSimple);
+      showWheelAt(found >= 0 ? found : 0);
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -1643,6 +1760,20 @@
       document.body.style.overflow = "";
     }
 
+    if (prevBtn) prevBtn.addEventListener("click", () => showWheelAt(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => showWheelAt(activeIdx + 1));
+    if (stageEl) {
+      let touchStartX = null;
+      stageEl.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+      }, { passive: true });
+      stageEl.addEventListener("touchend", (e) => {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) showWheelAt(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+      }, { passive: true });
+    }
     if (slider) slider.addEventListener("input", () => setAngle(slider.value));
     if (resetBtn) resetBtn.addEventListener("click", () => setAngle(0));
     if (applyBtn) {
@@ -1662,12 +1793,72 @@
     if (backdrop) backdrop.addEventListener("click", closeWheelModal);
     if (closeBtn) closeBtn.addEventListener("click", closeWheelModal);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) {
-        closeWheelModal();
-      }
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeWheelModal();
+      else if (e.key === "ArrowLeft") showWheelAt(activeIdx - 1);
+      else if (e.key === "ArrowRight") showWheelAt(activeIdx + 1);
     });
 
     window.__openWheelModal = openWheelModal;
+  }
+
+  // ===== Minimal Collapsible FAQ =====
+  function initFaq() {
+    document.querySelectorAll(".faq-item .faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        if (!item) return;
+        const open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+  }
+
+  // ===== Optional GitHub Community Stats (Cached, Silent Fallback) =====
+  async function fetchCommunityStats() {
+    const host = document.getElementById("hero-stats");
+    if (!host || captureMode) return;
+
+    function formatNum(n) {
+      if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+      return String(n);
+    }
+
+    function renderStats(stars, downloads) {
+      if (!stars && !downloads) return;
+      const parts = [];
+      if (stars > 0) parts.push(`<span class="hero-stat-pill">★ <strong>${formatNum(stars)}</strong> ${I18N[currentLang]["stats.stars"] || "Stars"}</span>`);
+      if (downloads > 0) parts.push(`<span class="hero-stat-pill">↓ <strong>${formatNum(downloads)}</strong> ${I18N[currentLang]["stats.downloads"] || "Downloads"}</span>`);
+      if (!parts.length) return;
+      host.innerHTML = parts.join("");
+      host.hidden = false;
+      requestAnimationFrame(() => host.classList.add("is-loaded"));
+    }
+
+    try {
+      const cacheKey = "legend_gh_stats_v1";
+      const cachedRaw = sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Date.now() - cached.ts < 30 * 60 * 1000) {
+          renderStats(cached.stars, cached.downloads);
+          return;
+        }
+      }
+      const [repoRes, relRes] = await Promise.all([
+        fetch(`https://api.github.com/repos/${REPO}`),
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`),
+      ]);
+      if (!repoRes.ok || !relRes.ok) return;
+      const repoData = await repoRes.json();
+      const relData = await relRes.json();
+      const stars = Number(repoData.stargazers_count) || 0;
+      const downloads = Array.isArray(relData)
+        ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
+        : 0;
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), stars, downloads }));
+      renderStats(stars, downloads);
+    } catch (_) {}
   }
 
   // ===== Subtle Bento Switch Toggles & Cursor Spotlight =====
@@ -1708,7 +1899,9 @@
   initReveal();
   initVideoModal();
   initWheelModal();
+  initFaq();
   initMicroInteractions();
   applyLanguage(currentLang);
   fetchLiveVersion();
+  fetchCommunityStats();
 })();

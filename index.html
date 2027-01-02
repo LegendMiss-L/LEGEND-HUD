@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/legend_mark.png" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -106,6 +108,8 @@
             </a>
             <a href="https://github.com/LegendMiss-L/LEGEND-HUD" target="_blank" rel="noopener" class="btn-secondary" data-i18n="hero.ctaSecondary">GitHub</a>
           </div>
+
+          <div class="hero-stats" id="hero-stats" hidden></div>
 
           <p class="hero-dev-note" data-i18n="hero.devNote">目前處於開發預覽階段，偶發異常屬正常現象，感謝回饋。</p>
         </div>
@@ -383,8 +387,8 @@
                   <div class="mini-panel-row"><span data-i18n="bento.r2">獨立轉速燈</span><i class="mini-sw on"></i></div>
                   <div class="mini-panel-row"><span data-i18n="bento.r3">輪胎液態負荷</span><i class="mini-sw on"></i></div>
                   <div class="mini-panel-row"><span data-i18n="bento.r7">全域縮放</span><span class="mini-bar"><i style="width: 56%"></i></span><em class="mini-num">1.00</em></div>
-                  <div class="mini-panel-row"><span data-i18n="bento.r8">介面語言</span><span class="mini-sel"><span>繁體中文</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-                  <div class="mini-panel-row"><span data-i18n="bento.r9">配置存檔</span><span class="mini-sel"><span>方案 1</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r8">介面語言</span><span class="mini-sel"><span data-i18n="bento.langVal">繁體中文</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+                  <div class="mini-panel-row"><span data-i18n="bento.r9">配置存檔</span><span class="mini-sel"><span data-i18n="mock.profile">方案 1</span><svg class="chev-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
                 </div>
                 <div class="mini-col mini-col-fade">
                   <div class="mini-col-hd" data-i18n="bento.colRace">賽況</div>
@@ -667,6 +671,52 @@
             </div>
           </div>
         </div>
+
+        <!-- Minimal Collapsible FAQ -->
+        <div class="faq-block reveal">
+          <div class="faq-head">
+            <h3 class="faq-title" data-i18n="faq.title">常見問題</h3>
+            <span class="faq-sub" data-i18n="faq.sub">安裝、更新與自訂說明</span>
+          </div>
+          <div class="faq-grid">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q1">最低需要什麼版本的 CSP？</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner" data-i18n-html="faq.a1">建議使用 <strong>CSP 0.2.0 或以上</strong>（支援 Lua App 與毛玻璃繪製）。若遊戲內找不到視窗，請確認 Content Manager 中已啟用 Lua Apps。</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q2">遊戲內更新會覆蓋我的佈局或方向盤嗎？</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner" data-i18n-html="faq.a2">不會。增量熱更新會自動略過 <code>Custom/</code> 方向盤與 <code>trackSections/</code> 路段資料；仍建議更新前在「一般 → 佈局方案」先儲存備份。</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q3">如何加入自己的方向盤貼圖？</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner" data-i18n-html="faq.a3">在踏板設定中點擊「上傳方向盤」，或直接將透明去背 PNG 放入 <code>assets/pedals/wheels/Custom/</code> 資料夾即可在圖庫內即時選用。</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q4">打開設定後找不到部分視窗怎麼辦？</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner" data-i18n-html="faq.a4">點擊該分頁右上角的「居中找回」即可把視窗拉回畫面中央；若切換過多螢幕解析度，也可開啟左下角「佈局編輯模式」重新拖曳對齊。</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -744,11 +794,20 @@
           <span class="wheel-modal-brand" id="wheel-modal-brand">MOZA</span>
           <strong class="wheel-modal-name" id="wheel-modal-name">FSR2</strong>
         </div>
-        <button type="button" class="video-modal-close" id="wheel-modal-close" aria-label="Close">×</button>
+        <div class="wheel-modal-head-right">
+          <span class="wheel-modal-index" id="wheel-modal-index">1 / 46</span>
+          <button type="button" class="video-modal-close" id="wheel-modal-close" aria-label="Close">×</button>
+        </div>
       </div>
-      <div class="wheel-modal-stage">
+      <div class="wheel-modal-stage" id="wheel-modal-stage">
+        <button type="button" class="wheel-nav-btn wheel-nav-prev" id="wheel-modal-prev" aria-label="Previous wheel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <div class="wheel-modal-halo" aria-hidden="true"></div>
         <div class="wheel-modal-visual" id="wheel-modal-visual"></div>
+        <button type="button" class="wheel-nav-btn wheel-nav-next" id="wheel-modal-next" aria-label="Next wheel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
       <div class="wheel-modal-controls">
         <div class="wheel-angle-row">
@@ -764,6 +823,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=32"></script>
+  <script src="app.js?v=33"></script>
 </body>
 </html>
