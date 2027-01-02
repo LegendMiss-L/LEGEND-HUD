@@ -773,9 +773,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/updater.lua",
-      "size": 17125,
-      "crc": "e4d877e5",
-      "crc32": "E4D877E5"
+      "size": 19845,
+      "crc": "4dbf9983",
+      "crc32": "4DBF9983"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/utils.lua",
@@ -1421,9 +1421,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/changelogTab.lua",
-      "size": 37852,
-      "crc": "60f6f4d2",
-      "crc32": "60F6F4D2"
+      "size": 41039,
+      "crc": "7b5d777c",
+      "crc32": "7B5D777C"
     },
     {
       "path": "apps/lua/LEGEND-HUD/src/settings/tabs/classAlertSettings.lua",
