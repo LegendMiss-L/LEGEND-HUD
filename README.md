@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest">
-    <img src="https://img.shields.io/badge/Version-V1.3.8.4-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.3.8.4" />
+    <img src="https://img.shields.io/badge/Version-V1.3.9-4c76f5?style=flat-square&labelColor=0a0b0f" alt="V1.3.9" />
   </a>
   <img src="https://img.shields.io/badge/Assetto%20Corsa-CSP%200.2%2B-171b26?style=flat-square&labelColor=0a0b0f" alt="Assetto Corsa CSP" />
   <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases">
@@ -21,7 +21,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://space.bilibili.com/589112310">Bilibili</a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.8.4</a>
+  <a href="https://github.com/LegendMiss-L/LEGEND-HUD/releases/latest/download/LEGEND-HUD-CN.zip">下載 V1.3.9</a>
   &nbsp;&middot;&nbsp;
   <a href="./CHANGELOG.md">更新紀錄</a>
   &nbsp;&middot;&nbsp;
@@ -39,8 +39,8 @@
 | **26 個獨立視窗** | **46 款品牌方向盤** |
 | :--- | :--- |
 | 涵蓋駕駛遙測、賽況策略、地圖警示與回放輔助，所有視窗皆支援獨立開關、縮放與拖曳排版。 | 內建 512×512 透明去背高清方向盤，按品牌分類瀏覽，並支援 `Custom/` 資料夾自行擴充。 |
-| **遊戲內增量熱更新** | **5 語言與 7 套選單主題** |
-| 開啟設定自動比對版本，可選擇立即更新或略過，保留自訂方向盤與路段資料。 | 支援繁體中文、簡體中文、English、Español、Português (BR)，內建深曜藍與純淨白等主題及配色分享。 |
+| **遊戲內增量熱更新** | **6 語言與 7 套選單主題** |
+| 開啟設定自動比對版本，可選擇立即更新或略過，保留自訂方向盤與路段資料。 | 支援繁體中文、簡體中文、English、Español、Português (BR)、Русский，內建深曜藍與純淨白等主題及配色分享。 |
 
 ---
 
@@ -86,11 +86,13 @@
 
 ## 近期版本
 
-### V1.3.8.4 · `2027-01-01`
+### V1.3.9 · `2027-01-02`
 
-- **右側欄穩定性修復**：解決「LEGEND 高級抽屜 ↔ 原生側邊列」雙向切換崩潰與反覆重載問題。
-- **頂層繪製最佳化**：高級抽屜穩定繪製於最頂層，與原生側欄及回放底欄切換更乾淨。
-- **含 V1.3.8.1 ~ V1.3.8.2 改進**：提升純白淺色主題對比度、降低回放 GPU 與 CPU 負載，回放控制條新增「儲存」按鈕。
+- **全面支援俄語（6 語言完整覆蓋）**：新增全套俄語譯文、設定搜尋關鍵詞及 55 個 AC 常用應用俄語名稱。
+- **設定選單材質與微動效全面升級**：重製玻璃高光邊緣、雙層陰影、Montserrat 品牌標題、`quart-out` 緩動及無縫行內方案重新命名。
+- **純白淺色主題全鏈路精修**：修復轉速燈預覽、側欄與取色器對比度，全域消除異常紅色輸入選區。
+- **回放控制條體驗與效能升級**：新增防誤觸鎖定鍵與一鍵儲存鍵，修復拖曳回放條誤拽踏板並大幅降低回放佔用。
+- **右側欄與視窗交互全面修復**：徹底解決零視窗側欄死鎖與原生側欄切換異常，補全小地圖與分離踏板浮窗同步。
 
 <details>
 <summary><strong>V1.3.8</strong> · 2027-01-01 — 原生回放控制、局部小地圖與踏板模組化</summary>

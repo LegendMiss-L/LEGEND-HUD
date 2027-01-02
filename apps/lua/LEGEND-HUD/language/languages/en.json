@@ -858,5 +858,15 @@
   "CL_V138_02": "New independent Mini Map window (merged inside Map sub-tabs) with decoupled Follow Car & Local Zoom (with X/Y pan).",
   "CL_V138_03": "Modular Pedals: detach Wheel, Fuel & Brake Bias into floating windows, plus 3 presets (Full / Pedals + Graph / Modular Split) and background toggle.",
   "CL_V138_04": "Added Tyres Style E symmetric center-expanding load bar and Weather Vertical Card layout with 1-click segmented switch.",
-  "CL_V138_05": "Reorganized 4-group sidebar, luxury frosted Dev Preview UI, smart centered window open + off-screen rescue, and faster jsDelivr/Fastly hot-update mirrors."
+  "CL_V138_05": "Reorganized 4-group sidebar, luxury frosted Dev Preview UI, smart centered window open + off-screen rescue, and faster jsDelivr/Fastly hot-update mirrors.",
+  "PRESET_REPLAY": "Replay Showcase",
+  "PROFILE_RENAME": "Rename",
+  "PROFILE_RENAME_TIP": "Rename this profile slot",
+  "PROFILE_RENAME_SAVE": "OK",
+  "REPLAY_SAVE_BTN": "Save",
+  "REPLAY_SAVE_TIP": "Open AC native replay bar to save the full session replay",
+  "REPLAY_NATIVE_HINT": "Click \"Save Replay\" below → then click \"Ok\" on the far right",
+  "REPLAY_RETURN_BAR": "Return to LEGEND Bar",
+  "REPLAY_APPLY_PRESET": "Apply Replay Preset",
+  "REPLAY_OPEN_FOLDER": "Open Replay Folder"
 }

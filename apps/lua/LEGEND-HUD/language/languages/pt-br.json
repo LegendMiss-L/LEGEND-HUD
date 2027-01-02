@@ -858,5 +858,15 @@
   "CL_V138_02": "Nova janela independente Minimapa (integrada em abas de Mapa) com Seguir Carro e Zoom Local independentes (deslocamento X/Y).",
   "CL_V138_03": "Pedais modulares: separe Volante, Combustível e Balanço de Freio em janelas flutuantes, com 3 predefinições e opção de fundo.",
   "CL_V138_04": "Pneus Estilo E com barra expansiva central e Clima em cartão vertical com seletor de um clique.",
-  "CL_V138_05": "Barra lateral reorganizada em 4 grupos, visual refinado de Prévia Dev, abertura centralizada inteligente e espelhos jsDelivr/Fastly rápidos."
+  "CL_V138_05": "Barra lateral reorganizada em 4 grupos, visual refinado de Prévia Dev, abertura centralizada inteligente e espelhos jsDelivr/Fastly rápidos.",
+  "PRESET_REPLAY": "Modo Replay",
+  "PROFILE_RENAME": "Renomear",
+  "PROFILE_RENAME_TIP": "Alterar nome do perfil",
+  "PROFILE_RENAME_SAVE": "OK",
+  "REPLAY_SAVE_BTN": "Salvar",
+  "REPLAY_SAVE_TIP": "Abrir barra nativa do AC para salvar o replay completo",
+  "REPLAY_NATIVE_HINT": "Clique em \"Salvar\" abaixo → depois clique em \"Ok\" à direita",
+  "REPLAY_RETURN_BAR": "Voltar à barra LEGEND",
+  "REPLAY_APPLY_PRESET": "Aplicar layout Replay",
+  "REPLAY_OPEN_FOLDER": "Abrir pasta Replay"
 }
