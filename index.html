@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -555,9 +555,14 @@
           </div>
           <div class="brand-filters" id="brand-filters" role="tablist" aria-label="Steering Wheel Brands"></div>
         </div>
-        <div class="wheel-grid reveal" id="wheel-grid"></div>
+        <div class="wheel-stage" id="wheel-stage">
+          <div class="wheel-grid reveal" id="wheel-grid"></div>
+        </div>
         <div class="wheel-more-wrap" id="wheel-more-wrap" hidden>
-          <button type="button" class="wheel-more-btn" id="wheel-more-btn">展開全部 46 款方向盤</button>
+          <button type="button" class="wheel-more-btn" id="wheel-more-btn" aria-expanded="false">
+            <span id="wheel-more-label">展開全部 46 款方向盤</span>
+            <svg class="wheel-more-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -758,6 +763,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>

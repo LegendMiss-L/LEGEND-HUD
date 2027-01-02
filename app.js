@@ -972,90 +972,224 @@
       btn.addEventListener("click", () => {
         currentBrand = b.id;
         renderBrandFilters();
-        renderWheels();
+        renderWheels(true);
       });
       host.appendChild(btn);
     });
   }
 
-  function renderWheels() {
-    const grid = document.getElementById("wheel-grid");
+  let wheelAnimTimer = null;
+
+  function getBrandLabelMap() {
+    const map = {};
+    BRANDS.forEach((b) => {
+      map[b.id] = typeof b.label === "string" ? b.label : (b.label[currentLang] || b.label["zh-TW"]);
+    });
+    return map;
+  }
+
+  function getOrderedAllWheels() {
+    const featured = WHEELS.filter((w) => w.featured);
+    const rest = WHEELS.filter((w) => !w.featured && !w.isSimple);
+    const simple = WHEELS.filter((w) => w.isSimple);
+    return featured.concat(rest, simple);
+  }
+
+  function createWheelCard(w, brandLabelMap) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "wheel-card";
+    const displayName = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
+
+    const wrap = document.createElement("div");
+    wrap.className = "wheel-img-wrap";
+    if (w.isSimple) {
+      wrap.innerHTML = simpleWheelSvg();
+    } else {
+      const img = document.createElement("img");
+      img.alt = `${brandLabelMap[w.brand]} ${displayName}`;
+      if (!captureMode) img.loading = "lazy";
+      img.src = `${WHEEL_CDN}${w.file}`;
+      img.onerror = () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          img.src = `${WHEEL_RAW}${w.file}`;
+        }
+      };
+      wrap.appendChild(img);
+    }
+
+    const tag = document.createElement("span");
+    tag.className = "wheel-brand-tag";
+    tag.textContent = brandLabelMap[w.brand];
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "wheel-name";
+    nameEl.textContent = displayName;
+
+    card.append(wrap, tag, nameEl);
+    card.addEventListener("click", () => {
+      if (window.__openWheelModal) window.__openWheelModal(w, brandLabelMap[w.brand], displayName);
+    });
+    return card;
+  }
+
+  function syncWheelMoreBtn(canToggleMore) {
     const moreWrap = document.getElementById("wheel-more-wrap");
     const moreBtn = document.getElementById("wheel-more-btn");
-    if (!grid) return;
-    grid.innerHTML = "";
+    const moreLabel = document.getElementById("wheel-more-label");
+    if (!moreWrap || !moreBtn) return;
+    if (captureMode || !canToggleMore) {
+      moreWrap.hidden = true;
+      return;
+    }
+    moreWrap.hidden = false;
+    const tpl = wheelsExpanded
+      ? (I18N[currentLang]["wheels.collapse"] || "Collapse")
+      : (I18N[currentLang]["wheels.showAll"] || "Show all {n} wheels");
+    const txt = tpl.replace("{n}", String(WHEELS.length));
+    if (moreLabel) {
+      moreLabel.textContent = txt;
+    } else {
+      moreBtn.textContent = txt;
+    }
+    moreBtn.classList.toggle("expanded", wheelsExpanded);
+    moreBtn.setAttribute("aria-expanded", String(wheelsExpanded));
+  }
 
-    const baseList = currentBrand === "all" ? WHEELS : WHEELS.filter((w) => w.brand === currentBrand);
+  function renderWheels(animate = false) {
+    const stage = document.getElementById("wheel-stage");
+    const grid = document.getElementById("wheel-grid");
+    if (!grid) return;
+
+    if (wheelAnimTimer) {
+      clearTimeout(wheelAnimTimer);
+      wheelAnimTimer = null;
+    }
+    if (stage) {
+      stage.classList.remove("is-animating");
+      stage.style.height = "";
+    }
+
+    grid.innerHTML = "";
+    const baseList = currentBrand === "all" ? getOrderedAllWheels() : WHEELS.filter((w) => w.brand === currentBrand);
     let list;
     let canToggleMore = false;
     if (captureMode === "wheels") {
       list = WHEELS.filter((w) => w.featured).slice(0, 12);
     } else if (currentBrand === "all" && !wheelsExpanded && baseList.length > 12) {
-      const featured = baseList.filter((w) => w.featured);
-      const rest = baseList.filter((w) => !w.featured && !w.isSimple);
-      list = featured.concat(rest).slice(0, 12);
+      list = baseList.slice(0, 12);
       canToggleMore = true;
     } else {
       list = baseList;
       canToggleMore = currentBrand === "all" && baseList.length > 12;
     }
 
-    if (moreWrap && moreBtn) {
-      if (captureMode || !canToggleMore) {
-        moreWrap.hidden = true;
-      } else {
-        moreWrap.hidden = false;
-        const tpl = wheelsExpanded
-          ? (I18N[currentLang]["wheels.collapse"] || "Collapse")
-          : (I18N[currentLang]["wheels.showAll"] || "Show all {n} wheels");
-        moreBtn.textContent = tpl.replace("{n}", String(WHEELS.length));
-        moreBtn.classList.toggle("expanded", wheelsExpanded);
+    syncWheelMoreBtn(canToggleMore);
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shouldAnimate = animate && !captureMode && !reduceMotion;
+    const brandLabelMap = getBrandLabelMap();
+
+    list.forEach((w, idx) => {
+      const card = createWheelCard(w, brandLabelMap);
+      if (shouldAnimate) {
+        card.classList.add("is-entering");
+        card.style.setProperty("--stagger", `${Math.min(idx, 12) * 16}ms`);
       }
-    }
-
-    const brandLabelMap = {};
-    BRANDS.forEach((b) => {
-      brandLabelMap[b.id] = typeof b.label === "string" ? b.label : (b.label[currentLang] || b.label["zh-TW"]);
-    });
-
-    list.forEach((w) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "wheel-card";
-      const displayName = typeof w.name === "string" ? w.name : (w.name[currentLang] || w.name["zh-TW"]);
-
-      const wrap = document.createElement("div");
-      wrap.className = "wheel-img-wrap";
-      if (w.isSimple) {
-        wrap.innerHTML = simpleWheelSvg();
-      } else {
-        const img = document.createElement("img");
-        img.alt = `${brandLabelMap[w.brand]} ${displayName}`;
-        if (!captureMode) img.loading = "lazy";
-        img.src = `${WHEEL_CDN}${w.file}`;
-        img.onerror = () => {
-          if (!img.dataset.fallback) {
-            img.dataset.fallback = "1";
-            img.src = `${WHEEL_RAW}${w.file}`;
-          }
-        };
-        wrap.appendChild(img);
-      }
-
-      const tag = document.createElement("span");
-      tag.className = "wheel-brand-tag";
-      tag.textContent = brandLabelMap[w.brand];
-
-      const nameEl = document.createElement("span");
-      nameEl.className = "wheel-name";
-      nameEl.textContent = displayName;
-
-      card.append(wrap, tag, nameEl);
-      card.addEventListener("click", () => {
-        if (window.__openWheelModal) window.__openWheelModal(w, brandLabelMap[w.brand], displayName);
-      });
       grid.appendChild(card);
     });
+
+    if (shouldAnimate) {
+      wheelAnimTimer = setTimeout(() => {
+        grid.querySelectorAll(".wheel-card.is-entering").forEach((c) => {
+          c.classList.remove("is-entering");
+          c.style.removeProperty("--stagger");
+        });
+        wheelAnimTimer = null;
+      }, 650);
+    }
+  }
+
+  function toggleWheelsExpand() {
+    const stage = document.getElementById("wheel-stage");
+    const grid = document.getElementById("wheel-grid");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!stage || !grid || currentBrand !== "all" || captureMode || reduceMotion) {
+      wheelsExpanded = !wheelsExpanded;
+      renderWheels();
+      return;
+    }
+    if (wheelAnimTimer) return;
+
+    const allWheels = getOrderedAllWheels();
+    const brandLabelMap = getBrandLabelMap();
+
+    if (!wheelsExpanded) {
+      wheelsExpanded = true;
+      syncWheelMoreBtn(true);
+
+      const startH = stage.offsetHeight;
+      const frag = document.createDocumentFragment();
+      const added = [];
+      allWheels.slice(12).forEach((w, idx) => {
+        const card = createWheelCard(w, brandLabelMap);
+        card.classList.add("is-entering");
+        card.style.setProperty("--stagger", `${Math.min(idx, 18) * 20}ms`);
+        added.push(card);
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+
+      const endH = grid.scrollHeight;
+      stage.style.height = `${startH}px`;
+      stage.classList.add("is-animating");
+      void stage.offsetHeight;
+      stage.style.height = `${endH}px`;
+
+      wheelAnimTimer = setTimeout(() => {
+        stage.classList.remove("is-animating");
+        stage.style.height = "";
+        added.forEach((c) => {
+          c.classList.remove("is-entering");
+          c.style.removeProperty("--stagger");
+        });
+        wheelAnimTimer = null;
+      }, 860);
+    } else {
+      wheelsExpanded = false;
+      syncWheelMoreBtn(true);
+
+      const startH = stage.offsetHeight;
+      const cards = Array.from(grid.children);
+      const keepCount = Math.min(12, cards.length);
+      const extraCards = cards.slice(keepCount);
+      extraCards.forEach((c) => c.classList.add("is-exiting"));
+
+      const lastKept = cards[keepCount - 1];
+      const endH = lastKept ? (lastKept.offsetTop + lastKept.offsetHeight) : startH;
+
+      stage.style.height = `${startH}px`;
+      stage.classList.add("is-animating");
+      void stage.offsetHeight;
+      stage.style.height = `${endH}px`;
+
+      const sec = document.getElementById("wheels");
+      if (sec) {
+        const secRect = sec.getBoundingClientRect();
+        if (secRect.top < -240) {
+          const targetTop = Math.max(0, window.scrollY + secRect.top - 72);
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+      }
+
+      wheelAnimTimer = setTimeout(() => {
+        extraCards.forEach((c) => c.remove());
+        stage.classList.remove("is-animating");
+        stage.style.height = "";
+        wheelAnimTimer = null;
+      }, 540);
+    }
   }
 
   function renderModules() {
@@ -1426,10 +1560,7 @@
   function initWheelModal() {
     const moreBtn = document.getElementById("wheel-more-btn");
     if (moreBtn) {
-      moreBtn.addEventListener("click", () => {
-        wheelsExpanded = !wheelsExpanded;
-        renderWheels();
-      });
+      moreBtn.addEventListener("click", toggleWheelsExpand);
     }
 
     const modal = document.getElementById("wheel-modal");

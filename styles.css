@@ -2334,6 +2334,42 @@ html[data-theme="light"] .nl-code-badge {
   white-space: nowrap;
 }
 
+.wheel-stage {
+  position: relative;
+}
+
+.wheel-stage.is-animating {
+  overflow: hidden;
+  transition: height 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: height;
+}
+
+@keyframes wheelCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.wheel-card.is-entering {
+  animation: wheelCardIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--stagger, 0ms);
+}
+
+.wheel-card.is-exiting {
+  opacity: 0;
+  transform: translateY(10px) scale(0.965);
+  filter: blur(2px);
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.4, 0, 1, 1), filter 0.22s ease;
+  pointer-events: none;
+}
+
 .wheel-more-wrap {
   display: flex;
   justify-content: center;
@@ -2347,23 +2383,60 @@ html[data-theme="light"] .nl-code-badge {
 .wheel-more-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 38px;
-  padding: 0 22px;
+  padding: 0 18px 0 22px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
   background: var(--card);
   border: 1px solid var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
 .wheel-more-btn:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 6px 20px rgba(0, 0, 0, 0.28);
   transform: translateY(-1px);
+}
+
+.wheel-more-btn:active {
+  transform: scale(0.98);
+}
+
+.wheel-more-chev {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.wheel-more-btn:not(.expanded):hover .wheel-more-chev {
+  opacity: 1;
+  transform: translateY(1.5px);
+}
+
+.wheel-more-btn.expanded .wheel-more-chev {
+  transform: rotate(180deg);
+}
+
+.wheel-more-btn.expanded:hover .wheel-more-chev {
+  opacity: 1;
+  transform: rotate(180deg) translateY(1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-stage.is-animating,
+  .wheel-card.is-entering,
+  .wheel-card.is-exiting,
+  .wheel-more-btn,
+  .wheel-more-chev {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 html[data-theme="light"] .wheel-more-btn {
