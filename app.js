@@ -211,7 +211,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "即時同步自 GitHub · 點擊刷新",
-      "stats.starTip": "點擊直接點亮星標（全站即時同步，無需跳轉）",
+      "stats.starTip": "即時同步自 GitHub · 點擊前往倉庫點亮星標",
       "stats.starredTip": "已點亮星標 · 感謝支持",
       "stats.dlTip": "GitHub 即時下載總數 · 點擊立即同步",
       "toast.starSynced": "已點亮星標 · 全球計數已即時同步",
@@ -372,7 +372,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "实时同步自 GitHub · 点击刷新",
-      "stats.starTip": "点击直接点亮星标（全站实时同步，无需跳转）",
+      "stats.starTip": "实时同步自 GitHub · 点击前往仓库点亮星标",
       "stats.starredTip": "已点亮星标 · 感谢支持",
       "stats.dlTip": "GitHub 实时下载总数 · 点击立即同步",
       "toast.starSynced": "已点亮星标 · 全球计数已实时同步",
@@ -533,7 +533,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "Live from GitHub · Click to refresh",
-      "stats.starTip": "Click to light up the star (synced live, no redirect)",
+      "stats.starTip": "Synced live from GitHub · Click to star the repo",
       "stats.starredTip": "Starred · Thanks for your support",
       "stats.dlTip": "Live GitHub downloads · Click to sync now",
       "toast.starSynced": "Starred · Synced live across all visitors",
@@ -694,7 +694,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Скачиваний",
       "stats.liveTip": "Данные GitHub в реальном времени · Нажмите для обновления",
-      "stats.starTip": "Нажмите, чтобы зажечь звезду (мгновенная синхронизация)",
+      "stats.starTip": "Синхронизация с GitHub · Нажмите, чтобы поставить звезду",
       "stats.starredTip": "Звезда отмечена · Спасибо за поддержку",
       "stats.dlTip": "Загрузки с GitHub в реальном времени · Нажмите для синхронизации",
       "toast.starSynced": "Звезда зажжена · Счётчик синхронизирован для всех",
@@ -2019,11 +2019,8 @@
     const host = document.getElementById("hero-stats");
     if (!host || captureMode) return;
 
-    const CACHE_KEY = "legend_gh_stats_v3";
-    const STAR_KEY = "legend_web_starred_v1";
+    const CACHE_KEY = "legend_gh_stats_v4";
     const DL_OPT_KEY = "legend_gh_dl_opt_v1";
-    const ABACUS_GET = "https://abacus.jasoncameron.dev/get/legendmiss-l.github.io/web-stars";
-    const ABACUS_HIT = "https://abacus.jasoncameron.dev/hit/legendmiss-l.github.io/web-stars";
     const POLL_MS = 60 * 1000;
     const VIS_MIN_AGE_MS = 15 * 1000;
     const MANUAL_THROTTLE_MS = 3 * 1000;
@@ -2035,13 +2032,11 @@
     const DL_ICON_HTML = `<span class="stat-dl-icon" aria-hidden="true"><svg class="stat-dl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span>`;
 
     let ghStars = 0;
-    let webStars = 0;
     let rawDownloads = 0;
     let shownStars = 0;
     let shownDownloads = 0;
     let lastFetchTs = 0;
     let inFlight = false;
-    let starHitInFlight = false;
 
     function readJson(key) {
       try {
@@ -2060,8 +2055,7 @@
     }
 
     function isLocallyStarred() {
-      const s = readJson(STAR_KEY);
-      return Boolean(s && s.starred === true);
+      return false;
     }
 
     function getDlOpt() {
@@ -2076,7 +2070,7 @@
       return Number(n || 0).toLocaleString("en-US");
     }
 
-    function computeDisplay(nextGhStars, nextWebStars, rDl) {
+    function computeDisplay(nextGhStars, rDl) {
       const dlOpt = getDlOpt();
       let dDl = rDl;
       if (dlOpt) {
@@ -2087,7 +2081,7 @@
         }
       }
       return {
-        stars: (Number(nextGhStars) || 0) + (Number(nextWebStars) || 0),
+        stars: Number(nextGhStars) || 0,
         downloads: dDl,
         starred: isLocallyStarred(),
       };
@@ -2134,15 +2128,14 @@
     }
 
     function persistCache() {
-      writeJson(CACHE_KEY, { ts: lastFetchTs || Date.now(), ghStars, webStars, downloads: rawDownloads });
+      writeJson(CACHE_KEY, { ts: lastFetchTs || Date.now(), ghStars, downloads: rawDownloads });
     }
 
-    function renderStats(nextGhStars, nextWebStars, rDl, animate = false) {
-      if (!nextGhStars && !nextWebStars && !rDl) return;
+    function renderStats(nextGhStars, rDl, animate = false) {
+      if (!nextGhStars && !rDl) return;
       ghStars = Number(nextGhStars) || 0;
-      webStars = Number(nextWebStars) || 0;
       rawDownloads = Number(rDl) || 0;
-      const view = computeDisplay(ghStars, webStars, rawDownloads);
+      const view = computeDisplay(ghStars, rawDownloads);
       const prevS = shownStars;
       const prevD = shownDownloads;
       shownStars = view.stars;
@@ -2201,73 +2194,11 @@
     }
     window.__refreshStatsLabels = refreshLabels;
 
-    async function fetchWebStars() {
-      try {
-        const res = await fetch(ABACUS_GET, { cache: "no-store" });
-        if (res.status === 404) return 0;
-        if (!res.ok) return null;
-        const data = await res.json();
-        return Number(data.value) || 0;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function handleStarClick() {
-      const dict = I18N[currentLang] || I18N["zh-tw"];
+    function handleStarClick() {
       const starPill = host.querySelector("[data-stat-pill='stars']");
-      const starWrap = host.querySelector("[data-stat-wrap='stars']");
-      const ghBtnLbl = dict["toast.starGhBtn"] || "GitHub →";
-
-      if (isLocallyStarred()) {
-        if (starPill) triggerBurst(starPill, "is-star-burst");
-        if (window.__showSiteToast) {
-          window.__showSiteToast(dict["toast.starAlready"] || "Already starred", "gold", ghBtnLbl);
-        }
-        fetchLive(true);
-        return;
-      }
-
-      if (starHitInFlight) return;
-      starHitInFlight = true;
-      writeJson(STAR_KEY, { starred: true, ts: Date.now() });
-
-      const prevTotal = shownStars;
-      webStars = webStars + 1;
-      shownStars = ghStars + webStars;
-      persistCache();
-
-      if (starPill) {
-        starPill.classList.add("is-starred");
-        starPill.setAttribute("aria-pressed", "true");
-        starPill.title = getTips(true).starTip;
-        triggerBurst(starPill, "is-star-burst");
-      }
-      rollNumber(starWrap, prevTotal, shownStars);
-      if (window.__showSiteToast) {
-        window.__showSiteToast(dict["toast.starSynced"] || "Starred · Synced live", "gold", ghBtnLbl);
-      }
-
-      try {
-        const res = await fetch(ABACUS_HIT, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const cloudVal = Number(data.value);
-          if (!Number.isNaN(cloudVal) && cloudVal >= 0) {
-            const beforeSync = shownStars;
-            webStars = cloudVal;
-            shownStars = ghStars + webStars;
-            persistCache();
-            if (shownStars !== beforeSync) {
-              rollNumber(starWrap, beforeSync, shownStars);
-            }
-          }
-        }
-      } catch (_) {
-        // Keep optimistic local illumination when offline
-      } finally {
-        starHitInFlight = false;
-      }
+      if (starPill) triggerBurst(starPill, "is-star-burst");
+      window.open(`https://github.com/${REPO}`, "_blank", "noopener");
+      fetchLive(true);
     }
 
     function bumpDownload() {
@@ -2288,44 +2219,29 @@
       if (force && Date.now() - lastFetchTs < MANUAL_THROTTLE_MS) return;
       inFlight = true;
       try {
-        const [ghResult, cloudWebStars] = await Promise.all([
-          (async () => {
-            try {
-              const [repoRes, relRes] = await Promise.all([
-                fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-store" }),
-                fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { cache: "no-store" }),
-              ]);
-              if (!repoRes.ok || !relRes.ok) return null;
-              const repoData = await repoRes.json();
-              const relData = await relRes.json();
-              const stars = Number(repoData.stargazers_count) || 0;
-              const downloads = Array.isArray(relData)
-                ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
-                : 0;
-              return { stars, downloads };
-            } catch (_) {
-              return null;
-            }
-          })(),
-          fetchWebStars(),
+        const [repoRes, relRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-store" }),
+          fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { cache: "no-store" }),
         ]);
-
-        const nextGh = ghResult ? ghResult.stars : ghStars;
-        const nextDl = ghResult ? ghResult.downloads : rawDownloads;
-        const nextWeb = cloudWebStars !== null ? cloudWebStars : webStars;
-        if (!ghResult && cloudWebStars === null) return;
+        if (!repoRes.ok || !relRes.ok) return;
+        const repoData = await repoRes.json();
+        const relData = await relRes.json();
+        const nextGh = Number(repoData.stargazers_count) || 0;
+        const nextDl = Array.isArray(relData)
+          ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
+          : 0;
 
         lastFetchTs = Date.now();
         ghStars = nextGh;
-        webStars = nextWeb;
         rawDownloads = nextDl;
         persistCache();
-        renderStats(nextGh, nextWeb, nextDl, true);
+        renderStats(nextGh, nextDl, true);
 
         if (notify && window.__showSiteToast) {
           const dict = I18N[currentLang] || I18N["zh-tw"];
           window.__showSiteToast(dict["toast.synced"] || "Synced with GitHub");
         }
+      } catch (_) {
       } finally {
         inFlight = false;
       }
@@ -2335,10 +2251,9 @@
     const cached = readJson(CACHE_KEY);
     if (cached) {
       const cGh = Number(cached.ghStars) || 0;
-      const cWeb = Number(cached.webStars) || 0;
       const cDl = Number(cached.downloads) || 0;
-      if (cGh > 0 || cWeb > 0 || cDl > 0) {
-        renderStats(cGh, cWeb, cDl, false);
+      if (cGh > 0 || cDl > 0) {
+        renderStats(cGh, cDl, false);
       }
     }
     fetchLive(false);
