@@ -260,6 +260,7 @@
       "cl.title": "更新紀錄",
       "cl.fullLog": "完整日誌 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v139": "全面支援俄語（6 語言完整覆蓋）、設定選單質感與微動效升級、純白淺色主題精修與回放控制條鎖定/儲存。",
       "cl.v138": "接入 AC 原生回放控制、新增獨立局部小地圖、踏板高度模組化與 4 大分類側欄重整。",
       "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
       "cl.v137": "修復回放暫停畫面抖動、回放排名錯亂並降低回放縮略圖與毛玻璃 GPU 負載。",
@@ -420,6 +421,7 @@
       "cl.title": "更新记录",
       "cl.fullLog": "完整日志 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v139": "全面支持俄语（6 语言完整覆盖）、设置菜单质感与微动效升级、纯白浅色主题精修与回放控制条锁定/保存。",
       "cl.v138": "接入 AC 原生回放控制、新增独立局部小地图、踏板高度模块化与 4 大分类侧栏重整。",
       "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
       "cl.v137": "修复回放暂停画面抖动、回放排名错乱并降低回放缩略图与毛玻璃 GPU 负载。",
@@ -580,6 +582,7 @@
       "cl.title": "Changelog",
       "cl.fullLog": "Full Log ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v139": "Full Russian support (6 languages), upgraded glass UI & micro-animations, refined light theme, and replay lock/save controls.",
       "cl.v138": "Native AC replay controls, standalone mini map, modular pedal widgets, and 4-group sidebar.",
       "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
       "cl.v137": "Fixed replay pause jitter, replay ranking bugs, and reduced replay thumbnail & blur GPU load.",
@@ -740,6 +743,7 @@
       "cl.title": "Обновления",
       "cl.fullLog": "Весь список ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v139": "Полная поддержка русского (6 языков), обновлённый стиль меню и анимации, светлая тема и блокировка/сохранение повтора.",
       "cl.v138": "Нативное управление повтором AC, отдельная мини-карта, модульные педали и меню из 4 групп.",
       "cl.v136": "Добавлена светлая тема «Чистый белый» и расширена галерея до 46 рулей.",
       "cl.v137": "Исправлена тряска на паузе и порядок позиций в повторе, снижена нагрузка на GPU.",
@@ -752,14 +756,14 @@
   };
 
   let remoteVersion = {
-    version: "1.3.9",
+    version: "1.4.0",
     date: "2027-01-02",
-    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.3.9`,
+    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.4.0`,
     notes: {
-      "zh-tw": "【提醒】更新前請先在「一般 → 佈局方案」儲存或匯出目前佈局，避免更新後找不到原排版。\n1. 全面支援俄語（6 語言完整覆蓋）：新增全套俄語譯文、設定搜尋關鍵詞及 55 個 AC 常用應用俄語名稱。\n2. 設定選單材質與微動效全面升級：重製玻璃高光邊緣、雙層陰影、Montserrat 品牌標題、quart-out 緩動及無縫行內方案重新命名。\n3. 純白淺色主題全鏈路精修：修復轉速燈預覽、側欄與取色器對比度，全域消除異常紅色輸入選區。\n4. 回放控制條體驗與效能升級：新增防誤觸鎖定鍵與一鍵儲存鍵，修復拖曳回放條誤拽踏板並大幅降低回放佔用。\n5. 右側欄與視窗交互全面修復：徹底解決零視窗側欄死鎖與原生側欄切換異常，補全小地圖與分離踏板浮窗同步。",
-      "zh-cn": "【提醒】更新前请先在「常规 → 布局方案」保存或导出当前布局，避免更新后找不到原排版。\n1. 全面支持俄语（6 语言完整覆盖）：新增全套俄语译文、设置搜索关键词及 55 个 AC 常用应用俄语名称。\n2. 设置菜单材质与微动效全面升级：重制玻璃高光边缘、双层投影、Montserrat 品牌标题、quart-out 缓动及无缝行内方案重命名。\n3. 纯白浅色主题全链路精修：修复转速灯预览、侧栏与取色器对比度，全局消除异常红色输入选区。\n4. 回放控制条体验与性能升级：新增防误触锁定键与一键保存键，修复拖曳回放条误拽踏板并大幅降低回放占用。\n5. 右侧栏与窗口交互全面修复：彻底解决零窗口侧栏死锁与原生侧栏切换异常，补全小地图与分离踏板浮窗同步。",
-      en: "Tip: Save or export your current layout under General → Profiles before updating.\n1. Full Russian support (6 languages): Complete ru.json translation, settings search keywords, and 55 AC/CSP app names in Russian.\n2. Upgraded menu craft & micro-animations: Specular glass rim, dual-layer shadows, Montserrat brand wordmark, quart-out easing, and seamless inline profile rename.\n3. Refined light theme across the UI: Fixed RPM preview housing, sidebar/color-picker contrast, and eliminated stray red text selection highlights.\n4. Replay bar polish & performance: Added lock toggle and one-click Save button, stopped accidental pedal drag while scrubbing, and cut replay CPU/GPU load.\n5. Sidebar & window interaction fixes: Eliminated zero-window sidebar deadlock, stabilized native taskbar switching, and synced Mini Map & detached pedal widgets.",
-      ru: "Совет: сохраните или экспортируйте текущую раскладку в Общие → Профили перед обновлением.\n1. Полная поддержка русского языка (6 языков): Полный перевод ru.json, поиск по настройкам и 55 названий приложений AC/CSP на русском.\n2. Обновлённый стиль меню и анимации: Стеклянный блик по краю, двойные тени, логотип Montserrat, плавность quart-out и переименование профилей на месте.\n3. Доработка светлой темы: Исправлен контраст боковой панели, превью RPM, палитры и убрано красное выделение текста.\n4. Панель повтора и производительность: Добавлены блокировка и кнопка сохранения, исправлено перетаскивание педалей при перемотке, снижена нагрузка CPU/GPU.\n5. Исправления боковой панели и окон: Устранена блокировка при скрытых окнах, стабилизировано переключение панелей и синхронизация мини-карты и виджетов педалей.",
+      "zh-tw": "【提醒】本版首次將應用名稱永久固定為 LEGEND HUD，升級後僅需重新確認或載入一次「一般 → 佈局方案」，此後所有更新皆自動保留排版。\n1. 燃油計算系統全面重構：僅採納完整有效飛行圈（跑滿 85% 里程、無進站/加油/瞬移，支援發車首圈），鎖定玩家自身車輛防止觀戰清空紀錄，修復限時賽向上取整與小油箱誤報警。\n2. 國內外免 VPN 7 路競速熱更新：內建 gh-proxy / Gcore / Fastly / Cloudflare 多路節點與最快鏡像記憶，支援清單撕裂自動回退 @main 自癒與單檔案自動重試。\n3. CSP 0.3.x 相容性加固：補齊根目錄 icon.png 與 [CORE] LAZY=NONE，加固啟動判空與鉤子註冊防護，杜絕新版 CSP 安裝後無圖示或未啟用。\n4. 永久固定應用名 LEGEND HUD：後續版本升級不再更動視窗座標前綴，徹底告別升級後 26 個視窗佈局重置。",
+      "zh-cn": "【提醒】本版首次将应用名称永久固定为 LEGEND HUD，升级后仅需重新确认或载入一次「常规 → 布局方案」，此后所有更新均自动保留排版。\n1. 燃油计算系统全面重构：仅采纳完整有效飞行圈（跑满 85% 里程、无进站/加油/瞬移，支持发车首圈），锁定玩家自身车辆防止观战清空记录，修复限时赛向上取整与小油箱误报警。\n2. 国内外免 VPN 7 路竞速热更新：内置 gh-proxy / Gcore / Fastly / Cloudflare 多路节点与最快镜像记忆，支持清单撕裂自动回退 @main 自愈与单文件自动重试。\n3. CSP 0.3.x 兼容性加固：补齐根目录 icon.png 与 [CORE] LAZY=NONE，加固启动判空与钩子注册防护，杜绝新版 CSP 安装后无图标或未激活。\n4. 永久固定应用名 LEGEND HUD：后续版本升级不再改变窗口坐标前缀，彻底告别升级后 26 个窗口布局重置。",
+      en: "Tip: This release permanently fixes the app name to LEGEND HUD. Re-apply your layout profile once after updating—future updates will keep all 26 window positions automatically.\n1. Fuel calculator overhaul: accepts only full valid flying laps (>=85% track length, no pit/refuel/teleport, grid start supported), locks sampling to player car 0 so spectating never wipes history, fixes timed-race ceiling rounding and small-tank alerts.\n2. VPN-free 7-mirror parallel updater race: built-in gh-proxy / Gcore / Fastly / Cloudflare mirrors with sticky fastest-mirror memory, automatic @main self-healing fallback, and per-file retry.\n3. CSP 0.3.x compatibility hardening: added root icon.png and [CORE] LAZY=NONE, plus startup nil guards and pcall-protected hook registration.\n4. Permanently fixed app NAME to LEGEND HUD so future upgrades preserve all 26 window positions and visibility states.",
+      ru: "Совет: В этой версии имя приложения навсегда зафиксировано как LEGEND HUD. После обновления примените профиль раскладки один раз — далее позиции окон будут сохраняться автоматически.\n1. Переработан расчёт топлива: учитываются только полные чистые круги (>=85% трассы, без пит-лейна и телепортов), фиксация на автомобиле игрока 0, исправлены гонки по времени и тревога для малого бака.\n2. Параллельное обновление через 7 зеркал без VPN: gh-proxy / Gcore / Fastly / Cloudflare с запоминанием самого быстрого зеркала, автовосстановлением @main и повтором загрузки.\n3. Усилена совместимость с CSP 0.3.x: добавлены корневой icon.png и [CORE] LAZY=NONE, защита pcall при старте и регистрации хуков.\n4. Имя приложения навсегда зафиксировано как LEGEND HUD — будущие обновления больше не сбрасывают позиции 26 окон.",
     },
   };
 
@@ -1504,7 +1508,7 @@
   }
 
   function renderChangelog() {
-    const ver = remoteVersion.version || "1.3.9";
+    const ver = remoteVersion.version || "1.4.0";
     const date = remoteVersion.date || "2027-01-02";
     const verTag = `V${ver}`;
 
