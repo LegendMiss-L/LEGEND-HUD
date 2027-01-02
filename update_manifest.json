@@ -773,9 +773,9 @@
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/updater.lua",
-      "size": 19845,
-      "crc": "4dbf9983",
-      "crc32": "4DBF9983"
+      "size": 20265,
+      "crc": "6dce85a9",
+      "crc32": "6DCE85A9"
     },
     {
       "path": "apps/lua/LEGEND-HUD/common/utils.lua",
