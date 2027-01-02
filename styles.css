@@ -120,11 +120,19 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] .lg-badge {
-  background: rgba(15, 20, 30, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-color: rgba(15, 23, 42, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 22px rgba(15, 23, 42, 0.12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(232, 239, 255, 0.72) 100%);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border-color: rgba(63, 110, 240, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 24px rgba(63, 110, 240, 0.14);
+}
+
+html[data-theme="light"] .nav-lg-img {
+  filter: brightness(0.12) drop-shadow(-1.5px 1.5px 0 rgba(63, 110, 240, 0.88));
+}
+
+html[data-theme="light"] .nav-left::before {
+  opacity: 0.45;
 }
 
 html[data-theme="light"] .nav-pills,
@@ -493,10 +501,33 @@ body.capture-mode .reveal {
 }
 
 .nav-left {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+}
+
+.nav-left::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 96px;
+  height: 34px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 35% 50%, rgba(var(--accent-rgb), 0.58) 0%, rgba(var(--accent-rgb), 0.22) 52%, transparent 78%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-logo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
 .nav-right {
@@ -510,35 +541,38 @@ body.capture-mode .reveal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  background: rgba(28, 30, 38, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.105);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px rgba(0, 0, 0, 0.38);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  background: linear-gradient(155deg, rgba(64, 76, 112, 0.62) 0%, rgba(28, 34, 52, 0.68) 100%);
+  border: 1px solid rgba(180, 200, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(76, 118, 245, 0.16), 0 10px 28px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   flex-shrink: 0;
 }
 
 .lg-badge:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  background: rgba(34, 37, 47, 0.66);
+  border-color: rgba(196, 212, 255, 0.3);
+  background: linear-gradient(155deg, rgba(76, 90, 132, 0.72) 0%, rgba(34, 41, 62, 0.76) 100%);
+  transform: scale(1.03);
 }
 
 .nav-lg-img {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
+  filter: drop-shadow(-1.5px 1.5px 0 rgba(86, 128, 255, 0.95)) drop-shadow(0 0 8px rgba(76, 118, 245, 0.35));
 }
 
 .nav-pills {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 40px;
+  height: 42px;
   padding: 4px;
   border-radius: 999px;
   background: rgba(28, 30, 38, 0.56);
@@ -570,7 +604,7 @@ body.capture-mode .reveal {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  height: 34px;
   padding: 0 15px;
   border-radius: 999px;
   font-size: 13.5px;
@@ -598,7 +632,7 @@ body.capture-mode .reveal {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
+  height: 42px;
   padding: 0 14px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -667,8 +701,8 @@ body.capture-mode .reveal {
 
 .theme-toggle-btn {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -727,7 +761,7 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
 .nav-outline-btn {
   display: inline-flex;
   align-items: center;
-  height: 40px;
+  height: 42px;
   padding: 0 16px;
   border-radius: 999px;
   font-size: 13px;
@@ -750,7 +784,7 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
 .nav-cta-btn {
   display: inline-flex;
   align-items: center;
-  height: 40px;
+  height: 42px;
   padding: 0 18px;
   border-radius: 999px;
   font-size: 13.5px;
@@ -770,8 +804,8 @@ html[data-theme="light"] .theme-toggle-btn .icon-moon {
 /* Mobile Menu Button & Drawer */
 .nav-burger {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
   background: rgba(28, 30, 38, 0.56);
   border: 1px solid rgba(255, 255, 255, 0.105);
