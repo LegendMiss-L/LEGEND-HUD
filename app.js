@@ -1798,7 +1798,7 @@
 
   async function fetchLiveVersion() {
     if (captureMode) return;
-    for (const url of [`${RAW_BASE}version.json`, `${CDN_BASE}version.json`]) {
+    for (const url of [`./version.json?t=${Date.now()}`, `${RAW_BASE}version.json?t=${Date.now()}`, `${CDN_BASE}version.json`]) {
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) continue;
