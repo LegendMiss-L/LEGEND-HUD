@@ -211,11 +211,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "即時同步自 GitHub · 點擊刷新",
-      "stats.starTip": "點亮星標並前往 GitHub 同步你的 Star",
-      "stats.starredTip": "已點亮星標 · 點擊管理或刷新",
+      "stats.starTip": "點擊直接點亮星標（全站即時同步，無需跳轉）",
+      "stats.starredTip": "已點亮星標 · 感謝支持",
       "stats.dlTip": "GitHub 即時下載總數 · 點擊立即同步",
-      "toast.starOpen": "已點亮星標 · 正在開啟 GitHub 同步你的 Star",
-      "toast.starRemoved": "已取消本機星標狀態",
+      "toast.starSynced": "已點亮星標 · 全球計數已即時同步",
+      "toast.starAlready": "你已經點亮過星標了 · 感謝支持",
+      "toast.starGhBtn": "GitHub →",
       "toast.synced": "已與 GitHub 同步最新數據",
       "toast.download": "已開始下載 · 拖入 Content Manager 即可安裝，更新前建議先儲存佈局",
       "faq.title": "常見問題",
@@ -370,11 +371,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "实时同步自 GitHub · 点击刷新",
-      "stats.starTip": "点亮星标并前往 GitHub 同步你的 Star",
-      "stats.starredTip": "已点亮星标 · 点击管理或刷新",
+      "stats.starTip": "点击直接点亮星标（全站实时同步，无需跳转）",
+      "stats.starredTip": "已点亮星标 · 感谢支持",
       "stats.dlTip": "GitHub 实时下载总数 · 点击立即同步",
-      "toast.starOpen": "已点亮星标 · 正在打开 GitHub 同步你的 Star",
-      "toast.starRemoved": "已取消本机星标状态",
+      "toast.starSynced": "已点亮星标 · 全球计数已实时同步",
+      "toast.starAlready": "你已经点亮过星标了 · 感谢支持",
+      "toast.starGhBtn": "GitHub →",
       "toast.synced": "已与 GitHub 同步最新数据",
       "toast.download": "已开始下载 · 拖入 Content Manager 即可安装，更新前建议先保存布局",
       "faq.title": "常见问题",
@@ -529,11 +531,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "Live from GitHub · Click to refresh",
-      "stats.starTip": "Light up the star and sync it on GitHub",
-      "stats.starredTip": "Starred · Click to manage or sync",
+      "stats.starTip": "Click to light up the star (synced live, no redirect)",
+      "stats.starredTip": "Starred · Thanks for your support",
       "stats.dlTip": "Live GitHub downloads · Click to sync now",
-      "toast.starOpen": "Starred · Opening GitHub to sync your Star",
-      "toast.starRemoved": "Removed local star state",
+      "toast.starSynced": "Starred · Synced live across all visitors",
+      "toast.starAlready": "Already starred · Thanks for your support",
+      "toast.starGhBtn": "GitHub →",
       "toast.synced": "Synced latest stats from GitHub",
       "toast.download": "Download started · Drop into Content Manager to install (save your layout first)",
       "faq.title": "FAQ",
@@ -688,11 +691,12 @@
       "stats.stars": "Stars",
       "stats.downloads": "Скачиваний",
       "stats.liveTip": "Данные GitHub в реальном времени · Нажмите для обновления",
-      "stats.starTip": "Зажгите звезду и подтвердите Star на GitHub",
-      "stats.starredTip": "Звезда отмечена · Нажмите для управления или обновления",
+      "stats.starTip": "Нажмите, чтобы зажечь звезду (мгновенная синхронизация)",
+      "stats.starredTip": "Звезда отмечена · Спасибо за поддержку",
       "stats.dlTip": "Загрузки с GitHub в реальном времени · Нажмите для синхронизации",
-      "toast.starOpen": "Звезда зажжена · Открываем GitHub для синхронизации Star",
-      "toast.starRemoved": "Локальная отметка звезды снята",
+      "toast.starSynced": "Звезда зажжена · Счётчик синхронизирован для всех",
+      "toast.starAlready": "Вы уже отметили звезду · Спасибо за поддержку",
+      "toast.starGhBtn": "GitHub →",
       "toast.synced": "Данные синхронизированы с GitHub",
       "toast.download": "Загрузка началась · Перетащите архив в Content Manager (сохраните раскладку перед обновлением)",
       "faq.title": "Частые вопросы",
@@ -2004,32 +2008,34 @@
     });
   }
 
-  // ===== Live GitHub Community Stats (Animated Star + Rolling Downloads + Auto Sync) =====
+  // ===== Live Community Stats (GitHub Stars + Free Abacus Cloud Stars + Rolling Downloads) =====
   function initCommunityStats() {
     const host = document.getElementById("hero-stats");
     if (!host || captureMode) return;
 
-    const CACHE_KEY = "legend_gh_stats_v2";
-    const STAR_KEY = "legend_gh_starred_v1";
+    const CACHE_KEY = "legend_gh_stats_v3";
+    const STAR_KEY = "legend_web_starred_v1";
     const DL_OPT_KEY = "legend_gh_dl_opt_v1";
+    const ABACUS_GET = "https://abacus.jasoncameron.dev/get/legendmiss-l.github.io/web-stars";
+    const ABACUS_HIT = "https://abacus.jasoncameron.dev/hit/legendmiss-l.github.io/web-stars";
     const POLL_MS = 60 * 1000;
     const VIS_MIN_AGE_MS = 15 * 1000;
     const MANUAL_THROTTLE_MS = 3 * 1000;
     const OPT_TTL_MS = 5 * 60 * 1000;
-    const REPO_URL = `https://github.com/${REPO}`;
 
     const SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
     const SPARK_DIST = [17, 16, 18, 17, 16, 18];
     const STAR_ICON_HTML = `<span class="stat-star-wrap" aria-hidden="true"><svg class="stat-star-svg" viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>${SPARK_ANGLES.map((a, i) => `<i class="star-spark" style="--a:${a}deg;--d:${SPARK_DIST[i]}px"></i>`).join("")}</span>`;
     const DL_ICON_HTML = `<span class="stat-dl-icon" aria-hidden="true"><svg class="stat-dl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span>`;
 
-    let rawStars = 0;
+    let ghStars = 0;
+    let webStars = 0;
     let rawDownloads = 0;
     let shownStars = 0;
     let shownDownloads = 0;
     let lastFetchTs = 0;
     let inFlight = false;
-    let pendingReturnSync = false;
+    let starHitInFlight = false;
 
     function readJson(key) {
       try {
@@ -2047,10 +2053,9 @@
       } catch (_) {}
     }
 
-    function getStarState() {
+    function isLocallyStarred() {
       const s = readJson(STAR_KEY);
-      if (s && s.starred === true) return { starred: true, baseStars: Number(s.baseStars) || 0, ts: Number(s.ts) || 0 };
-      return { starred: false, baseStars: 0, ts: 0 };
+      return Boolean(s && s.starred === true);
     }
 
     function getDlOpt() {
@@ -2065,13 +2070,7 @@
       return Number(n || 0).toLocaleString("en-US");
     }
 
-    function computeDisplay(rStars, rDl) {
-      const st = getStarState();
-      let dStars = rStars;
-      if (st.starred && rStars <= st.baseStars) {
-        dStars = st.baseStars + 1;
-      }
-
+    function computeDisplay(nextGhStars, nextWebStars, rDl) {
       const dlOpt = getDlOpt();
       let dDl = rDl;
       if (dlOpt) {
@@ -2081,7 +2080,11 @@
           dDl = dlOpt.baseDl + dlOpt.delta;
         }
       }
-      return { stars: dStars, downloads: dDl, starred: st.starred };
+      return {
+        stars: (Number(nextGhStars) || 0) + (Number(nextWebStars) || 0),
+        downloads: dDl,
+        starred: isLocallyStarred(),
+      };
     }
 
     function triggerBurst(pill, cls) {
@@ -2124,11 +2127,16 @@
       };
     }
 
-    function renderStats(rStars, rDl, animate = false) {
-      if (!rStars && !rDl) return;
-      rawStars = rStars;
-      rawDownloads = rDl;
-      const view = computeDisplay(rStars, rDl);
+    function persistCache() {
+      writeJson(CACHE_KEY, { ts: lastFetchTs || Date.now(), ghStars, webStars, downloads: rawDownloads });
+    }
+
+    function renderStats(nextGhStars, nextWebStars, rDl, animate = false) {
+      if (!nextGhStars && !nextWebStars && !rDl) return;
+      ghStars = Number(nextGhStars) || 0;
+      webStars = Number(nextWebStars) || 0;
+      rawDownloads = Number(rDl) || 0;
+      const view = computeDisplay(ghStars, webStars, rawDownloads);
       const prevS = shownStars;
       const prevD = shownDownloads;
       shownStars = view.stars;
@@ -2175,8 +2183,7 @@
     }
 
     function refreshLabels() {
-      const st = getStarState();
-      const t = getTips(st.starred);
+      const t = getTips(isLocallyStarred());
       const sLbl = host.querySelector("[data-stat-lbl='stars']");
       const dLbl = host.querySelector("[data-stat-lbl='downloads']");
       const starPill = host.querySelector("[data-stat-pill='stars']");
@@ -2188,45 +2195,72 @@
     }
     window.__refreshStatsLabels = refreshLabels;
 
-    function handleStarClick() {
+    async function fetchWebStars() {
+      try {
+        const res = await fetch(ABACUS_GET, { cache: "no-store" });
+        if (res.status === 404) return 0;
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Number(data.value) || 0;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function handleStarClick() {
       const dict = I18N[currentLang] || I18N["zh-tw"];
-      const st = getStarState();
       const starPill = host.querySelector("[data-stat-pill='stars']");
       const starWrap = host.querySelector("[data-stat-wrap='stars']");
+      const ghBtnLbl = dict["toast.starGhBtn"] || "GitHub →";
 
-      if (!st.starred) {
-        const base = rawStars;
-        writeJson(STAR_KEY, { starred: true, baseStars: base, ts: Date.now() });
-        const prev = shownStars;
-        shownStars = base + 1;
-        if (starPill) {
-          starPill.classList.add("is-starred");
-          starPill.setAttribute("aria-pressed", "true");
-          starPill.title = getTips(true).starTip;
-          triggerBurst(starPill, "is-star-burst");
-        }
-        rollNumber(starWrap, prev, shownStars);
-        if (window.__showSiteToast) window.__showSiteToast(dict["toast.starOpen"] || "Starred · Opening GitHub", "gold");
-        pendingReturnSync = true;
-        setTimeout(() => {
-          window.open(REPO_URL, "_blank", "noopener,noreferrer");
-        }, 520);
-      } else if (rawStars <= st.baseStars) {
-        writeJson(STAR_KEY, null);
-        const prev = shownStars;
-        shownStars = rawStars;
-        if (starPill) {
-          starPill.classList.remove("is-starred");
-          starPill.setAttribute("aria-pressed", "false");
-          starPill.title = getTips(false).starTip;
-        }
-        rollNumber(starWrap, prev, shownStars);
-        if (window.__showSiteToast) window.__showSiteToast(dict["toast.starRemoved"] || "Removed star state");
-      } else {
+      if (isLocallyStarred()) {
         if (starPill) triggerBurst(starPill, "is-star-burst");
-        pendingReturnSync = true;
+        if (window.__showSiteToast) {
+          window.__showSiteToast(dict["toast.starAlready"] || "Already starred", "gold", ghBtnLbl);
+        }
         fetchLive(true);
-        window.open(REPO_URL, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      if (starHitInFlight) return;
+      starHitInFlight = true;
+      writeJson(STAR_KEY, { starred: true, ts: Date.now() });
+
+      const prevTotal = shownStars;
+      webStars = webStars + 1;
+      shownStars = ghStars + webStars;
+      persistCache();
+
+      if (starPill) {
+        starPill.classList.add("is-starred");
+        starPill.setAttribute("aria-pressed", "true");
+        starPill.title = getTips(true).starTip;
+        triggerBurst(starPill, "is-star-burst");
+      }
+      rollNumber(starWrap, prevTotal, shownStars);
+      if (window.__showSiteToast) {
+        window.__showSiteToast(dict["toast.starSynced"] || "Starred · Synced live", "gold", ghBtnLbl);
+      }
+
+      try {
+        const res = await fetch(ABACUS_HIT, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const cloudVal = Number(data.value);
+          if (!Number.isNaN(cloudVal) && cloudVal >= 0) {
+            const beforeSync = shownStars;
+            webStars = cloudVal;
+            shownStars = ghStars + webStars;
+            persistCache();
+            if (shownStars !== beforeSync) {
+              rollNumber(starWrap, beforeSync, shownStars);
+            }
+          }
+        }
+      } catch (_) {
+        // Keep optimistic local illumination when offline
+      } finally {
+        starHitInFlight = false;
       }
     }
 
@@ -2248,35 +2282,58 @@
       if (force && Date.now() - lastFetchTs < MANUAL_THROTTLE_MS) return;
       inFlight = true;
       try {
-        const [repoRes, relRes] = await Promise.all([
-          fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-store" }),
-          fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { cache: "no-store" }),
+        const [ghResult, cloudWebStars] = await Promise.all([
+          (async () => {
+            try {
+              const [repoRes, relRes] = await Promise.all([
+                fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-store" }),
+                fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { cache: "no-store" }),
+              ]);
+              if (!repoRes.ok || !relRes.ok) return null;
+              const repoData = await repoRes.json();
+              const relData = await relRes.json();
+              const stars = Number(repoData.stargazers_count) || 0;
+              const downloads = Array.isArray(relData)
+                ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
+                : 0;
+              return { stars, downloads };
+            } catch (_) {
+              return null;
+            }
+          })(),
+          fetchWebStars(),
         ]);
-        if (!repoRes.ok || !relRes.ok) return;
-        const repoData = await repoRes.json();
-        const relData = await relRes.json();
-        const stars = Number(repoData.stargazers_count) || 0;
-        const downloads = Array.isArray(relData)
-          ? relData.reduce((sum, rel) => sum + (Array.isArray(rel.assets) ? rel.assets.reduce((s, a) => s + (Number(a.download_count) || 0), 0) : 0), 0)
-          : 0;
+
+        const nextGh = ghResult ? ghResult.stars : ghStars;
+        const nextDl = ghResult ? ghResult.downloads : rawDownloads;
+        const nextWeb = cloudWebStars !== null ? cloudWebStars : webStars;
+        if (!ghResult && cloudWebStars === null) return;
+
         lastFetchTs = Date.now();
-        writeJson(CACHE_KEY, { ts: lastFetchTs, stars, downloads });
-        renderStats(stars, downloads, true);
+        ghStars = nextGh;
+        webStars = nextWeb;
+        rawDownloads = nextDl;
+        persistCache();
+        renderStats(nextGh, nextWeb, nextDl, true);
+
         if (notify && window.__showSiteToast) {
           const dict = I18N[currentLang] || I18N["zh-tw"];
           window.__showSiteToast(dict["toast.synced"] || "Synced with GitHub");
         }
-      } catch (_) {
-        // Keep last cached values silently on rate limit or offline
       } finally {
         inFlight = false;
       }
     }
 
-    // Immediate zero-flicker paint from cache, then fresh live sync
+    // Immediate zero-flicker paint from cache, then live sync
     const cached = readJson(CACHE_KEY);
-    if (cached && (cached.stars > 0 || cached.downloads > 0)) {
-      renderStats(Number(cached.stars) || 0, Number(cached.downloads) || 0, false);
+    if (cached) {
+      const cGh = Number(cached.ghStars) || 0;
+      const cWeb = Number(cached.webStars) || 0;
+      const cDl = Number(cached.downloads) || 0;
+      if (cGh > 0 || cWeb > 0 || cDl > 0) {
+        renderStats(cGh, cWeb, cDl, false);
+      }
     }
     fetchLive(false);
 
@@ -2298,15 +2355,9 @@
       if (document.visibilityState === "visible") fetchLive(false);
     }, POLL_MS);
 
-    // Sync promptly when returning from GitHub or switching back to tab
     function onReturn() {
       if (document.visibilityState !== "visible") return;
-      if (pendingReturnSync) {
-        pendingReturnSync = false;
-        fetchLive(false);
-      } else if (Date.now() - lastFetchTs > VIS_MIN_AGE_MS) {
-        fetchLive(false);
-      }
+      if (Date.now() - lastFetchTs > VIS_MIN_AGE_MS) fetchLive(false);
     }
     document.addEventListener("visibilitychange", onReturn);
     window.addEventListener("focus", onReturn);
@@ -2363,6 +2414,7 @@
   function initDownloadToast() {
     const toast = document.getElementById("dl-toast");
     const txtEl = document.getElementById("dl-toast-txt");
+    const linkEl = document.getElementById("dl-toast-link");
     if (!toast) return;
     let timer = null;
 
@@ -2375,17 +2427,28 @@
       }
     }
 
-    function showToast(msg, variant) {
+    function showToast(msg, variant, actionLabel) {
       if (txtEl) {
         txtEl.textContent = msg || I18N[currentLang]["toast.download"] || "";
+      }
+      if (linkEl) {
+        if (actionLabel) {
+          linkEl.textContent = actionLabel;
+          linkEl.hidden = false;
+        } else {
+          linkEl.hidden = true;
+        }
       }
       toast.classList.toggle("is-gold", variant === "gold");
       toast.classList.add("open");
       toast.setAttribute("aria-hidden", "false");
       if (timer) clearTimeout(timer);
-      timer = setTimeout(hideToast, 4200);
+      timer = setTimeout(hideToast, actionLabel ? 5200 : 4200);
     }
 
+    if (linkEl) {
+      linkEl.addEventListener("click", (e) => e.stopPropagation());
+    }
     window.__showSiteToast = showToast;
     toast.addEventListener("click", hideToast);
     document.querySelectorAll('a[href*="LEGEND-HUD-CN.zip"]').forEach((link) => {
