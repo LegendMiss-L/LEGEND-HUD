@@ -260,6 +260,7 @@
       "cl.title": "更新紀錄",
       "cl.fullLog": "完整日誌 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v140": "燃油計算系統全面重構、國內外免 VPN 7 路競速熱更新、CSP 0.3.x 相容加固與固定應用名 LEGEND HUD。",
       "cl.v139": "全面支援俄語（6 語言完整覆蓋）、設定選單質感與微動效升級、純白淺色主題精修與回放控制條鎖定/儲存。",
       "cl.v138": "接入 AC 原生回放控制、新增獨立局部小地圖、踏板高度模組化與 4 大分類側欄重整。",
       "cl.v136": "新增「純淨白 (淺色)」選單主題並擴充方向盤圖庫至 46 款品牌方向盤。",
@@ -421,6 +422,7 @@
       "cl.title": "更新记录",
       "cl.fullLog": "完整日志 ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v140": "燃油计算系统全面重构、国内外免 VPN 7 路竞速热更新、CSP 0.3.x 兼容加固与固定应用名 LEGEND HUD。",
       "cl.v139": "全面支持俄语（6 语言完整覆盖）、设置菜单质感与微动效升级、纯白浅色主题精修与回放控制条锁定/保存。",
       "cl.v138": "接入 AC 原生回放控制、新增独立局部小地图、踏板高度模块化与 4 大分类侧栏重整。",
       "cl.v136": "新增「纯净白 (浅色)」菜单主题并扩充方向盘图库至 46 款品牌方向盘。",
@@ -582,6 +584,7 @@
       "cl.title": "Changelog",
       "cl.fullLog": "Full Log ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v140": "Overhauled fuel calculator, VPN-free 7-mirror updater, CSP 0.3.x hardening, and fixed LEGEND HUD app name.",
       "cl.v139": "Full Russian support (6 languages), upgraded glass UI & micro-animations, refined light theme, and replay lock/save controls.",
       "cl.v138": "Native AC replay controls, standalone mini map, modular pedal widgets, and 4-group sidebar.",
       "cl.v136": "Added Pure White (Light) menu theme and expanded the wheel gallery to 46 brand wheels.",
@@ -743,6 +746,7 @@
       "cl.title": "Обновления",
       "cl.fullLog": "Весь список ↗",
       "cl.viewRelease": "Release ↗",
+      "cl.v140": "Новый расчёт топлива, обновление через 7 зеркал без VPN, защита CSP 0.3.x и фиксированное имя LEGEND HUD.",
       "cl.v139": "Полная поддержка русского (6 языков), обновлённый стиль меню и анимации, светлая тема и блокировка/сохранение повтора.",
       "cl.v138": "Нативное управление повтором AC, отдельная мини-карта, модульные педали и меню из 4 групп.",
       "cl.v136": "Добавлена светлая тема «Чистый белый» и расширена галерея до 46 рулей.",
@@ -756,14 +760,14 @@
   };
 
   let remoteVersion = {
-    version: "1.4.0",
-    date: "2027-01-02",
-    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.4.0`,
+    version: "1.4.1",
+    date: "2027-01-03",
+    releaseUrl: `https://github.com/${REPO}/releases/tag/v1.4.1`,
     notes: {
-      "zh-tw": "【提醒】本版首次將應用名稱永久固定為 LEGEND HUD，升級後僅需重新確認或載入一次「一般 → 佈局方案」，此後所有更新皆自動保留排版。\n1. 燃油計算系統全面重構：僅採納完整有效飛行圈（跑滿 85% 里程、無進站/加油/瞬移，支援發車首圈），鎖定玩家自身車輛防止觀戰清空紀錄，修復限時賽向上取整與小油箱誤報警。\n2. 國內外免 VPN 7 路競速熱更新：內建 gh-proxy / Gcore / Fastly / Cloudflare 多路節點與最快鏡像記憶，支援清單撕裂自動回退 @main 自癒與單檔案自動重試。\n3. CSP 0.3.x 相容性加固：補齊根目錄 icon.png 與 [CORE] LAZY=NONE，加固啟動判空與鉤子註冊防護，杜絕新版 CSP 安裝後無圖示或未啟用。\n4. 永久固定應用名 LEGEND HUD：後續版本升級不再更動視窗座標前綴，徹底告別升級後 26 個視窗佈局重置。",
-      "zh-cn": "【提醒】本版首次将应用名称永久固定为 LEGEND HUD，升级后仅需重新确认或载入一次「常规 → 布局方案」，此后所有更新均自动保留排版。\n1. 燃油计算系统全面重构：仅采纳完整有效飞行圈（跑满 85% 里程、无进站/加油/瞬移，支持发车首圈），锁定玩家自身车辆防止观战清空记录，修复限时赛向上取整与小油箱误报警。\n2. 国内外免 VPN 7 路竞速热更新：内置 gh-proxy / Gcore / Fastly / Cloudflare 多路节点与最快镜像记忆，支持清单撕裂自动回退 @main 自愈与单文件自动重试。\n3. CSP 0.3.x 兼容性加固：补齐根目录 icon.png 与 [CORE] LAZY=NONE，加固启动判空与钩子注册防护，杜绝新版 CSP 安装后无图标或未激活。\n4. 永久固定应用名 LEGEND HUD：后续版本升级不再改变窗口坐标前缀，彻底告别升级后 26 个窗口布局重置。",
-      en: "Tip: This release permanently fixes the app name to LEGEND HUD. Re-apply your layout profile once after updating—future updates will keep all 26 window positions automatically.\n1. Fuel calculator overhaul: accepts only full valid flying laps (>=85% track length, no pit/refuel/teleport, grid start supported), locks sampling to player car 0 so spectating never wipes history, fixes timed-race ceiling rounding and small-tank alerts.\n2. VPN-free 7-mirror parallel updater race: built-in gh-proxy / Gcore / Fastly / Cloudflare mirrors with sticky fastest-mirror memory, automatic @main self-healing fallback, and per-file retry.\n3. CSP 0.3.x compatibility hardening: added root icon.png and [CORE] LAZY=NONE, plus startup nil guards and pcall-protected hook registration.\n4. Permanently fixed app NAME to LEGEND HUD so future upgrades preserve all 26 window positions and visibility states.",
-      ru: "Совет: В этой версии имя приложения навсегда зафиксировано как LEGEND HUD. После обновления примените профиль раскладки один раз — далее позиции окон будут сохраняться автоматически.\n1. Переработан расчёт топлива: учитываются только полные чистые круги (>=85% трассы, без пит-лейна и телепортов), фиксация на автомобиле игрока 0, исправлены гонки по времени и тревога для малого бака.\n2. Параллельное обновление через 7 зеркал без VPN: gh-proxy / Gcore / Fastly / Cloudflare с запоминанием самого быстрого зеркала, автовосстановлением @main и повтором загрузки.\n3. Усилена совместимость с CSP 0.3.x: добавлены корневой icon.png и [CORE] LAZY=NONE, защита pcall при старте и регистрации хуков.\n4. Имя приложения навсегда зафиксировано как LEGEND HUD — будущие обновления больше не сбрасывают позиции 26 окон.",
+      "zh-tw": "【提醒】本版繼續保持固定應用名 LEGEND HUD，升級後自動保留 26 個視窗佈局與自訂資料。\n1. 長耐力賽排行榜與相對間距全面適配：重構大差距演算法告別假 +0.0 與 ∞、超過 60s 自動切為 +1:22 格式、高對比度清晰配色與緊湊套圈縮寫，並修復進站策略套圈車誤算掉名次。\n2. 盲區雷達多元化自訂升級：新增自動顯示距離、整體透明度、最低啟用車速、維修區自動隱藏、僅顯示兩側與後方及貼近預警靈敏度調節，消除空雷達誤彈出並補齊立交橋垂直高度過濾。\n3. 回放與耐力賽實戰 Bug 全面清理：徹底隔離回放/觀戰對時間差 PB、賽事提示、快車提醒、圈速分段、賽旗、車損與限速牌的干擾，紐北時間差採樣精度翻倍至 6000 桶，修復耐力計時發車倒數偷跑與 mod 車後輪胎壓兜底。\n4. 方案改名與交互細節修復：徹底修復個人佈局存檔改名失效及二次點擊變小模糊問題，統一方案儲存顯式讀寫並屏蔽側欄/分段輸入時的快捷鍵誤觸。",
+      "zh-cn": "【提醒】本版继续保持固定应用名 LEGEND HUD，升级后自动保留 26 个窗口布局与自定义数据。\n1. 长耐力赛排行榜与相对间距全面适配：重构大差距算法告别假 +0.0 与 ∞、超过 60s 自动切为 +1:22 格式、高对比度清晰配色与紧凑套圈缩写，并修复进站策略套圈车误算掉名次。\n2. 盲区雷达多元化自定义升级：新增自动显示距离、整体透明度、最低启用车速、维修区自动隐藏、仅显示两侧与后方及贴近预警灵敏度调节，消除空雷达误弹出并补齐立交桥垂直高度过滤。\n3. 回放与耐力赛实战 Bug 全面清理：彻底隔离回放/观战对时间差 PB、赛事提示、快车提醒、圈速分段、赛旗、车损与限速牌的干扰，纽北时间差采样精度翻倍至 6000 桶，修复耐力计时发车倒计时偷跑与 mod 车后轮胎压兜底。\n4. 方案改名与交互细节修复：彻底修复个人布局存档改名失效及二次点击变小模糊问题，统一方案存储显式读写并屏蔽侧栏/分段输入时的快捷键误触。",
+      en: "Tip: App name remains fixed as LEGEND HUD—updating automatically preserves all 26 window positions and custom assets.\n1. Endurance leaderboard & relative overhaul: fixed fake +0.0 and infinity gaps, auto-switches to +1:22 format past 60s, crisp high-contrast gap colors, compact lap-down tags, and fixed pit strategy counting lapped cars.\n2. Expanded blindspot radar customization: auto-show distance, opacity, min active speed, pitlane auto-hide, side & rear only filter, proximity warn range, plus elevation filtering for overpasses.\n3. Comprehensive replay & endurance bug sweep: isolated delta PB, session toasts, fast-car alerts, sector splits, flags, damage, and pit limiter from replay/spectate; boosted Nordschleife delta resolution to 6000 buckets and fixed stint grid countdown & mod tyre fallback.\n4. Profile rename & input fixes: permanently fixed inline profile rename saving and second-click blurry scaling, switched slots to explicit storage fields, and blocked hotkeys while typing in sidebar/section inputs.",
+      ru: "Совет: Имя приложения остаётся LEGEND HUD — все 26 окон и пользовательские данные сохраняются автоматически.\n1. Адаптация таблицы и интервалов для эндуранса: устранены ложные +0.0 и ∞, формат +1:22 после 60с, контрастная палитра, компактные метки кругов и исправлен учёт круговых в стратегии.\n2. Расширенная настройка радара: дистанция появления, прозрачность, мин. скорость, скрытие на пит-лейне, только сбоку/сзади, зона предупреждения и фильтр высоты на эстакадах.\n3. Комплексное исправление багов повтора и гонки: изоляция дельты, уведомлений, флагов, секторов, повреждений и ограничителя; точность дельты 6000 на Нордшляйфе и расчёт давления в модах.\n4. Исправлено переименование профилей и ввод: надёжное сохранение без размытия при повторном клике и блокировка горячих клавиш при вводе в боковой панели и секциях.",
     },
   };
 
@@ -1508,8 +1512,8 @@
   }
 
   function renderChangelog() {
-    const ver = remoteVersion.version || "1.4.0";
-    const date = remoteVersion.date || "2027-01-02";
+    const ver = remoteVersion.version || "1.4.1";
+    const date = remoteVersion.date || "2027-01-03";
     const verTag = `V${ver}`;
 
     const heroPill = document.getElementById("hero-version-pill");
