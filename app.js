@@ -207,6 +207,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "即時同步自 GitHub · 點擊刷新",
+      "toast.download": "已開始下載 · 拖入 Content Manager 即可安裝，更新前建議先儲存佈局",
       "faq.title": "常見問題",
       "faq.sub": "安裝、更新與自訂說明",
       "faq.q1": "最低需要什麼版本的 CSP？",
@@ -359,6 +360,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "实时同步自 GitHub · 点击刷新",
+      "toast.download": "已开始下载 · 拖入 Content Manager 即可安装，更新前建议先保存布局",
       "faq.title": "常见问题",
       "faq.sub": "安装、更新与自定义说明",
       "faq.q1": "最低需要什么版本的 CSP？",
@@ -511,6 +513,7 @@
       "stats.stars": "Stars",
       "stats.downloads": "Downloads",
       "stats.liveTip": "Live from GitHub · Click to refresh",
+      "toast.download": "Download started · Drop into Content Manager to install (save your layout first)",
       "faq.title": "FAQ",
       "faq.sub": "Setup, updates & customization",
       "faq.q1": "What is the minimum CSP version required?",
@@ -2014,8 +2017,41 @@
   initNavPills();
   initReveal();
   initVideoModal();
+  // ===== Download Feedback Liquid-Glass Toast =====
+  function initDownloadToast() {
+    const toast = document.getElementById("dl-toast");
+    const txtEl = document.getElementById("dl-toast-txt");
+    if (!toast) return;
+    let timer = null;
+
+    function hideToast() {
+      toast.classList.remove("open");
+      toast.setAttribute("aria-hidden", "true");
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function showToast() {
+      if (txtEl && I18N[currentLang]["toast.download"]) {
+        txtEl.textContent = I18N[currentLang]["toast.download"];
+      }
+      toast.classList.add("open");
+      toast.setAttribute("aria-hidden", "false");
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(hideToast, 4500);
+    }
+
+    toast.addEventListener("click", hideToast);
+    document.querySelectorAll('a[href*="LEGEND-HUD-CN.zip"]').forEach((link) => {
+      link.addEventListener("click", showToast);
+    });
+  }
+
   initWheelModal();
   initFaq();
+  initDownloadToast();
   initMicroInteractions();
   applyLanguage(currentLang);
   fetchLiveVersion();

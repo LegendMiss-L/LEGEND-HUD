@@ -7,15 +7,22 @@
   <meta name="description" content="適用於 Assetto Corsa (CSP) 的自訂 HUD，內建 26 個獨立視窗、46 款透明品牌方向盤圖庫與遊戲內增量熱更新。" />
   <meta name="theme-color" content="#08090c" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://legendmiss-l.github.io/LEGEND-HUD/" />
   <meta property="og:title" content="LEGEND HUD — Assetto Corsa 自訂 HUD" />
   <meta property="og:description" content="26 個獨立視窗、46 款透明品牌方向盤圖庫、遊戲內直接更新。" />
-  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/LegendMiss-L/LEGEND-HUD@main/.github/assets/hero-banner.png" />
+  <meta property="og:image" content="https://legendmiss-l.github.io/LEGEND-HUD/assets/og-preview.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LEGEND HUD — Assetto Corsa 自訂 HUD" />
+  <meta name="twitter:description" content="26 個獨立視窗、46 款透明品牌方向盤圖庫、遊戲內直接更新。" />
+  <meta name="twitter:image" content="https://legendmiss-l.github.io/LEGEND-HUD/assets/og-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/legend_mark.png" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body class="lang-zh-TW">
   <!-- Fullscreen Two-Layer Neverlose Starfield + Foreground Depth Particles -->
@@ -823,6 +830,14 @@
     </div>
   </div>
 
-  <script src="app.js?v=34"></script>
+  <!-- Download Feedback Toast -->
+  <div class="dl-toast" id="dl-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="dl-toast-ico" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+    <span class="dl-toast-txt" id="dl-toast-txt" data-i18n="toast.download">已開始下載 · 拖入 Content Manager 即可安裝，更新前建議先儲存佈局</span>
+  </div>
+
+  <script src="app.js?v=35"></script>
 </body>
 </html>

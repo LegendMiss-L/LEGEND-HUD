@@ -4246,3 +4246,91 @@ html[data-theme="light"] .wheel-angle-reset {
   background: #f2f5fa;
   border-color: rgba(15, 23, 42, 0.1);
 }
+
+/* ===== Download Feedback Liquid-Glass Toast ===== */
+.dl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 560px);
+  padding: 10px 16px 10px 12px;
+  border-radius: 999px;
+  font-size: 12.8px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #edf1f8;
+  background: rgba(24, 27, 36, 0.78);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translate(-50%, 16px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dl-toast.open {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dl-toast-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: rgba(var(--accent-rgb), 0.92);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+}
+
+html[data-theme="light"] .dl-toast {
+  color: #131926;
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 16px 38px rgba(15, 23, 42, 0.14);
+}
+
+/* ===== Dedicated 1200x630 Open Graph Preview Capture ===== */
+body.capture-og {
+  overflow: hidden;
+  width: 1200px;
+  height: 630px;
+}
+
+body.capture-og .navbar-wrap,
+body.capture-og .bento-section,
+body.capture-og .video-section,
+body.capture-og .wheels-section,
+body.capture-og .info-section,
+body.capture-og .footer,
+body.capture-og .scroll-down-btn,
+body.capture-og .dl-toast {
+  display: none !important;
+}
+
+body.capture-og .hero {
+  min-height: 630px;
+  height: 630px;
+  padding: 28px 52px;
+}
+
+body.capture-og .hero-inner {
+  max-width: 1120px;
+  grid-template-columns: 376px minmax(0, 1fr);
+  gap: 54px;
+}
+
+body.capture-og .hero-title {
+  font-size: 3.1rem;
+}
